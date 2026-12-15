@@ -117,7 +117,7 @@ node tests/validate-data.mjs
 
 검사 항목: 분기·검수일 형식과 3개월 주기, 정책 ID·이름 중복, 가구유형/소득/지역 키, 필수 필드, 서류 유형, 예상 지원 단위, 정책 수 16~18개, 2026년 기준중위소득과 65%·72% 상한 계산 일치, 체크리스트 1~12월 연결, 분기 current 1개, 전환 포인트 정책 연결. 오류가 있으면 종료 코드 1로 실패합니다.
 
-브라우저 검증은 `file://`과 HTTP 양쪽에서 콘솔 오류 0건을 확인했습니다. 스크린샷은 `browser/wooricare-roadmap.png`, `browser/wooricare-detail.png`.
+브라우저 검증은 `file://`과 HTTP 양쪽에서 콘솔 오류 0건을 확인했습니다. 스크린샷은 `docs/screenshots/roadmap.png`, `docs/screenshots/detail.png`에 있습니다.
 
 ## 데이터 신뢰에 대해
 

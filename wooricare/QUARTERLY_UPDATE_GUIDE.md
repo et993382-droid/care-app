@@ -96,8 +96,8 @@ python3 -m http.server 4173
 
 스크린샷 다시 찍기(430px):
 
-- `browser/wooricare-roadmap.png` — 조건 설정 후 맞춤 혜택 화면
-- `browser/wooricare-detail.png` — 정책 상세 시트
+- `docs/screenshots/roadmap.png` — 조건 설정 후 맞춤 혜택 화면
+- `docs/screenshots/detail.png` — 정책 상세 시트
 
 ## 6. 커밋과 배포
 
