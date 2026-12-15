@@ -249,20 +249,23 @@
       var target = rule.kind === 'months' ? addMonths(base, rule.offset) : addDays(base, rule.offset);
       if (!target) return;
       var days = diffDays(target);
+      var now = rule.kind === 'days' && rule.offset === 0;
       out.push({
         rule: rule,
         target: target,
         days: days,
+        order: now ? 0 : days,
         tone: rule.tone,
-        now: rule.kind === 'days' && rule.offset === 0
+        now: now
       });
     });
-    var rank = { urgent: 0, soon: 1, info: 2 };
+    // 가까운 기한을 먼저, 이미 지난 기한은 뒤로 모읍니다.
     out.sort(function (a, b) {
-      var ra = rank[a.tone] == null ? 3 : rank[a.tone];
-      var rb = rank[b.tone] == null ? 3 : rank[b.tone];
-      if (ra !== rb) return ra - rb;
-      return a.days - b.days;
+      var pa = a.order < 0 ? 1 : 0;
+      var pb = b.order < 0 ? 1 : 0;
+      if (pa !== pb) return pa - pb;
+      if (pa === 1) return b.order - a.order;
+      return a.order - b.order;
     });
     return out;
   }
@@ -480,9 +483,30 @@
       .join('');
 
     if (!state.showAllBanners && all.length > items.length) {
+      var rest = all.slice(items.length);
       banner.innerHTML +=
-        '<button type="button" class="banner__more" data-toggle-banners="1">기한 ' + (all.length - items.length) + '개 더 보기</button>';
+        '<p class="banner__rest">그 밖에 ' +
+        rest
+          .slice(0, 3)
+          .map(function (item) {
+            return esc(item.rule.title) + ' (' + esc(item.now ? '지금' : ddayLabel(item.days)) + ')';
+          })
+          .join(' · ') +
+        (rest.length > 3 ? ' 외 ' + (rest.length - 3) + '개' : '') +
+        '</p>' +
+        '<button type="button" class="banner__more" data-toggle-banners="1">기한 ' + rest.length + '개 더 보기</button>';
     }
+  }
+
+  function ageNote() {
+    var age = ageBandById(state.ageBand);
+    if (age.id === 'senior50' || age.id === 'senior60' || age.id === 'over70') {
+      return '만 50세 이상(장애인 포함)은 소정급여일수가 최대 270일(가입 10년 이상)까지 늘어납니다.';
+    }
+    if (age.id === 'youth') {
+      return '만 34세 이하 청년은 국민취업지원Ⅰ유형 청년특례(중위 120%·재산 5억원)로 넓게 신청할 수 있어요.';
+    }
+    return '';
   }
 
   function renderSummary() {
@@ -504,7 +528,9 @@
       (totals.condMonthly ? ' · 소득·재산 요건을 채우면 해당 시 +월 ' + manwon(totals.condMonthly) : '') +
       (totals.loan ? ' · 융자 가능 최대 ' + manwon(totals.loan) + '(갚아야 하는 돈)' : '') +
       ' · 실업급여와 구직촉진수당처럼 동시에 받을 수 없는 제도는 큰 금액 하나만 넣었어요' +
-      ' · 실제 금액은 소득·재산·가입기간에 따라 달라집니다.</p>';
+      ' · 실제 금액은 소득·재산·가입기간에 따라 달라집니다.' +
+      (ageNote() ? ' <b>' + esc(ageNote()) + '</b>' : '') +
+      '</p>';
   }
 
   /* ── 렌더: 상황 필 · 카드 ─────────────────────────── */
