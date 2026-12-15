@@ -20,7 +20,7 @@
 
 | 정책 | 공식 안내 | 확인한 핵심 내용 |
 | --- | --- | --- |
-| 한부모·조손가족 아동양육비 | https://www.mogef.go.kr/sp/fam/sp_fam_f006.do | 자녀 1인당 월 23만원, 65% 이하, 추가 월 10만원, 학용품비 연 10만원, 22세 미만 재학 인정. 보조: https://www.korea.kr/multi/visualNewsView.do?newsId=148957252 (2025-12-29) |
+| 한부모·조손가족 아동양육비 | https://www.mogef.go.kr/sp/fam/sp_fam_f006.do | 자녀 1인당 월 23만원, 65% 이하(2026년 63%→65% 확대), 추가 월 10만원, 학용품비 연 10만원, 22세 미만 재학 인정. 보조: https://www.korea.kr/multi/visualNewsView.do?newsId=148957252 (2025-12-29) |
 | 청소년한부모 아동양육비·자립지원 | https://www.mogef.go.kr/sp/fam/sp_fam_f007.do | 0~1세 40만·2세 이상 37만원, 검정고시 학습지원 연 154만원, 자립촉진수당 월 10만원, 증명서 72% |
 | 양육비 선지급·이행확보 지원 | https://www.childsupport.or.kr/lay1/S1T134C136/contents.do | 2025-07-01 시행, 자녀 1인당 월 최대 20만원, 18세까지, 2026-10-29 소득기준 폐지. 보조: https://www.mogef.go.kr/nw/enw/nw_enw_s001d.do?bbtSn=714268 (2026-09-21) |
 | 한부모 주거지원 | https://apply.lh.or.kr · https://www.myhome.go.kr | 매입·전세임대 1순위, 버팀목 한부모 우대 1.0%p(연 5천만원 이하), 디딤돌 0.5%p(6천만원 이하), 매입임대 보증금 지원(공고별 최대 1,200만원). 대출 우대는 주택도시기금 기금e든든(https://enhuf.molit.go.kr) 안내 기준 |
