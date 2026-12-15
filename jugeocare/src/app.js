@@ -454,8 +454,10 @@
 
   function goldenBasis(g, target) {
     if (g.anchor === 'moveIn') return '전입·잔금일 ' + formatDate(state.moveIn) + ' 기준';
-    if (g.anchor === 'contractEnd')
+    if (g.anchor === 'contractEnd') {
+      if (!state.contractEndYear || !state.contractEndMonth) return '계약 만료 연월 미입력';
       return '계약 만료 ' + state.contractEndYear + '.' + ('0' + state.contractEndMonth).slice(-2) + ' 기준';
+    }
     if (g.anchor === 'auctionEnd') return '배당요구 종기일 ' + formatDate(state.auctionEnd);
     if (g.anchor === 'fixed') return '법정 기한 ' + formatDate(g.fixedDate);
     if (target) return '기산일 ' + formatDate(ymd(target));
