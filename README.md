@@ -13,6 +13,7 @@
 | 🩵 **주거안심케어** | 전세 계약·거주·피해 회복·1인가구 | 정책 18개 · 체크리스트 48항목 · 4단계 골든타임 D-day · 최우선변제 계산 | [`./jugeocare/`](./jugeocare/) |
 | 🎖️ **나라사랑케어** | 입영예정·현역·전역 제대군인·국가보훈 대상과 가족 | 정책 18개 · 체크리스트 94항목 · 4구분 기한 D-day · **공개 저장소 개인정보 미포함** 검사 | [`./narasarangcare/`](./narasarangcare/) |
 | 💜 **근로안심케어** | 실직·산재·임금체불·생계위기 근로자와 가족 | 정책 18개 · 체크리스트 38항목 · 4상황 골든타임 D-day 11개 · **공개 저장소 개인정보 미포함** 검사 | [`./geunrocare/`](./geunrocare/) |
+| 💼 **사장님케어** | 예비창업·영업중·경영위기·폐업재기 소상공인 | 정책 18개 · 체크리스트 60항목 · 단계 자동 매칭 · 신청 창 D-day · 세무 캘린더 | [`./sajangnimcare/`](./sajangnimcare/) |
 
 - 기준 분기: **2026 Q4** (검수 2026-12-15, 다음 검수 2027-03-15)
 - 모든 수치는 2026년 고시·사업안내에서 확인했고, 정책별 출처는 각 앱의 `docs/SOURCES.md`에 있습니다.
@@ -20,7 +21,7 @@
 
 ## 바로 열기
 
-이 저장소의 루트 `index.html`이 아홉 앱으로 들어가는 포털입니다.
+이 저장소의 루트 `index.html`이 열 앱으로 들어가는 포털입니다.
 
 ```bash
 # 저장소 루트에서
@@ -35,14 +36,15 @@ python3 -m http.server 8080
 # → http://localhost:8080/jugeocare/
 # → http://localhost:8080/narasarangcare/
 # → http://localhost:8080/geunrocare/
+# → http://localhost:8080/sajangnimcare/
 ```
 
-파일로 바로 열어도 됩니다: `ibomcare/index.html`, `dundeuncare/index.html`, `hyodocare/index.html`, `hopemedicare/index.html`, `wooricare/index.html`, `saechulbalcare/index.html`, `jugeocare/index.html`, `narasarangcare/index.html`, `geunrocare/index.html`.
+파일로 바로 열어도 됩니다: `ibomcare/index.html`, `dundeuncare/index.html`, `hyodocare/index.html`, `hopemedicare/index.html`, `wooricare/index.html`, `saechulbalcare/index.html`, `jugeocare/index.html`, `narasarangcare/index.html`, `geunrocare/index.html`, `sajangnimcare/index.html`.
 
 ### GitHub Pages
 
 Settings → Pages → Source: **Deploy from a branch** → Branch: `main` / `/ (root)` → Save.
-잠시 뒤 `https://<계정>.github.io/care-app/` 에서 포털이 열리고, 각 앱은 `/care-app/ibomcare/`, `/care-app/dundeuncare/`, `/care-app/hyodocare/`, `/care-app/hopemedicare/`, `/care-app/wooricare/`, `/care-app/saechulbalcare/`, `/care-app/jugeocare/`, `/care-app/narasarangcare/`, `/care-app/geunrocare/` 로 접속됩니다.
+잠시 뒤 `https://<계정>.github.io/care-app/` 에서 포털이 열리고, 각 앱은 `/care-app/ibomcare/`, `/care-app/dundeuncare/`, `/care-app/hyodocare/`, `/care-app/hopemedicare/`, `/care-app/wooricare/`, `/care-app/saechulbalcare/`, `/care-app/jugeocare/`, `/care-app/narasarangcare/`, `/care-app/geunrocare/`, `/care-app/sajangnimcare/` 로 접속됩니다.
 
 ## 폴더 구조
 
@@ -115,7 +117,7 @@ care-app/
     └── package.json
 ```
 
-아홉 앱은 같은 구조를 씁니다. **데이터(`data/*.js`)와 화면(`src/*`)이 분리**되어 있어, 3개월마다 데이터 파일만 갱신하면 앱 전체가 새 기준으로 바뀝니다.
+열 앱은 같은 구조를 씁니다. **데이터(`data/*.js`)와 화면(`src/*`)이 분리**되어 있어, 3개월마다 데이터 파일만 갱신하면 앱 전체가 새 기준으로 바뀝니다.
 
 ## 데이터 검증
 
@@ -129,6 +131,7 @@ node saechulbalcare/tests/validate-data.mjs
 node jugeocare/tests/validate-data.mjs
 node narasarangcare/tests/validate-data.mjs
 node geunrocare/tests/validate-data.mjs
+node sajangnimcare/tests/validate-data.mjs
 ```
 
 - 아이봄케어: 정책 18개 · 체크리스트 48항목 · 분기 5개 · D-Day 규칙 12개 검증
@@ -140,8 +143,9 @@ node geunrocare/tests/validate-data.mjs
 - 주거안심케어: 정책 18개(계약 전 7·거주 13·피해 8·1인가구 7) · 체크리스트 48항목 · 분기 5개 · 골든타임 12개 · 소액임차인·기준임대료·중위소득 값 검사 · **공개 저장소 개인정보 미포함** 검사
 - 나라사랑케어: 정책 18개(입영예정 4·현역 8·전역 6·보훈 5) · 체크리스트 94항목 · 분기 5개 · 기한 11개 · 복무 형태 필터(5년·10년·군인연금 제외) 검사 · **공개 저장소 개인정보 미포함** 검사
 - 근로안심케어: 정책 18개(실직 6·산재 5·체불 4·위기 3, 중복 연결 포함) · 체크리스트 38항목 · 분기 4개 · 골든타임 11개 · 실업급여 상·하한 계산 일치·기준중위소득 75%·대지급금 한도 검사 · **공개 저장소 개인정보 미포함** 검사
+- 사장님케어: 정책 18개(예비창업 2·영업중 11·경영위기 10·폐업재기 6) · 체크리스트 60항목 · 분기 5개 · 신청 창 9개·세무 일정 10개 · 바우처 25만 원·철거비 600만 원·대환 4.5% 값 검사 · **공개 저장소 개인정보 미포함** 검사
 
-검사 항목: 필수 필드, ID 중복, 단계·등급·소득·지역 키 정합성, 공식 URL 형식, 표 열 수, 서류 유형, 정책별 체크리스트 연결, 분기 status(`current` 1개)·정렬, 전환 포인트·D-Day 규칙 정합성, 메타 수치와 정책 표 금액 일치. 새출발케어·주거안심케어·나라사랑케어는 여기에 이름·전화·메일 패턴 검사(공개 저장소 안전성)와 CDN·인라인 핸들러 금지 검사를 더합니다.
+검사 항목: 필수 필드, ID 중복, 단계·등급·소득·지역 키 정합성, 공식 URL 형식, 표 열 수, 서류 유형, 정책별 체크리스트 연결, 분기 status(`current` 1개)·정렬, 전환 포인트·D-Day 규칙 정합성, 메타 수치와 정책 표 금액 일치. 새출발케어·주거안심케어·나라사랑케어·사장님케어는 여기에 이름·전화·메일 패턴 검사(공개 저장소 안전성)와 CDN·인라인 핸들러 금지 검사를 더합니다.
 
 > CI를 붙이려면 저장소에 `.github/workflows/validate.yml`을 추가하고 각 앱에서 `node tests/validate-data.mjs`를 실행하도록 설정하세요(예시는 `dundeuncare/.github`에 있던 파일과 동일).
 

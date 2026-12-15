@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#c2410c" />
+    <meta
+      name="description"
+      content="예비창업·영업중·경영위기·폐업재기 사장님을 위한 2026년 소상공인 정책·서류·기한을 한 화면에서 확인하는 앱"
+    />
+    <title>사장님케어 — 소상공인 · 자영업자 정책 앱</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c2410c'/%3E%3Cpath d='M9 13h14v11H9zM12 13V9a4 4 0 0 1 8 0v4' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+    <div class="shell">
+      <!-- 상단 바 -->
+      <header class="appbar">
+        <div class="appbar-row">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="7" width="18" height="13" rx="2" />
+                <path d="M8 7V5a4 4 0 0 1 8 0v2" />
+                <path d="M3 12h18" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="brand-title">
+                사장님케어
+                <span class="badge-quarter" id="quarterBadge">2026 Q4</span>
+              </h1>
+              <p class="brand-sub" id="brandSub">소상공인 · 자영업자 · 폐업재기</p>
+            </div>
+          </div>
+          <div class="appbar-actions">
+            <button type="button" class="chip-region" id="regionChip" aria-haspopup="dialog" aria-label="내 사장님 상태 열기">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span class="region-text" id="regionChipText">내 상태 설정</span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" id="openReportBtn" aria-label="바뀐 기준 제보하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                <path d="M12 8v6M9 11h6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- 내 조건 요약 -->
+      <section class="summary-bar" aria-label="내 조건에 맞는 지원 요약">
+        <div class="summary-top">
+          <p class="summary-count" id="summaryCount">맞춤 정책 <strong>0</strong>건</p>
+          <span class="summary-progress" id="summaryProgress">12월 · 2026 Q4</span>
+        </div>
+        <p class="summary-estimate" id="summaryEstimate">내 상태를 설정하면 지금 쓸 수 있는 제도와 금액을 계산합니다.</p>
+        <div class="summary-chips" id="summaryChips"></div>
+      </section>
+
+      <!-- 기한·세무 D-day -->
+      <div id="goldenBanner" aria-live="polite"></div>
+
+      <main id="main">
+        <!-- 로드맵 -->
+        <section class="view" id="view-roadmap" role="tabpanel" aria-labelledby="tab-roadmap">
+          <div class="stage-switch" role="group" aria-label="사장님 단계 선택">
+            <button type="button" class="stage-btn" data-action="stage" data-stage="pre" aria-pressed="false">
+              <span class="stage-title">예비창업</span>
+              <span class="stage-sub">사업자등록 전</span>
+            </button>
+            <button type="button" class="stage-btn" data-action="stage" data-stage="run" aria-pressed="false">
+              <span class="stage-title">영업중</span>
+              <span class="stage-sub">정상 영업 중</span>
+            </button>
+            <button type="button" class="stage-btn" data-action="stage" data-stage="crisis" aria-pressed="false">
+              <span class="stage-title">경영위기</span>
+              <span class="stage-sub">매출 감소·연체</span>
+            </button>
+            <button type="button" class="stage-btn" data-action="stage" data-stage="close" aria-pressed="false">
+              <span class="stage-title">폐업·재기</span>
+              <span class="stage-sub">폐업 준비·재창업</span>
+            </button>
+          </div>
+
+          <div class="search-row">
+            <div class="search-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <label class="sr-only" for="searchInput">정책 검색</label>
+              <input id="searchInput" type="search" placeholder="정책자금, 대환, 철거비, 노란우산 검색" autocomplete="off" />
+            </div>
+            <button type="button" class="btn-filter" id="openFilterBtn" aria-haspopup="dialog" aria-label="내 상태 필터 열기">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h16M7 12h10M10 18h4" />
+              </svg>
+              조건
+            </button>
+          </div>
+
+          <div class="stage-pills" id="categoryPills" role="group" aria-label="분야 필터"></div>
+
+          <div class="list-head">
+            <p id="listHead">정책 카드</p>
+            <button type="button" class="text-btn" id="resetFiltersBtn">필터 초기화</button>
+          </div>
+
+          <div class="cards" id="policyGrid"></div>
+        </section>
+
+        <!-- 월별 · 세무 -->
+        <section class="view" id="view-checklist" role="tabpanel" aria-labelledby="tab-checklist" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>월별 챙길 일</h2>
+                <p id="checklistScope">이번 달 신청·서류 일정을 체크하면 진행률이 저장됩니다.</p>
+              </div>
+              <div class="progress-box">
+                <span>완료율</span>
+                <strong id="monthProgressText">0%</strong>
+              </div>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="monthProgressBar"></div>
+            </div>
+            <div class="month-grid" id="monthTabs" role="group" aria-label="월 선택"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 id="monthTitle">12월 체크리스트</h2>
+                <p id="monthSub">완료한 항목은 기기에 저장됩니다.</p>
+              </div>
+            </div>
+            <div class="check-list" id="monthlyChecklistContainer"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>세무 캘린더</h2>
+                <p>사업자가 매년 만나는 신고·납부 기한입니다. 주말·공휴일이면 다음 평일로 계산합니다.</p>
+              </div>
+            </div>
+            <ul class="update-list tax-list" id="taxCalendarList"></ul>
+          </div>
+        </section>
+
+        <!-- 분기 업데이트 -->
+        <section class="view" id="view-quarterly" role="tabpanel" aria-labelledby="tab-quarterly" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>3개월 주기 갱신</h2>
+                <p>분기마다 금액·기한을 다시 확인하고 알림 문구를 갱신합니다.</p>
+              </div>
+              <button type="button" class="btn-ghost" id="openReportBtn2">제보</button>
+            </div>
+            <div class="review-meta">
+              <div class="review-cell">
+                <span>마지막 검수</span>
+                <strong id="lastReviewed">2026-12-15</strong>
+              </div>
+              <div class="review-cell">
+                <span>다음 검수 예정</span>
+                <strong id="nextReview">2027-03-15</strong>
+              </div>
+            </div>
+            <div class="quarter-chips" id="quarterChips" role="group" aria-label="분기 선택"></div>
+          </div>
+          <div id="quarterDetailContainer"></div>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>내 제보 내역</h2>
+                <p id="reportHint">제보는 이 기기에만 저장되며 분기 검수 때 반영됩니다.</p>
+              </div>
+              <span class="doc-count" id="reportCount">0건</span>
+            </div>
+            <div class="report-list" id="reportHistory"></div>
+          </div>
+        </section>
+
+        <!-- 관심 정책 -->
+        <section class="view" id="view-saved" role="tabpanel" aria-labelledby="tab-saved" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>내가 저장한 관심 정책</h2>
+                <p>진행 상태와 한 줄 메모를 남겨 두면 다음 신청 때 바로 이어집니다.</p>
+              </div>
+              <button type="button" class="text-btn" id="clearSavedBtn">비우기</button>
+            </div>
+          </div>
+          <div class="cards" id="savedGrid"></div>
+        </section>
+      </main>
+
+      <!-- 하단 탭 -->
+      <nav class="tabbar" role="tablist" aria-label="주요 화면">
+        <button class="tab" id="tab-roadmap" role="tab" data-tab="roadmap" aria-selected="true" aria-controls="view-roadmap">
+          <span class="tab-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 20h16" /><path d="M6 20V8l6-5 6 5v12" /><path d="M10 20v-6h4v6" />
+            </svg>
+          </span>
+          로드맵
+        </button>
+        <button class="tab" id="tab-checklist" role="tab" data-tab="checklist" aria-selected="false" aria-controls="view-checklist" tabindex="-1">
+          <span class="tab-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 11 3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+            <span class="tab-badge hidden" id="checklistBadge">0%</span>
+          </span>
+          월별·세무
+        </button>
+        <button class="tab" id="tab-quarterly" role="tab" data-tab="quarterly" aria-selected="false" aria-controls="view-quarterly" tabindex="-1">
+          <span class="tab-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+          </span>
+          분기알림
+        </button>
+        <button class="tab" id="tab-saved" role="tab" data-tab="saved" aria-selected="false" aria-controls="view-saved" tabindex="-1">
+          <span class="tab-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z" />
+            </svg>
+            <span class="tab-badge hidden" id="savedBadge">0</span>
+          </span>
+          관심정책
+        </button>
+      </nav>
+    </div>
+
+    <!-- 내 사장님 상태 시트 -->
+    <div class="sheet" id="profileSheet" role="dialog" aria-modal="true" aria-labelledby="profileTitle" hidden>
+      <div class="sheet-inner">
+        <div class="sheet-head">
+          <div class="grabber" aria-hidden="true"></div>
+          <div class="sheet-head-row">
+            <div>
+              <h2 id="profileTitle">내 사장님 상태</h2>
+              <p class="sheet-sub">단계와 업력·매출을 넣으면 지금 쓸 수 있는 제도와 남은 기한을 계산합니다.</p>
+            </div>
+            <button type="button" class="icon-btn" id="closeProfileSheet" aria-label="내 상태 설정 닫기">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="sheet-body">
+          <div class="fieldset-group">
+            <h3>지금 어느 단계인가요</h3>
+            <div class="stage-radios" role="radiogroup" aria-label="사장님 단계">
+              <label class="radio-card">
+                <input type="radio" name="stage" id="stageRadioPre" value="pre" />
+                <span><b>예비창업</b><small>사업자등록 전, 아이템만 있는 상태</small></span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="stage" id="stageRadioRun" value="run" />
+                <span><b>영업중</b><small>문을 열고 정상 영업 중</small></span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="stage" id="stageRadioCrisis" value="crisis" />
+                <span><b>경영위기</b><small>매출 감소, 연체 시작, 자금 경색</small></span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="stage" id="stageRadioClose" value="close" />
+                <span><b>폐업·재기</b><small>폐업 준비 중이거나 폐업 후 재창업</small></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="fieldset-group">
+            <h3>가게 조건</h3>
+            <div class="field">
+              <label for="tenureSelect">업력</label>
+              <select id="tenureSelect"></select>
+              <p class="hint">긴급경영안정자금 직접대출(업력 7년 미만), 재창업 지원(업력 7년 이내) 판단에 씁니다.</p>
+            </div>
+            <div class="field">
+              <label for="revenueSelect">연매출 (2025년 귀속)</label>
+              <select id="revenueSelect"></select>
+              <p class="hint">경영안정 바우처(1억 400만 원 미만), 장려금·정책자금 대상 판단에 씁니다.</p>
+            </div>
+            <div class="field">
+              <label for="employeesSelect">근로자</label>
+              <select id="employeesSelect"></select>
+            </div>
+          </div>
+
+          <div class="fieldset-group">
+            <h3>지역</h3>
+            <div class="field">
+              <label for="regionSelect">사업장 시·도</label>
+              <select id="regionSelect"></select>
+              <p class="hint">비수도권은 정책자금 금리가 0.2%p 낮고, 서울·경기·인천은 지자체 이차보전·보증 창구가 다릅니다.</p>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-ghost" id="clearProfileBtn">프로필 지우기</button>
+            <button type="button" class="btn-primary" id="applyProfileBtn">적용하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 정책 상세 시트 -->
+    <div class="sheet" id="detailSheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+      <div class="sheet-inner">
+        <div class="sheet-head">
+          <div class="grabber" aria-hidden="true"></div>
+          <div class="sheet-head-row">
+            <div>
+              <div class="badges" id="detailBadges"></div>
+              <h2 id="detailTitle">정책명</h2>
+              <p class="sheet-sub" id="detailSub"></p>
+            </div>
+            <button type="button" class="icon-btn" id="closeDetailSheet" aria-label="정책 상세 닫기">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="sheet-body" id="detailBody"></div>
+      </div>
+    </div>
+
+    <!-- 제보 시트 -->
+    <div class="sheet" id="reportSheet" role="dialog" aria-modal="true" aria-labelledby="reportTitle" hidden>
+      <div class="sheet-inner">
+        <div class="sheet-head">
+          <div class="grabber" aria-hidden="true"></div>
+          <div class="sheet-head-row">
+            <div>
+              <h2 id="reportTitle">바뀐 기준 제보</h2>
+              <p class="sheet-sub">바뀐 금액·마감일·신청 창구를 알려주시면 다음 검수에 반영합니다.</p>
+            </div>
+            <button type="button" class="icon-btn" id="closeReportSheet" aria-label="제보 창 닫기">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <form class="sheet-body" id="reportForm">
+          <div class="field">
+            <label for="reportRegion">지역 (시·도 또는 시·군·구)</label>
+            <input id="reportRegion" type="text" required maxlength="60" placeholder="예: 서울 동작구 / 경기 수원시" />
+          </div>
+          <div class="field">
+            <label for="reportPolicy">정책명</label>
+            <input id="reportPolicy" type="text" required maxlength="60" list="policyNames" placeholder="예: 경영안정 바우처" />
+            <datalist id="policyNames"></datalist>
+          </div>
+          <div class="field">
+            <label for="reportContent">변경·제보 내용</label>
+            <textarea id="reportContent" required maxlength="500" rows="3" placeholder="예: 2027년에는 바우처 대신 전기료 지원이 새로 열렸어요."></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-ghost" id="cancelReportBtn">취소</button>
+            <button type="submit" class="btn-primary">제보 접수</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- 데이터/스크립트: file:// 에서도 동작하도록 클래식 스크립트로 로드 -->
+    <script src="data/meta.js"></script>
+    <script src="data/policies.js"></script>
+    <script src="data/checklists.js"></script>
+    <script src="data/quarterly.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
