@@ -1663,6 +1663,11 @@ main {
 .status-switch {
   grid-template-columns: 1fr 1fr;
 }
+.stage-pills .pill {
+  padding: 0 9px;
+  font-size: 11px;
+  min-height: 32px;
+}
 .status-switch .track-btn[aria-pressed='true'] {
   border-color: var(--brand-600);
   background: var(--brand-50);

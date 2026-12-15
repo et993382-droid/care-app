@@ -765,9 +765,8 @@
         (state.stage === s.id) +
         '">' +
         esc(s.label) +
-        '<span class="pill-sub">' +
-        count +
-        '개</span></button>';
+        (s.id === 'all' ? '' : '<span class="pill-sub">' + count + '</span>') +
+        '</button>';
     });
     wrap.innerHTML = html;
   }
