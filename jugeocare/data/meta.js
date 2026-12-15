@@ -65,7 +65,7 @@
       { id: 'prep', label: '계약 전' },
       { id: 'living', label: '거주 중' },
       { id: 'victim', label: '피해·경매' },
-      { id: 'single', label: '월세·1인가구' }
+      { id: 'single', label: '월세' }
     ],
 
     /** 보증금 구간 — 소액임차인·보증 가입·지원 한도를 가늠하는 값 */

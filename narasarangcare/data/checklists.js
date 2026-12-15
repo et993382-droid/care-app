@@ -54,6 +54,27 @@
         type: '신청',
         stages: ['discharged'],
         policyIds: ['veteran_baeum']
+      },
+      {
+        id: 'm01-06',
+        text: '입영 예정자는 군종별 복무기간(육 18·해 20·공 21개월) 확인하고 예상 전역일 적어 두기',
+        type: '점검',
+        stages: ['enlist'],
+        policyIds: ['soldier_savings']
+      },
+      {
+        id: 'm01-07',
+        text: '전역 6개월이 지나기 전 전직지원금 상담 예약(5년 이상 복무)',
+        type: '신청',
+        stages: ['discharged'],
+        policyIds: ['veteran_job_fund']
+      },
+      {
+        id: 'm01-08',
+        text: '보훈병원 진료 감면 대상(본인·배우자·선순위 1인) 확인',
+        type: '점검',
+        stages: ['merit'],
+        policyIds: ['merit_medical']
       }
     ],
     2: [
@@ -98,6 +119,20 @@
         type: '신청',
         stages: ['serving'],
         policyIds: ['social_service']
+      },
+      {
+        id: 'm02-07',
+        text: '입영 전 학자금대출 이자면제 대상(현역병·사회복무) 여부 확인',
+        type: '점검',
+        stages: ['enlist'],
+        policyIds: ['soldier_costs']
+      },
+      {
+        id: 'm02-08',
+        text: '국민내일배움카드로 1학기 훈련과정 알아보기',
+        type: '신청',
+        stages: ['discharged'],
+        policyIds: ['veteran_baeum']
       }
     ],
     3: [
@@ -135,6 +170,27 @@
         type: '점검',
         stages: ['enlist'],
         policyIds: ['pre_enlist']
+      },
+      {
+        id: 'm03-06',
+        text: '입영 D-30, 나라사랑카드 사전신청과 수령 방법 확인',
+        type: '신청',
+        stages: ['enlist'],
+        policyIds: ['nara_card']
+      },
+      {
+        id: 'm03-07',
+        text: '아직 적금에 가입하지 않았다면 지금 가입(만기=전역일)',
+        type: '신청',
+        stages: ['serving'],
+        policyIds: ['soldier_savings']
+      },
+      {
+        id: 'm03-08',
+        text: '예비군 1년차 소집통지서와 훈련장 위치 확인',
+        type: '점검',
+        stages: ['discharged'],
+        policyIds: ['veteran_reserve']
       }
     ],
     4: [
@@ -179,6 +235,20 @@
         type: '점검',
         stages: ['enlist'],
         policyIds: ['soldier_costs']
+      },
+      {
+        id: 'm04-07',
+        text: '입영 예정자는 병역판정검사 결과·신체등급 확인',
+        type: '점검',
+        stages: ['enlist'],
+        policyIds: ['pre_enlist']
+      },
+      {
+        id: 'm04-08',
+        text: '보훈가족 취업지원대상자 등록(공무원 1차 시험 전)',
+        type: '신청',
+        stages: ['merit'],
+        policyIds: ['merit_family']
       }
     ],
     5: [
@@ -216,6 +286,27 @@
         type: '서류',
         stages: ['merit'],
         policyIds: ['merit_register']
+      },
+      {
+        id: 'm05-06',
+        text: '적금 가입자격확인서를 은행 앱에 제출해 비대면 가입 준비',
+        type: '서류',
+        stages: ['enlist'],
+        policyIds: ['soldier_savings']
+      },
+      {
+        id: 'm05-07',
+        text: '통신요금 자동납부를 나라사랑카드로 바꿔 5% 캐시백',
+        type: '신청',
+        stages: ['serving'],
+        policyIds: ['nara_card']
+      },
+      {
+        id: 'm05-08',
+        text: '전직지원금 수급자는 월 1회 구직활동 증빙 제출',
+        type: '서류',
+        stages: ['discharged'],
+        policyIds: ['veteran_job_fund']
       }
     ],
     6: [
@@ -260,6 +351,20 @@
         type: '점검',
         stages: ['enlist'],
         policyIds: ['pre_enlist']
+      },
+      {
+        id: 'm06-08',
+        text: '여름 입영 예정자는 입영여비 계좌·준비물 확인',
+        type: '점검',
+        stages: ['enlist'],
+        policyIds: ['pre_enlist']
+      },
+      {
+        id: 'm06-07',
+        text: '제대군인 사이버교육 2분기 수강(연 12과목 한도 확인)',
+        type: '신청',
+        stages: ['discharged'],
+        policyIds: ['veteran_duty_job']
       }
     ],
     7: [
@@ -297,6 +402,27 @@
         type: '점검',
         stages: ['merit'],
         policyIds: ['merit_medical']
+      },
+      {
+        id: 'm07-06',
+        text: '2학기 입영 예정자는 입영일 확정 후 적금 만기 계산',
+        type: '점검',
+        stages: ['enlist'],
+        policyIds: ['soldier_savings']
+      },
+      {
+        id: 'm07-07',
+        text: '하반기 학점취득 원격강좌 등록(학기 6학점)',
+        type: '신청',
+        stages: ['serving'],
+        policyIds: ['soldier_selfdev']
+      },
+      {
+        id: 'm07-08',
+        text: '병역명문가 예우 협약 병원·문화시설 확인',
+        type: '점검',
+        stages: ['discharged'],
+        policyIds: ['myeongmun']
       }
     ],
     8: [
@@ -341,6 +467,20 @@
         type: '점검',
         stages: ['enlist'],
         policyIds: ['soldier_savings']
+      },
+      {
+        id: 'm08-08',
+        text: '사회복무·대체복무 예정자는 복무기관·보수 안내 확인',
+        type: '점검',
+        stages: ['enlist'],
+        policyIds: ['social_service']
+      },
+      {
+        id: 'm08-07',
+        text: '75세 이상이면 위탁병원 감면 대상 여부 확인',
+        type: '점검',
+        stages: ['merit'],
+        policyIds: ['merit_medical']
       }
     ],
     9: [
@@ -378,6 +518,27 @@
         type: '신청',
         stages: ['enlist'],
         policyIds: ['pre_enlist']
+      },
+      {
+        id: 'm09-06',
+        text: '가을 입영 예정자는 급여은행 지정 변경 마감 확인',
+        type: '점검',
+        stages: ['enlist'],
+        policyIds: ['pre_enlist']
+      },
+      {
+        id: 'm09-07',
+        text: '전역 예정자는 전역증 발급·적금 만기해지 일정 확인',
+        type: '점검',
+        stages: ['serving'],
+        policyIds: ['soldier_savings']
+      },
+      {
+        id: 'm09-08',
+        text: '국민내일배움카드 잔액과 유효기간 확인',
+        type: '점검',
+        stages: ['discharged'],
+        policyIds: ['veteran_baeum']
       }
     ],
     10: [
@@ -422,6 +583,20 @@
         type: '신청',
         stages: ['enlist'],
         policyIds: ['nara_card']
+      },
+      {
+        id: 'm10-08',
+        text: '겨울 입영 예정자는 나라사랑카드 사전신청',
+        type: '신청',
+        stages: ['enlist'],
+        policyIds: ['nara_card']
+      },
+      {
+        id: 'm10-07',
+        text: '전직지원금 수급 종료 후 취업 일시금 신청 여부 확인',
+        type: '점검',
+        stages: ['discharged'],
+        policyIds: ['veteran_job_fund']
       }
     ],
     11: [
@@ -459,6 +634,27 @@
         type: '점검',
         stages: ['discharged'],
         policyIds: ['myeongmun']
+      },
+      {
+        id: 'm11-06',
+        text: '입영 예정자는 학자금대출 상환 일정 점검',
+        type: '점검',
+        stages: ['enlist'],
+        policyIds: ['soldier_costs']
+      },
+      {
+        id: 'm11-07',
+        text: '연말 복무 중 자기개발 e북 한도 소진 계획',
+        type: '점검',
+        stages: ['serving'],
+        policyIds: ['soldier_selfdev']
+      },
+      {
+        id: 'm11-08',
+        text: '생활조정수당 수급자는 연말 소득·재산 변동 신고',
+        type: '신청',
+        stages: ['merit'],
+        policyIds: ['merit_register']
       }
     ],
     12: [
@@ -496,6 +692,13 @@
         type: '업데이트',
         stages: ['all'],
         policyIds: []
+      },
+      {
+        id: 'm12-06',
+        text: '내년 입영 예정자는 병역판정검사·입영통지 일정 확인',
+        type: '점검',
+        stages: ['enlist'],
+        policyIds: ['pre_enlist']
       }
     ]
   };

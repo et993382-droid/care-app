@@ -1210,6 +1210,9 @@ main {
   font-size: 12px;
   font-weight: 700;
 }
+.btn-row button {
+  white-space: nowrap;
+}
 .btn-row {
   display: flex;
   gap: 8px;

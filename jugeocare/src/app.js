@@ -611,7 +611,7 @@
           '<li>' +
           esc(entry.item.title) +
           ' — <b>' +
-          esc(entry.remaining == null ? '날짜 미입력' : ddayText(entry.remaining)) +
+          esc(entry.remaining == null ? '상시·순서 확인' : ddayText(entry.remaining)) +
           '</b></li>';
       });
       html += '</ul></div>';
@@ -791,7 +791,8 @@
       '내 주거 상태 열기. 현재 ' + statusLabel(state.status) + ', ' + regionLabel()
     );
     $('brandSub').textContent =
-      META.tagline + ' · ' + regionLabel() + ' · ' + CURRENT_MONTH + '월';
+      (hasProfile() ? statusLabel(state.status) : '전세사기 예방 · 피해지원 · 1인가구') +
+      ' · ' + regionLabel() + ' · ' + CURRENT_MONTH + '월';
   }
 
   // ── 렌더: 체크리스트 ────────────────────────────────────────
