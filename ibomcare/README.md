@@ -93,7 +93,9 @@ $ node tests/validate-data.mjs
 | 제보 | 접수 → 토스트 → `localStorage` 저장 |
 | 새로고침 | 프로필·관심혜택(배지 1) 유지 |
 
-스크린샷: [`browser/ibomcare-roadmap.png`](../../browser/ibomcare-roadmap.png) · [`browser/ibomcare-detail.png`](../../browser/ibomcare-detail.png)
+스크린샷: [로드맵](docs/screenshots/roadmap.png) · [상세 시트](docs/screenshots/detail.png)
+
+![로드맵](docs/screenshots/roadmap.png)
 
 ## 주의
 
