@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4338ca" />
-  <meta name="description" content="가족 돌봄을 위한 정책 길잡이 — 발달장애 부모를 위한 든든케어, 치매·장기요양 가족을 위한 효도케어, 희귀·난치·암환자 가족을 위한 희망메디케어." />
+  <meta name="description" content="가족 돌봄을 위한 정책 길잡이 — 임신·출산·육아 부모를 위한 아이봄케어, 발달장애 부모를 위한 든든케어, 치매·장기요양 가족을 위한 효도케어, 희귀·난치·암환자 가족을 위한 희망메디케어." />
   <title>케어 시리즈 — 가족 돌봄 정책 길잡이</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234338ca'/%3E%3Cpath d='M32 47 18 33a10 10 0 0 1 14-14 10 10 0 0 1 14 14Z' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <style>
@@ -56,6 +56,7 @@
     }
     .card::before { content: ''; position: absolute; inset: 0 0 auto; height: 5px; background: var(--accent); }
     .card:hover, .card:focus-visible { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(15, 23, 42, 0.13); }
+    .card--ibom { --accent: linear-gradient(90deg, #fb7185, #e11d48); }
     .card--dundeun { --accent: linear-gradient(90deg, #14b8a6, #0f766e); }
     .card--hyodo { --accent: linear-gradient(90deg, #6366f1, #3730a3); }
     .card--hope { --accent: linear-gradient(90deg, #0ea5e9, #0369a1); }
@@ -70,6 +71,7 @@
       content: ''; position: absolute; left: 4px; top: 8px;
       width: 8px; height: 8px; border-radius: 50%; background: #c7d2fe;
     }
+    .card--ibom ul.feats li::before { background: #fecdd3; }
     .card--dundeun ul.feats li::before { background: #99f6e4; }
     .card--hope ul.feats li::before { background: #bae6fd; }
     .card__foot { margin-top: auto; padding-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -79,6 +81,7 @@
       font-size: 13px; font-weight: 800; color: #fff; border-radius: 12px; padding: 10px 16px;
       background: linear-gradient(135deg, #4f46e5, #3730a3);
     }
+    .card--ibom .go { background: linear-gradient(135deg, #f43f5e, #be123c); }
     .card--dundeun .go { background: linear-gradient(135deg, #0d9488, #0f766e); }
     .card--hope .go { background: linear-gradient(135deg, #0ea5e9, #0369a1); }
     .go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
@@ -105,18 +108,43 @@
       <p class="eyebrow">CARE SERIES</p>
       <h1>가족 돌봄 정책 길잡이</h1>
       <p class="lead">
-        돌봄은 시기가 바뀔 때마다 챙길 것이 달라집니다. 두 앱은 그때그때 필요한 제도와 준비 서류, 신청 기한을
+        돌봄은 시기가 바뀔 때마다 챙길 것이 달라집니다. 앱마다 그때그때 필요한 제도와 준비 서류, 신청 기한을
         한 화면에 모아 둔 정적 웹앱입니다. 설치도 로그인도 없이 브라우저에서 바로 열립니다.
       </p>
       <p class="meta">
         <span>기준 분기 2026 Q4</span>
         <span>검수 2026-12-15</span>
         <span>다음 검수 2027-03-15</span>
-        <span>정책 57개 · 체크 항목 116개</span>
+        <span>정책 75개 · 체크 항목 164개</span>
       </p>
     </header>
 
     <div class="grid">
+      <a class="card card--ibom" href="./ibomcare/index.html">
+        <div class="card__top">
+          <span class="card__emoji" aria-hidden="true">💗</span>
+          <div>
+            <h2 class="card__name">아이봄케어</h2>
+            <p class="card__who">임신·출산·영유아 자녀를 키우는 부모를 위해</p>
+          </div>
+        </div>
+        <p class="card__desc">
+          임신 주차나 아이 개월수를 넣으면 지금 신청할 지원금과 놓치면 사라지는 기한(출생 60일 소급, 24개월 소멸)을 먼저 보여 줍니다.
+        </p>
+        <ul class="feats">
+          <li>정책 18개 — 진료비 바우처·부모급여·육아휴직·아이돌봄·다자녀</li>
+          <li>D-Day 12개 규칙 자동 계산(임신 5·8·10·32주, 출생 60·180일)</li>
+          <li>2026년 금액만 골라 담은 부모급여·보육료·6+6 급여 표</li>
+          <li>서울·경기·비수도권·인구감소지역별 금액 차이 안내</li>
+        </ul>
+        <div class="card__foot">
+          <span class="badge">2026 Q4 · 정책 18개</span>
+          <span class="go">앱 열기
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+          </span>
+        </div>
+      </a>
+
       <a class="card card--dundeun" href="./dundeuncare/index.html">
         <div class="card__top">
           <span class="card__emoji" aria-hidden="true">💚</span>
@@ -209,7 +237,7 @@
     </section>
 
     <footer>
-      정보 제공용 길잡이입니다. 개별 수급 자격과 금액은 관할 기관(국민건강보험공단 1577-1000, 치매안심센터 1899-9988, 주민센터, 교육청)에서 확인하세요.
+      정보 제공용 길잡이입니다. 개별 수급 자격과 금액은 관할 기관(보건복지상담센터 129, 국민건강보험공단 1577-1000, 치매안심센터 1899-9988, 주민센터, 교육청)에서 확인하세요.
       · <a href="./README.md">README</a>
     </footer>
   </div>

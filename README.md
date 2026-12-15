@@ -4,6 +4,7 @@
 
 | 앱 | 누구를 위한 앱 | 담긴 내용 | 경로 |
 |---|---|---|---|
+| 💗 **아이봄케어** | 임신·출산·영유아 자녀를 키우는 부모 | 정책 18개 · 월별 체크리스트 48항목 · D-Day 12개 규칙 | [`./ibomcare/`](./ibomcare/) |
 | 💚 **든든케어** | 발달장애 아이를 키우는 부모 | 정책 20개 · 월별 체크리스트 12개월 · 분기 갱신 기록 | [`./dundeuncare/`](./dundeuncare/) |
 | 💜 **효도케어** | 치매·장기요양 어르신을 돌보는 가족 | 정책 19개 · 월별 체크리스트 48항목 · 분기 갱신 기록 | [`./hyodocare/`](./hyodocare/) |
 | 💙 **희망메디케어** | 희귀·난치·암환자를 돌보는 가족 | 정책 18개 · 월별 체크리스트 12개월 · 분기 갱신 기록 | [`./hopemedicare/`](./hopemedicare/) |
@@ -14,30 +15,38 @@
 
 ## 바로 열기
 
-이 저장소의 루트 `index.html`이 세 앱으로 들어가는 포털입니다.
+이 저장소의 루트 `index.html`이 네 앱으로 들어가는 포털입니다.
 
 ```bash
 # 저장소 루트에서
 python3 -m http.server 8080
 # → http://localhost:8080          (포털)
+# → http://localhost:8080/ibomcare/
 # → http://localhost:8080/dundeuncare/
 # → http://localhost:8080/hyodocare/
 # → http://localhost:8080/hopemedicare/
 ```
 
-파일로 바로 열어도 됩니다: `dundeuncare/index.html`, `hyodocare/index.html`, `hopemedicare/index.html`.
+파일로 바로 열어도 됩니다: `ibomcare/index.html`, `dundeuncare/index.html`, `hyodocare/index.html`, `hopemedicare/index.html`.
 
 ### GitHub Pages
 
 Settings → Pages → Source: **Deploy from a branch** → Branch: `main` / `/ (root)` → Save.
-잠시 뒤 `https://<계정>.github.io/care-app/` 에서 포털이 열리고, 각 앱은 `/care-app/dundeuncare/`, `/care-app/hyodocare/`, `/care-app/hopemedicare/` 로 접속됩니다.
+잠시 뒤 `https://<계정>.github.io/care-app/` 에서 포털이 열리고, 각 앱은 `/care-app/ibomcare/`, `/care-app/dundeuncare/`, `/care-app/hyodocare/`, `/care-app/hopemedicare/` 로 접속됩니다.
 
 ## 폴더 구조
 
 ```
 care-app/
-├── index.html                     # 케어 시리즈 포털 (두 앱 링크)
+├── index.html                     # 케어 시리즈 포털 (앱 링크)
 ├── README.md
+├── ibomcare/
+│   ├── index.html · src/{app.js,styles.css}
+│   ├── data/{meta,policies,checklists,quarterly}.js
+│   ├── tests/validate-data.mjs
+│   ├── docs/SOURCES.md
+│   ├── README.md · QUARTERLY_UPDATE_GUIDE.md
+│   └── package.json
 ├── dundeuncare/
 │   ├── index.html · src/{app.js,styles.css}
 │   ├── data/{meta,policies,checklists,quarterly}.js
@@ -61,19 +70,21 @@ care-app/
     └── package.json
 ```
 
-세 앱은 같은 구조를 씁니다. **데이터(`data/*.js`)와 화면(`src/*`)이 분리**되어 있어, 3개월마다 데이터 파일만 갱신하면 앱 전체가 새 기준으로 바뀝니다.
+네 앱은 같은 구조를 씁니다. **데이터(`data/*.js`)와 화면(`src/*`)이 분리**되어 있어, 3개월마다 데이터 파일만 갱신하면 앱 전체가 새 기준으로 바뀝니다.
 
 ## 데이터 검증
 
 ```bash
+node ibomcare/tests/validate-data.mjs
 node dundeuncare/tests/validate-data.mjs
 node hyodocare/tests/validate-data.mjs
 ```
 
+- 아이봄케어: 정책 18개 · 체크리스트 48항목 · 분기 5개 · D-Day 규칙 12개 검증
 - 든든케어: 정책 20개 · 체크 항목 40개 · 분기 5개 검증
 - 효도케어: 정책 19개 · 체크리스트 48항목 · 분기 5개 · 전환 포인트 5개 검증
 
-검사 항목: 필수 필드, ID 중복, 단계·등급·소득·지역 키 정합성, 공식 URL 형식, 표 열 수, 서류 유형, 정책별 체크리스트 연결, 분기 status(`current` 1개)·정렬, 전환 포인트 정합성, 메타 수치와 정책 표 금액 일치.
+검사 항목: 필수 필드, ID 중복, 단계·등급·소득·지역 키 정합성, 공식 URL 형식, 표 열 수, 서류 유형, 정책별 체크리스트 연결, 분기 status(`current` 1개)·정렬, 전환 포인트·D-Day 규칙 정합성, 메타 수치와 정책 표 금액 일치.
 
 > CI를 붙이려면 저장소에 `.github/workflows/validate.yml`을 추가하고 두 앱에서 `node tests/validate-data.mjs`를 실행하도록 설정하세요(예시는 `dundeuncare/.github`에 있던 파일과 동일).
 

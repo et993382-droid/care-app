@@ -1,0 +1,13 @@
+{
+  "name": "ibomcare",
+  "version": "2026.4.0",
+  "private": true,
+  "description": "임신·출산·영유아 정책을 시기별로 안내하는 모바일 웹앱 (정적 HTML, 빌드 없음)",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node tests/validate-data.mjs",
+    "serve": "python3 -m http.server 4173"
+  },
+  "keywords": ["임신", "출산", "육아", "부모급여", "육아휴직", "정책", "바우처"],
+  "license": "UNLICENSED"
+}
