@@ -1,0 +1,84 @@
+# 케어 시리즈 (Care Series)
+
+가족 돌봄을 맡은 보호자가 **"지금 무엇을 신청하고 무엇을 준비해야 하는지"**를 한 화면에서 확인하는 정적 웹앱 모음입니다. 빌드 도구도, 외부 CDN도, 서버도 쓰지 않습니다. `index.html`을 열면 바로 동작하고, GitHub Pages에 올리면 그대로 URL이 됩니다.
+
+| 앱 | 누구를 위한 앱 | 담긴 내용 | 경로 |
+|---|---|---|---|
+| 💚 **든든케어** | 발달장애 아이를 키우는 부모 | 정책 20개 · 월별 체크리스트 12개월 · 분기 갱신 기록 | [`./dundeuncare/`](./dundeuncare/) |
+| 💜 **효도케어** | 치매·장기요양 어르신을 돌보는 가족 | 정책 19개 · 월별 체크리스트 48항목 · 분기 갱신 기록 | [`./hyodocare/`](./hyodocare/) |
+
+- 기준 분기: **2026 Q4** (검수 2026-12-15, 다음 검수 2027-03-15)
+- 모든 수치는 2026년 고시·사업안내에서 확인했고, 정책별 출처는 각 앱의 `docs/SOURCES.md`에 있습니다.
+- 저장 데이터(관심정책·체크·제보)는 브라우저 `localStorage`에만 남습니다. 서버·로그인·전송 없음.
+
+## 바로 열기
+
+이 저장소의 루트 `index.html`이 두 앱으로 들어가는 포털입니다.
+
+```bash
+# 저장소 루트에서
+python3 -m http.server 8080
+# → http://localhost:8080          (포털)
+# → http://localhost:8080/dundeuncare/
+# → http://localhost:8080/hyodocare/
+```
+
+파일로 바로 열어도 됩니다: `dundeuncare/index.html`, `hyodocare/index.html`.
+
+### GitHub Pages
+
+Settings → Pages → Source: **Deploy from a branch** → Branch: `main` / `/ (root)` → Save.
+잠시 뒤 `https://<계정>.github.io/care-app/` 에서 포털이 열리고, 각 앱은 `/care-app/dundeuncare/`, `/care-app/hyodocare/` 로 접속됩니다.
+
+## 폴더 구조
+
+```
+care-app/
+├── index.html                     # 케어 시리즈 포털 (두 앱 링크)
+├── README.md
+├── dundeuncare/
+│   ├── index.html · src/{app.js,styles.css}
+│   ├── data/{meta,policies,checklists,quarterly}.js
+│   ├── tests/validate-data.mjs
+│   ├── docs/SOURCES.md · docs/screenshots/
+│   ├── README.md · QUARTERLY_UPDATE_GUIDE.md
+│   └── package.json
+└── hyodocare/
+    ├── index.html · src/{app.js,styles.css}
+    ├── data/{meta,policies,checklists,quarterly}.js
+    ├── tests/validate-data.mjs
+    ├── docs/SOURCES.md · assets/favicon.svg
+    ├── README.md · QUARTERLY_UPDATE_GUIDE.md
+    └── package.json
+```
+
+두 앱은 같은 구조를 씁니다. **데이터(`data/*.js`)와 화면(`src/*`)이 분리**되어 있어, 3개월마다 데이터 파일만 갱신하면 앱 전체가 새 기준으로 바뀝니다.
+
+## 데이터 검증
+
+```bash
+node dundeuncare/tests/validate-data.mjs
+node hyodocare/tests/validate-data.mjs
+```
+
+- 든든케어: 정책 20개 · 체크 항목 40개 · 분기 5개 검증
+- 효도케어: 정책 19개 · 체크리스트 48항목 · 분기 5개 · 전환 포인트 5개 검증
+
+검사 항목: 필수 필드, ID 중복, 단계·등급·소득·지역 키 정합성, 공식 URL 형식, 표 열 수, 서류 유형, 정책별 체크리스트 연결, 분기 status(`current` 1개)·정렬, 전환 포인트 정합성, 메타 수치와 정책 표 금액 일치.
+
+> CI를 붙이려면 저장소에 `.github/workflows/validate.yml`을 추가하고 두 앱에서 `node tests/validate-data.mjs`를 실행하도록 설정하세요(예시는 `dundeuncare/.github`에 있던 파일과 동일).
+
+## 3개월 갱신
+
+각 앱의 `QUARTERLY_UPDATE_GUIDE.md`를 따릅니다. 공통 순서는 같습니다.
+
+1. `data/meta.js`의 기준 분기·검수일·다음 검수일·데이터 버전 수정
+2. `docs/SOURCES.md`의 링크를 다시 열어 수치 비교
+3. `data/policies.js` → `data/checklists.js` → `data/quarterly.js` 순서로 반영
+4. `node <앱>/tests/validate-data.mjs` 통과
+5. 브라우저에서 탭·필터·상세·체크·저장 동작 확인 후 커밋
+
+## 주의
+
+- 이 앱들은 **정보 제공용 길잡이**입니다. 개별 수급 자격과 금액은 관할 기관(국민건강보험공단 1577-1000, 치매안심센터 1899-9988, 주민센터, 교육청 등)에서 확인하세요.
+- 지자체 자체 사업은 예산에 따라 자주 바뀌므로, 앱의 지역 안내는 "어디에 물어보고 무엇을 확인할지" 수준으로 유지합니다.

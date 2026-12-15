@@ -1,0 +1,11 @@
+{
+  "name": "hyodocare",
+  "version": "2026.4.0",
+  "private": true,
+  "description": "효도케어 — 치매·장기요양 시기별 정책 앱 (정적 웹앱, 빌드 없음)",
+  "scripts": {
+    "test": "node tests/validate-data.mjs",
+    "serve": "python3 -m http.server 4173"
+  },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,11 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# 로컬 검증 산출물 (각 앱 .gitignore에도 포함)
+browser/
+tool-results/
+node_modules/

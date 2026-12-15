@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4338ca" />
+  <meta name="description" content="가족 돌봄을 위한 정책 길잡이 — 발달장애 부모를 위한 든든케어, 치매·장기요양 가족을 위한 효도케어." />
+  <title>케어 시리즈 — 가족 돌봄 정책 길잡이</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234338ca'/%3E%3Cpath d='M32 47 18 33a10 10 0 0 1 14-14 10 10 0 0 1 14 14Z' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --bg: #f1f5f9;
+      --indigo: #4f46e5;
+      --indigo-deep: #3730a3;
+      --teal: #0d9488;
+      --teal-deep: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', Roboto, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 15% -10%, #e0e7ff 0%, transparent 60%),
+        radial-gradient(900px 500px at 100% 0%, #ccfbf1 0%, transparent 55%),
+        var(--bg);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 48px 20px 64px; }
+    header .eyebrow {
+      display: inline-block; margin: 0 0 12px;
+      font-size: 12px; font-weight: 800; letter-spacing: 0.08em;
+      color: var(--indigo-deep); background: #eef2ff;
+      border: 1px solid #c7d2fe; border-radius: 999px; padding: 4px 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(26px, 5vw, 38px); font-weight: 800; letter-spacing: -0.02em; }
+    .lead { margin: 0; max-width: 640px; color: var(--ink-2); font-size: clamp(14px, 2.4vw, 16px); }
+    .meta { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .meta span {
+      font-size: 12px; font-weight: 700; color: var(--muted);
+      background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px;
+    }
+    .grid { margin-top: 32px; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .card {
+      position: relative; display: flex; flex-direction: column;
+      background: #fff; border: 1px solid var(--line); border-radius: 22px;
+      padding: 24px 22px 20px; box-shadow: 0 12px 34px rgba(15, 23, 42, 0.07);
+      text-decoration: none; color: inherit; transition: transform 160ms ease, box-shadow 160ms ease;
+      overflow: hidden;
+    }
+    .card::before { content: ''; position: absolute; inset: 0 0 auto; height: 5px; background: var(--accent); }
+    .card:hover, .card:focus-visible { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(15, 23, 42, 0.13); }
+    .card--dundeun { --accent: linear-gradient(90deg, #14b8a6, #0f766e); }
+    .card--hyodo { --accent: linear-gradient(90deg, #6366f1, #3730a3); }
+    .card__top { display: flex; align-items: center; gap: 10px; }
+    .card__emoji { font-size: 24px; line-height: 1; }
+    .card__name { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+    .card__who { margin: 2px 0 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .card__desc { margin: 14px 0 0 ; font-size: 14px; color: var(--ink-2); }
+    ul.feats { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+    ul.feats li { position: relative; padding-left: 22px; font-size: 13px; color: var(--ink-2); }
+    ul.feats li::before {
+      content: ''; position: absolute; left: 4px; top: 8px;
+      width: 8px; height: 8px; border-radius: 50%; background: #c7d2fe;
+    }
+    .card--dundeun ul.feats li::before { background: #99f6e4; }
+    .card__foot { margin-top: auto; padding-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .badge { font-size: 11px; font-weight: 800; color: var(--muted); background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }
+    .go {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 800; color: #fff; border-radius: 12px; padding: 10px 16px;
+      background: linear-gradient(135deg, #4f46e5, #3730a3);
+    }
+    .card--dundeun .go { background: linear-gradient(135deg, #0d9488, #0f766e); }
+    .go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    section.info { margin-top: 36px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .info__box { background: rgba(255, 255, 255, 0.72); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+    .info__box h2 { margin: 0 0 6px; font-size: 13px; font-weight: 800; color: var(--indigo-deep); }
+    .info__box p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: #f1f5f9; border: 1px solid var(--line); border-radius: 6px; padding: 1px 5px; }
+    footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+    footer a { color: var(--indigo-deep); }
+    @media (prefers-color-scheme: dark) {
+      :root { --ink: #e2e8f0; --ink-2: #cbd5e1; --muted: #94a3b8; --line: #1e293b; --bg: #0b1120; }
+      body { background: radial-gradient(1200px 600px at 15% -10%, #1e1b4b 0%, transparent 60%), radial-gradient(900px 500px at 100% 0%, #042f2e 0%, transparent 55%), var(--bg); }
+      .card, .info__box, .meta span { background: #0f172a; }
+      .lead, .card__desc, ul.feats li, .info__box p { color: #cbd5e1; }
+      code { background: #111c33; }
+      .badge { background: #111c33; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">CARE SERIES</p>
+      <h1>가족 돌봄 정책 길잡이</h1>
+      <p class="lead">
+        돌봄은 시기가 바뀔 때마다 챙길 것이 달라집니다. 두 앱은 그때그때 필요한 제도와 준비 서류, 신청 기한을
+        한 화면에 모아 둔 정적 웹앱입니다. 설치도 로그인도 없이 브라우저에서 바로 열립니다.
+      </p>
+      <p class="meta">
+        <span>기준 분기 2026 Q4</span>
+        <span>검수 2026-12-15</span>
+        <span>다음 검수 2027-03-15</span>
+        <span>정책 39개 · 체크 항목 88개</span>
+      </p>
+    </header>
+
+    <div class="grid">
+      <a class="card card--dundeun" href="./dundeuncare/">
+        <div class="card__top">
+          <span class="card__emoji" aria-hidden="true">💚</span>
+          <div>
+            <h2 class="card__name">든든케어</h2>
+            <p class="card__who">발달장애 아이를 키우는 부모를 위해</p>
+          </div>
+        </div>
+        <p class="card__desc">
+          영유아부터 성인 전환까지, 아이 나이를 넣으면 지금 챙길 지원과 곧 도래하는 전환 지점을 먼저 보여 줍니다.
+        </p>
+        <ul class="feats">
+          <li>정책 20개 — 바우처·수당·활동지원·교육·공공후견</li>
+          <li>준비 서류를 의뢰서·소견서·진단서로 구분한 체크리스트</li>
+          <li>만 6·9·12·18·19세 전환 포인트 자동 안내</li>
+          <li>월별 체크리스트와 관심정책 진행 상태·메모</li>
+        </ul>
+        <div class="card__foot">
+          <span class="badge">2026 Q4 · 정책 20개</span>
+          <span class="go">앱 열기
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card card--hyodo" href="./hyodocare/">
+        <div class="card__top">
+          <span class="card__emoji" aria-hidden="true">💜</span>
+          <div>
+            <h2 class="card__name">효도케어</h2>
+            <p class="card__who">치매·장기요양 어르신을 돌보는 가족을 위해</p>
+          </div>
+        </div>
+        <p class="card__desc">
+          치매 진단부터 등급 신청, 재가·시설 돌봄, 의료비와 세제 혜택까지. 어르신 상태를 넣으면 지금 챙길 것이 먼저 보입니다.
+        </p>
+        <ul class="feats">
+          <li>정책 19개 — 장기요양·치매안심센터·기초연금·의료비·세제</li>
+          <li>2026년 수가·본인부담률·소득기준을 고시로 확인</li>
+          <li>등급 갱신 90일 전, 만 65세 기초연금 등 기한 안내</li>
+          <li>지역(동작·관악·서초·양평 등)별 문의처와 분기 갱신 기록</li>
+        </ul>
+        <div class="card__foot">
+          <span class="badge">2026 Q4 · 정책 19개</span>
+          <span class="go">앱 열기
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+          </span>
+        </div>
+      </a>
+    </div>
+
+    <section class="info">
+      <div class="info__box">
+        <h2>3개월마다 갱신합니다</h2>
+        <p>수가·소득기준·서류가 바뀌면 데이터 파일만 갈아 끼웁니다. 각 앱의 <code>QUARTERLY_UPDATE_GUIDE.md</code>에 절차가 있습니다.</p>
+      </div>
+      <div class="info__box">
+        <h2>출처를 함께 둡니다</h2>
+        <p>정책별 근거 링크와 확인값은 각 앱의 <code>docs/SOURCES.md</code>에 정리되어 있어, 다음 검수 때 링크만 다시 열어 비교하면 됩니다.</p>
+      </div>
+      <div class="info__box">
+        <h2>정보는 기기에만</h2>
+        <p>관심정책·체크·제보는 브라우저 <code>localStorage</code>에만 저장됩니다. 서버도 로그인도 없습니다.</p>
+      </div>
+    </section>
+
+    <footer>
+      정보 제공용 길잡이입니다. 개별 수급 자격과 금액은 관할 기관(국민건강보험공단 1577-1000, 치매안심센터 1899-9988, 주민센터, 교육청)에서 확인하세요.
+      · <a href="./README.md">README</a>
+    </footer>
+  </div>
+</body>
+</html>

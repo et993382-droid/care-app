@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f766e" />
+    <meta
+      name="description"
+      content="발달장애 아이를 키우는 부모를 위한 시기별 정책·서류·신청 일정을 한 화면에서 확인하는 앱"
+    />
+    <title>든든케어 — 발달장애 부모를 위한 시기별 정책 앱</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f766e'/%3E%3Cpath d='M16 25c-1-1-8-5.6-8-11a4.6 4.6 0 0 1 8-2.9A4.6 4.6 0 0 1 24 14c0 5.4-7 10-8 11z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+    <div class="shell">
+      <!-- 상단 바 -->
+      <header class="appbar">
+        <div class="appbar-row">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                <path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="brand-title">
+                든든케어
+                <span class="badge-quarter" id="quarterBadge">2026 Q4</span>
+              </h1>
+              <p class="brand-sub" id="brandSub">시기별 정책·서류 안내</p>
+            </div>
+          </div>
+          <div class="appbar-actions">
+            <button
+              type="button"
+              class="chip-region"
+              id="regionChip"
+              aria-haspopup="dialog"
+              aria-label="지역과 아이 조건 설정 열기"
+            >
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span class="region-text" id="regionChipText">지역 설정</span>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" id="openReportBtn" aria-label="우리 지역 기준 제보하기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                <path d="M12 8v6M9 11h6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- 조건별 예상 지원 요약 -->
+      <section class="summary-bar" aria-label="내 조건에 맞는 지원 요약">
+        <div class="summary-top">
+          <p class="summary-count" id="summaryCount">맞춤 정책 <strong>0</strong>건</p>
+          <span class="summary-progress" id="summaryProgress">이번 달 0/0</span>
+        </div>
+        <div class="summary-chips" id="summaryChips"></div>
+      </section>
+
+      <!-- 전환 포인트 배너 -->
+      <div id="transitionBanner" aria-live="polite"></div>
+
+      <main id="main">
+        <!-- 로드맵 -->
+        <section class="view" id="view-roadmap" role="tabpanel" aria-labelledby="tab-roadmap">
+          <div class="search-row">
+            <div class="search-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <label class="sr-only" for="searchInput">정책 검색</label>
+              <input id="searchInput" type="search" placeholder="바우처, 보육료, 치료지원 검색" autocomplete="off" />
+            </div>
+            <button type="button" class="btn-filter" id="openFilterBtn" aria-haspopup="dialog" aria-label="아이 조건과 지역 필터 열기">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6h16M7 12h10M10 18h4" />
+              </svg>
+              조건
+            </button>
+          </div>
+
+          <div class="stage-pills" id="stagePills" role="group" aria-label="아이 발달 단계 필터"></div>
+
+          <div class="list-head">
+            <p id="listHead">정책 카드</p>
+            <button type="button" class="text-btn" id="resetFiltersBtn">필터 초기화</button>
+          </div>
+
+          <div class="cards" id="policyGrid"></div>
+        </section>
+
+        <!-- 체크리스트 -->
+        <section class="view" id="view-checklist" role="tabpanel" aria-labelledby="tab-checklist" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>월별 챙길 일</h2>
+                <p>이번 달 신청·서류 일정을 체크하면 진행률이 저장됩니다.</p>
+              </div>
+              <div class="progress-box">
+                <span>완료율</span>
+                <strong id="monthProgressText">0%</strong>
+              </div>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="monthProgressBar"></div>
+            </div>
+            <div class="month-grid" id="monthTabs" role="group" aria-label="월 선택"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 id="monthTitle">12월 체크리스트</h2>
+                <p id="monthSub">완료한 항목은 기기에 저장됩니다.</p>
+              </div>
+            </div>
+            <div class="check-list" id="monthlyChecklistContainer"></div>
+          </div>
+        </section>
+
+        <!-- 분기 업데이트 -->
+        <section class="view" id="view-quarterly" role="tabpanel" aria-labelledby="tab-quarterly" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>3개월 주기 갱신</h2>
+                <p>분기마다 정책·금액을 다시 확인하고 알림 문구를 갱신합니다.</p>
+              </div>
+              <button type="button" class="btn-ghost" id="openReportBtn2">제보</button>
+            </div>
+            <div class="review-meta">
+              <div class="review-cell">
+                <span>마지막 검수</span>
+                <strong id="lastReviewed">2026-12-15</strong>
+              </div>
+              <div class="review-cell">
+                <span>다음 검수 예정</span>
+                <strong id="nextReview">2027-03-15</strong>
+              </div>
+            </div>
+            <div class="quarter-chips" id="quarterChips" role="group" aria-label="분기 선택"></div>
+          </div>
+          <div id="quarterDetailContainer"></div>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>내 제보 내역</h2>
+                <p id="reportHint">제보는 이 기기에만 저장되며 분기 검수 때 반영됩니다.</p>
+              </div>
+              <span class="doc-count" id="reportCount">0건</span>
+            </div>
+            <div class="report-list" id="reportHistory"></div>
+          </div>
+        </section>
+
+        <!-- 관심 정책 -->
+        <section class="view" id="view-saved" role="tabpanel" aria-labelledby="tab-saved" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>내가 저장한 관심 정책</h2>
+                <p>진행 상태와 한 줄 메모를 남겨 두면 다음 신청 때 바로 이어집니다.</p>
+              </div>
+              <button type="button" class="text-btn" id="clearSavedBtn">비우기</button>
+            </div>
+          </div>
+          <div class="cards" id="savedGrid"></div>
+        </section>
+      </main>
+
+      <!-- 하단 탭 -->
+      <nav class="tabbar" role="tablist" aria-label="주요 화면">
+        <button class="tab" id="tab-roadmap" role="tab" data-tab="roadmap" aria-selected="true" aria-controls="view-roadmap">
+          <span class="tab-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="m16.2 7.8-2.9 6.3-6.5 2.1 2.9-6.3Z" />
+            </svg>
+          </span>
+          로드맵
+        </button>
+        <button class="tab" id="tab-checklist" role="tab" data-tab="checklist" aria-selected="false" aria-controls="view-checklist" tabindex="-1">
+          <span class="tab-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 11 3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+            <span class="tab-badge hidden" id="checklistBadge">0%</span>
+          </span>
+          체크리스트
+        </button>
+        <button class="tab" id="tab-quarterly" role="tab" data-tab="quarterly" aria-selected="false" aria-controls="view-quarterly" tabindex="-1">
+          <span class="tab-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+          </span>
+          분기알림
+        </button>
+        <button class="tab" id="tab-saved" role="tab" data-tab="saved" aria-selected="false" aria-controls="view-saved" tabindex="-1">
+          <span class="tab-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z" />
+            </svg>
+            <span class="tab-badge hidden" id="savedBadge">0</span>
+          </span>
+          관심정책
+        </button>
+      </nav>
+    </div>
+
+    <!-- 조건 설정 시트 -->
+    <div class="sheet" id="filterSheet" role="dialog" aria-modal="true" aria-labelledby="filterTitle" hidden>
+      <div class="sheet-inner">
+        <div class="sheet-head">
+          <div class="grabber" aria-hidden="true"></div>
+          <div class="sheet-head-row">
+            <div>
+              <h2 id="filterTitle">아이 프로필 &amp; 지역</h2>
+              <p class="sheet-sub">나이를 넣으면 지금 챙길 단계와 전환 포인트를 바로 알려드려요.</p>
+            </div>
+            <button type="button" class="icon-btn" id="closeFilterSheet" aria-label="조건 설정 닫기">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="sheet-body">
+          <div class="fieldset-group">
+            <h3>내 아이</h3>
+            <div class="field">
+              <label for="ageSelect">만 나이</label>
+              <select id="ageSelect"></select>
+              <p class="hint" id="ageHint">만 나이를 고르면 해당 단계가 자동으로 선택됩니다.</p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="birthYear">출생연도 (선택)</label>
+                <select id="birthYear"></select>
+              </div>
+              <div class="field">
+                <label for="birthMonth">출생월 (선택)</label>
+                <select id="birthMonth"></select>
+              </div>
+            </div>
+            <p class="hint">출생연도·월을 넣으면 만 나이와 다음 생일 기준 전환 시점을 계산합니다. 저장되지 않고 이 기기에만 남습니다.</p>
+          </div>
+
+          <div class="fieldset-group">
+            <h3>자격 조건</h3>
+            <div class="field">
+              <label for="regFilter">장애 등록 여부</label>
+              <select id="regFilter">
+                <option value="all">전체</option>
+                <option value="registered">장애 등록 완료</option>
+                <option value="unregistered">미등록 (조기개입 포함)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="incomeFilter">가구 소득 기준</label>
+              <select id="incomeFilter">
+                <option value="all">전체 소득 구간</option>
+                <option value="basic">기초수급·차상위</option>
+                <option value="median120">기준중위 120% 이하</option>
+                <option value="median180">기준중위 180% 이하</option>
+                <option value="none">소득 무관 지원만</option>
+              </select>
+              <p class="hint">2026년 기준중위소득: 4인 6,494,738원 · 3인 5,359,036원</p>
+            </div>
+          </div>
+
+          <div class="fieldset-group">
+            <h3>지역</h3>
+            <div class="field">
+              <label for="welfareRegion">복지 지자체 (시·군·구)</label>
+              <select id="welfareRegion"></select>
+            </div>
+            <div class="field">
+              <label for="eduRegion">관할 교육청</label>
+              <select id="eduRegion"></select>
+            </div>
+            <p class="hint">지역에 따라 달라지는 신청 창구·접수 일정을 카드에 함께 표시합니다.</p>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-ghost" id="clearProfileBtn">프로필 지우기</button>
+            <button type="button" class="btn-primary" id="applyFilterBtn">적용하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 정책 상세 시트 -->
+    <div class="sheet" id="detailSheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+      <div class="sheet-inner">
+        <div class="sheet-head">
+          <div class="grabber" aria-hidden="true"></div>
+          <div class="sheet-head-row">
+            <div>
+              <div class="badges" id="detailBadges"></div>
+              <h2 id="detailTitle">정책명</h2>
+              <p class="sheet-sub" id="detailSub"></p>
+            </div>
+            <button type="button" class="icon-btn" id="closeDetailSheet" aria-label="정책 상세 닫기">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="sheet-body" id="detailBody"></div>
+      </div>
+    </div>
+
+    <!-- 제보 시트 -->
+    <div class="sheet" id="reportSheet" role="dialog" aria-modal="true" aria-labelledby="reportTitle" hidden>
+      <div class="sheet-inner">
+        <div class="sheet-head">
+          <div class="grabber" aria-hidden="true"></div>
+          <div class="sheet-head-row">
+            <div>
+              <h2 id="reportTitle">우리 지역 기준 제보</h2>
+              <p class="sheet-sub">바뀐 금액·마감일·신청 창구를 알려주시면 다음 검수에 반영합니다.</p>
+            </div>
+            <button type="button" class="icon-btn" id="closeReportSheet" aria-label="제보 창 닫기">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <form class="sheet-body" id="reportForm">
+          <div class="field">
+            <label for="reportRegion">지역 (시·군·구 또는 교육청)</label>
+            <input id="reportRegion" type="text" required maxlength="60" placeholder="예: 서울 동작구 / 동작관악교육지원청" />
+          </div>
+          <div class="field">
+            <label for="reportPolicy">정책명</label>
+            <input id="reportPolicy" type="text" required maxlength="60" list="policyNames" placeholder="예: 발달재활서비스" />
+            <datalist id="policyNames"></datalist>
+          </div>
+          <div class="field">
+            <label for="reportContent">변경·제보 내용</label>
+            <textarea id="reportContent" required maxlength="500" rows="3" placeholder="예: 2027년 1월부터 치료지원 월 한도가 18만 원으로 올랐어요."></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-ghost" id="cancelReportBtn">취소</button>
+            <button type="submit" class="btn-primary">제보 접수</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- 데이터/스크립트: file:// 에서도 동작하도록 클래식 스크립트로 로드 -->
+    <script src="data/meta.js"></script>
+    <script src="data/policies.js"></script>
+    <script src="data/checklists.js"></script>
+    <script src="data/quarterly.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
