@@ -1,0 +1,10 @@
+{
+  "extends": "./packages/core/tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@neulpum/core": ["packages/core/src/index.ts"],
+      "@neulpum/core/*": ["packages/core/src/*"]
+    }
+  },
+  "include": ["packages/core/src/**/*.ts", "packages/core/src/**/*.tsx", "packages/core/src/types/*.d.ts", "scripts/**/*.mjs"]
+}

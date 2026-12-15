@@ -1,0 +1,31 @@
+{
+  "name": "neulpum-native",
+  "version": "0.1.0",
+  "private": true,
+  "description": "늘품 시리즈 네이티브 모노레포 — Expo + expo-sqlite + 원격 JSON 동기화",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "export:json": "node scripts/export-json.mjs",
+    "type-check": "npm run type-check -w @neulpum/core && npm run type-check -w apps/bomul && npm run type-check -w apps/aga && npm run type-check -w apps/geongang",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "npm run type-check && npm test",
+    "start:bomul": "npm run start -w apps/bomul",
+    "start:aga": "npm run start -w apps/aga",
+    "start:geongang": "npm run start -w apps/geongang",
+    "bundle:bomul": "npm run bundle -w apps/bomul",
+    "bundle:aga": "npm run bundle -w apps/aga",
+    "bundle:geongang": "npm run bundle -w apps/geongang",
+    "bundle:all": "npm run bundle:bomul && npm run bundle:aga && npm run bundle:geongang"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "~19.3.0",
+    "babel-preset-expo": "~58.0.0",
+    "typescript": "~6.0.3",
+    "vitest": "^3.2.4"
+  }
+}

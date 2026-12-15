@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-15T15:05:01.013Z",
+  "apps": {
+    "bomul": {
+      "app": "bomul",
+      "file": "bomul.json",
+      "name": "늘품보물",
+      "version": "2026.4.0",
+      "hash": "fnv1a32x2:cd84d2e3dc95cacd:36897",
+      "quarter": "2026 Q4",
+      "reviewedAt": "2026-12-15",
+      "nextReviewAt": "2027-03-15",
+      "policies": 20,
+      "checklistItems": 40
+    },
+    "aga": {
+      "app": "aga",
+      "file": "aga.json",
+      "name": "늘품아가",
+      "version": "2026.4.0",
+      "hash": "fnv1a32x2:6db6b400f8a1739a:41248",
+      "quarter": "2026 Q4",
+      "reviewedAt": "2026-12-15",
+      "nextReviewAt": "2027-03-15",
+      "policies": 18,
+      "checklistItems": 48
+    },
+    "baeum": {
+      "app": "baeum",
+      "file": "baeum.json",
+      "name": "늘품배움",
+      "version": "2026.4.0",
+      "hash": "fnv1a32x2:96b242a8cc68ca3e:31886",
+      "quarter": "2026 Q4",
+      "reviewedAt": "2026-12-15",
+      "nextReviewAt": "2027-03-15",
+      "policies": 20,
+      "checklistItems": 41
+    },
+    "cheongchun": {
+      "app": "cheongchun",
+      "file": "cheongchun.json",
+      "name": "늘품청춘",
+      "version": "2026.4.0",
+      "hash": "fnv1a32x2:44bc3102f82f1528:34391",
+      "quarter": "2026 Q4",
+      "reviewedAt": "2026-12-15",
+      "nextReviewAt": "2027-03-15",
+      "policies": 20,
+      "checklistItems": 48
+    },
+    "geongang": {
+      "app": "geongang",
+      "file": "geongang.json",
+      "name": "늘품건강",
+      "version": "2026.4.0",
+      "hash": "fnv1a32x2:d947889bec10cccd:40659",
+      "quarter": "2026 Q4",
+      "reviewedAt": "2026-12-15",
+      "nextReviewAt": "2027-03-15",
+      "policies": 18,
+      "checklistItems": 28
+    },
+    "hyo": {
+      "app": "hyo",
+      "file": "hyo.json",
+      "name": "늘품효",
+      "version": "2026.4.0",
+      "hash": "fnv1a32x2:b71a64645180b0ce:43352",
+      "quarter": "2026 Q4",
+      "reviewedAt": "2026-12-15",
+      "nextReviewAt": "2027-03-15",
+      "policies": 19,
+      "checklistItems": 48
+    },
+    "ilteo": {
+      "app": "ilteo",
+      "file": "ilteo.json",
+      "name": "늘품 · 일터",
+      "version": "2026.4.0",
+      "hash": "fnv1a32x2:b71c93b1dd83ee23:38142",
+      "quarter": "2026 Q4",
+      "reviewedAt": "2026-12-15",
+      "nextReviewAt": "2027-03-15",
+      "policies": 18,
+      "checklistItems": 38
+    },
+    "nara": {
+      "app": "nara",
+      "file": "nara.json",
+      "name": "늘품 · 나라",
+      "version": "2026.4.0",
+      "hash": "fnv1a32x2:df647deeb9c24cd0:43418",
+      "quarter": "2026 Q4",
+      "reviewedAt": "2026-12-15",
+      "nextReviewAt": "2027-03-15",
+      "policies": 18,
+      "checklistItems": 94
+    },
+    "saegil": {
+      "app": "saegil",
+      "file": "saegil.json",
+      "name": "늘품 · 새길",
+      "version": "2026.4.0",
+      "hash": "fnv1a32x2:5cee85a4dba7254a:37124",
+      "quarter": "2026 Q4",
+      "reviewedAt": "2026-12-15",
+      "nextReviewAt": "2027-03-15",
+      "policies": 18,
+      "checklistItems": 60
+    },
+    "sajangnim": {
+      "app": "sajangnim",
+      "file": "sajangnim.json",
+      "name": "늘품 · 사장님",
+      "version": "2026.4.0",
+      "hash": "fnv1a32x2:949ba12403ab540a:42000",
+      "quarter": "2026 Q4",
+      "reviewedAt": "2026-12-15",
+      "nextReviewAt": "2027-03-15",
+      "policies": 18,
+      "checklistItems": 60
+    },
+    "urijip": {
+      "app": "urijip",
+      "file": "urijip.json",
+      "name": "늘품 · 우리집",
+      "version": "2026.4.0",
+      "hash": "fnv1a32x2:d9233215df409e93:35616",
+      "quarter": "2026 Q4",
+      "reviewedAt": "2026-12-15",
+      "nextReviewAt": "2027-03-15",
+      "policies": 18,
+      "checklistItems": 48
+    },
+    "ai": {
+      "app": "ai",
+      "file": "ai.json",
+      "name": "늘품아이",
+      "version": "2026.4.0",
+      "hash": "fnv1a32x2:69b5027d24eccd27:42112",
+      "quarter": "2026 Q4",
+      "reviewedAt": "2026-12-15",
+      "nextReviewAt": "2027-03-15",
+      "policies": 20,
+      "checklistItems": 36
+    },
+    "donghaeng": {
+      "app": "donghaeng",
+      "file": "donghaeng.json",
+      "name": "늘품동행",
+      "version": "2026.4.0",
+      "hash": "fnv1a32x2:5b58929165819d57:33955",
+      "quarter": "2026 Q4",
+      "reviewedAt": "2026-12-15",
+      "nextReviewAt": "2027-03-15",
+      "policies": 24,
+      "checklistItems": 47
+    }
+  },
+  "totals": {
+    "apps": 13,
+    "policies": 249,
+    "checklistItems": 636
+  }
+}
