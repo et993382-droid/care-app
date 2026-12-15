@@ -334,8 +334,8 @@
         '통역·번역: 베트남어, 중국어, 영어, 필리핀어, 몽골어, 태국어, 러시아어, 인도네시아어, 캄보디아어, 일본어, 네팔어 등 센터별 1~4개 언어로 일상·의료·법률·교육 통역과 생활문서 번역을 지원합니다. 이중언어 환경조성: 영유아 자녀를 둔 다문화가족에 부모-자녀 상호작용, 놀이, 동화·동요 활용법을 코칭합니다. 다누리콜센터 1577-1366은 13개 언어로 상담합니다.',
       highlights: ['통역·번역 무료', '13개 언어 상담', '이중언어 코칭'],
       channel: '가족센터, 다누리콜센터 1577-1366, 다누리 포털(liveinkorea.kr)',
-      officialUrl: 'https://www.liveinkorea.kr',
-      urlLabel: '다누리 다문화가족지원 포털',
+      officialUrl: 'https://www.liveinkorea.kr/web/lay1/S1T118C120/contents.do',
+      urlLabel: '다누리 가족센터 주요 서비스',
       docs: [
         { label: '가족센터 회원등록', type: 'required' },
         { label: '신분증·외국인등록증', type: 'required' },
