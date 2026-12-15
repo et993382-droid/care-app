@@ -257,6 +257,8 @@
   function isConditional(policy) {
     if (policy.estimate && policy.estimate.conditional) return true;
     if (policy.parentAgeMax != null && state.parentAge == null) return true;
+    var band = childAgeBand();
+    if (band && band.id === 'adult' && policy.childAgeMax != null) return true;
     return false;
   }
 

@@ -223,7 +223,7 @@
       {
         id: 'schoolStart',
         kind: 'childAge',
-        bandIds: ['preschool', 'elementary'],
+        bandIds: ['preschool'],
         maxChildAge: 6,
         label: '초1 입학',
         title: '초1 입학 준비금·교육급여·방과후 자유수강권을 챙기세요',
