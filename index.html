@@ -64,6 +64,7 @@
     .card--saechulbal { --accent: linear-gradient(90deg, #34d399, #047857); }
     .card--jugeo { --accent: linear-gradient(90deg, #22d3ee, #0e7490); }
     .card--nara { --accent: linear-gradient(90deg, #60a5fa, #1d4ed8); }
+    .card--geunro { --accent: linear-gradient(90deg, #a78bfa, #6d28d9); }
     .card__top { display: flex; align-items: center; gap: 10px; }
     .card__emoji { font-size: 24px; line-height: 1; }
     .card__name { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
@@ -82,6 +83,7 @@
     .card--saechulbal ul.feats li::before { background: #a7f3d0; }
     .card--jugeo ul.feats li::before { background: #a5f3fc; }
     .card--nara ul.feats li::before { background: #bfdbfe; }
+    .card--geunro ul.feats li::before { background: #ddd6fe; }
     .card__foot { margin-top: auto; padding-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .badge { font-size: 11px; font-weight: 800; color: var(--muted); background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }
     .go {
@@ -95,6 +97,7 @@
     .card--woori .go { background: linear-gradient(135deg, #d97706, #b45309); }
     .card--saechulbal .go { background: linear-gradient(135deg, #059669, #047857); }
     .card--jugeo .go { background: linear-gradient(135deg, #0891b2, #0e7490); }
+    .card--geunro .go { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
     .go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
     section.info { margin-top: 36px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
     .info__box { background: rgba(255, 255, 255, 0.72); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
@@ -126,7 +129,7 @@
         <span>기준 분기 2026 Q4</span>
         <span>검수 2026-12-15</span>
         <span>다음 검수 2027-03-15</span>
-        <span>정책 147개 · 체크 항목 402개</span>
+        <span>정책 165개 · 체크 항목 440개</span>
       </p>
     </header>
 
@@ -331,6 +334,31 @@
         </div>
       </a>
 
+      <a class="card card--geunro" href="./geunrocare/index.html">
+        <div class="card__top">
+          <span class="card__emoji" aria-hidden="true">💜</span>
+          <div>
+            <h2 class="card__name">근로안심케어</h2>
+            <p class="card__who">실직·산재·임금체불·생계위기 근로자와 가족을 위해</p>
+          </div>
+        </div>
+        <p class="card__desc">
+          퇴직일·재해일을 넣으면 실업급여 12개월 창, 산재 시효, 부당해고 3개월까지 남은 날을 세어 보여 줍니다. 회사가 알려 주지 않는 대지급금·긴급복지·임의계속가입까지 한 화면에.
+        </p>
+        <ul class="feats">
+          <li>정책 18개 — 실업급여·국민취업지원·산재 급여·대지급금·긴급복지·실업크레딧</li>
+          <li>4상황(실직·산재·체불·위기) 골든타임 D-day 11개 규칙 자동 계산</li>
+          <li>이직 연도별 상·하한(68,100/66,048원)과 산재 2026년 고시 반영</li>
+          <li>중복 수급 제한을 반영한 예상 지원 요약, 진행 상태·메모, 지역별 창구</li>
+        </ul>
+        <div class="card__foot">
+          <span class="badge">2026 Q4 · 정책 18개</span>
+          <span class="go">앱 열기
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+          </span>
+        </div>
+      </a>
+
     </div>
 
     <section class="info">
@@ -349,7 +377,7 @@
     </section>
 
     <footer>
-      정보 제공용 길잡이입니다. 개별 수급 자격과 금액은 관할 기관(보건복지상담센터 129, 국민건강보험공단 1577-1000, 치매안심센터 1899-9988, 주민센터, 교육청, HUG 1566-9009·전세피해지원센터 1533-8119, LH 1600-1004, 병무청 1588-9090, 국가보훈부 1577-0606·제대군인지원센터 1666-9279)에서 확인하세요.
+      정보 제공용 길잡이입니다. 개별 수급 자격과 금액은 관할 기관(고용노동부 1350, 근로복지공단 1588-0075, 국민건강보험공단 1577-1000, 보건복지상담센터 129, 대한법률구조공단 132, 치매안심센터 1899-9988, 주민센터, 교육청, HUG 1566-9009·전세피해지원센터 1533-8119, LH 1600-1004, 병무청 1588-9090, 국가보훈부 1577-0606·제대군인지원센터 1666-9279)에서 확인하세요.
       · <a href="./README.md">README</a>
     </footer>
   </div>
