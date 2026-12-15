@@ -1,0 +1,13 @@
+{
+  "name": "jugeocare",
+  "version": "2026.4.0",
+  "private": true,
+  "description": "전세사기 예방·피해지원·1인가구 주거 정책을 2026년 기준으로 확인하는 웹앱 (정적 HTML, 빌드 없음)",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node tests/validate-data.mjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "keywords": ["전세사기", "전세보증금", "반환보증", "전세사기피해자", "주거급여", "청년월세", "1인가구", "버팀목"],
+  "license": "UNLICENSED"
+}

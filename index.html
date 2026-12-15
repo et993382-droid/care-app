@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#4338ca" />
-  <meta name="description" content="돌봄과 전환기를 위한 정책 길잡이 — 임신·출산·육아 아이봄케어, 발달장애 든든케어, 치매·장기요양 효도케어, 희귀·난치·암 희망메디케어, 한부모·다자녀 우리가족케어, 자립준비청년·은퇴전환 5060 새출발케어." />
+  <meta name="description" content="돌봄과 전환기를 위한 정책 길잡이 — 임신·출산·육아 아이봄케어, 발달장애 든든케어, 치매·장기요양 효도케어, 희귀·난치·암 희망메디케어, 한부모·다자녀 우리가족케어, 자립준비청년·은퇴전환 5060 새출발케어, 전세사기 예방·피해지원·1인가구 주거안심케어." />
   <title>케어 시리즈 — 돌봄과 전환기 정책 길잡이</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234338ca'/%3E%3Cpath d='M32 47 18 33a10 10 0 0 1 14-14 10 10 0 0 1 14 14Z' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <style>
@@ -62,6 +62,7 @@
     .card--hope { --accent: linear-gradient(90deg, #0ea5e9, #0369a1); }
     .card--woori { --accent: linear-gradient(90deg, #f59e0b, #b45309); }
     .card--saechulbal { --accent: linear-gradient(90deg, #34d399, #047857); }
+    .card--jugeo { --accent: linear-gradient(90deg, #22d3ee, #0e7490); }
     .card__top { display: flex; align-items: center; gap: 10px; }
     .card__emoji { font-size: 24px; line-height: 1; }
     .card__name { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
@@ -78,6 +79,7 @@
     .card--hope ul.feats li::before { background: #bae6fd; }
     .card--woori ul.feats li::before { background: #fde68a; }
     .card--saechulbal ul.feats li::before { background: #a7f3d0; }
+    .card--jugeo ul.feats li::before { background: #a5f3fc; }
     .card__foot { margin-top: auto; padding-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .badge { font-size: 11px; font-weight: 800; color: var(--muted); background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }
     .go {
@@ -90,6 +92,7 @@
     .card--hope .go { background: linear-gradient(135deg, #0ea5e9, #0369a1); }
     .card--woori .go { background: linear-gradient(135deg, #d97706, #b45309); }
     .card--saechulbal .go { background: linear-gradient(135deg, #059669, #047857); }
+    .card--jugeo .go { background: linear-gradient(135deg, #0891b2, #0e7490); }
     .go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
     section.info { margin-top: 36px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
     .info__box { background: rgba(255, 255, 255, 0.72); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
@@ -114,14 +117,14 @@
       <p class="eyebrow">CARE SERIES</p>
       <h1>돌봄과 전환기 정책 길잡이</h1>
       <p class="lead">
-        돌봄과 자립·은퇴는 시기가 바뀔 때마다 챙길 것이 달라집니다. 앱마다 그때그때 필요한 제도와 준비 서류, 신청 기한을
+        돌봄과 자립·은퇴, 주거는 시기가 바뀔 때마다 챙길 것이 달라집니다. 앱마다 그때그때 필요한 제도와 준비 서류, 신청 기한을
         한 화면에 모아 둔 정적 웹앱입니다. 설치도 로그인도 없이 브라우저에서 바로 열립니다.
       </p>
       <p class="meta">
         <span>기준 분기 2026 Q4</span>
         <span>검수 2026-12-15</span>
         <span>다음 검수 2027-03-15</span>
-        <span>정책 111개 · 체크 항목 260개</span>
+        <span>정책 129개 · 체크 항목 308개</span>
       </p>
     </header>
 
@@ -276,6 +279,31 @@
         </div>
       </a>
 
+      <a class="card card--jugeo" href="./jugeocare/index.html">
+        <div class="card__top">
+          <span class="card__emoji" aria-hidden="true">🩵</span>
+          <div>
+            <h2 class="card__name">주거안심케어</h2>
+            <p class="card__who">전세 계약·거주·피해 회복·1인가구를 위해</p>
+          </div>
+        </div>
+        <p class="card__desc">
+          계약 전 위험진단부터 보증료 지원, 피해자 결정과 LH 매입까지. 내 상태와 만료일을 넣으면 남은 기한을 세어 가장 급한 것부터 보여 줍니다.
+        </p>
+        <ul class="feats">
+          <li>정책 18개 — 안심전세앱·반환보증·소액임차인·피해자 결정·LH 매입·긴급주거</li>
+          <li>4단계 상태(계약 준비·거주·피해·월세)에 맞춘 골든타임 D-day</li>
+          <li>내 지역·보증금 기준 최우선변제액과 예상 지원 요약</li>
+          <li>서류 체크·진행 상태·메모·제보를 기기에만 저장</li>
+        </ul>
+        <div class="card__foot">
+          <span class="badge">2026 Q4 · 정책 18개</span>
+          <span class="go">앱 열기
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+          </span>
+        </div>
+      </a>
+
     </div>
 
     <section class="info">
@@ -294,7 +322,7 @@
     </section>
 
     <footer>
-      정보 제공용 길잡이입니다. 개별 수급 자격과 금액은 관할 기관(보건복지상담센터 129, 국민건강보험공단 1577-1000, 치매안심센터 1899-9988, 주민센터, 교육청)에서 확인하세요.
+      정보 제공용 길잡이입니다. 개별 수급 자격과 금액은 관할 기관(보건복지상담센터 129, 국민건강보험공단 1577-1000, 치매안심센터 1899-9988, 주민센터, 교육청, HUG 1566-9009·전세피해지원센터 1533-8119, LH 1600-1004)에서 확인하세요.
       · <a href="./README.md">README</a>
     </footer>
   </div>
