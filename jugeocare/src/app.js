@@ -1336,7 +1336,7 @@
     if (p.highlights && p.highlights.length) {
       html += '<div class="detail-block"><h4>핵심 숫자</h4><div class="overlap-chips">';
       p.highlights.forEach(function (t) {
-        html += '<span class="overlap-chip">' + esc(t) + '</span>';
+        html += '<span class="overlap-chip fact">' + esc(t) + '</span>';
       });
       html += '</div></div>';
     }

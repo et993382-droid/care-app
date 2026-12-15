@@ -1663,6 +1663,11 @@ main {
 .status-switch {
   grid-template-columns: 1fr 1fr;
 }
+.overlap-chip.fact {
+  color: var(--brand-800);
+  background: var(--brand-50);
+  border-color: var(--brand-100);
+}
 .stage-pills .pill {
   padding: 0 9px;
   font-size: 11px;
