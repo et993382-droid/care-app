@@ -5,7 +5,9 @@
 빌드 도구도, 외부 CDN도 쓰지 않습니다. `file://`로 열어도 그대로 동작합니다.
 
 - 포털: `index.html` — 13종 전체가 열려 있고, 각 행이 해당 앱으로 이동합니다.
-- 배포: GitHub Pages (`main` 브랜치 루트) → <https://et993382-droid.github.io/care-app/>
+- 배포: GitHub Pages (`gh-pages` 브랜치 루트, `main`과 같은 내용 유지) → <https://et993382-droid.github.io/care-app/>
+  - 원본 JSON: <https://et993382-droid.github.io/care-app/remote-data/> · 네이티브 모노레포: `native/`
+  - 갱신: `main`에 push 한 뒤 `git push origin main:gh-pages` (Pages가 `gh-pages`에서 서빙)
 - 기준 분기: **2026 Q4** (마지막 검수 2026-12-15 · 다음 검수 2027-03-15 · 3개월 주기)
 
 ## 13종 전체 목록
