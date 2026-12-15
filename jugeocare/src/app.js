@@ -256,7 +256,11 @@
     if (!str) return null;
     var parts = String(str).split('-');
     if (parts.length < 3) return null;
-    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    var y = Number(parts[0]);
+    var m = Number(parts[1]);
+    var day = Number(parts[2]);
+    if (!(y >= 1900 && y <= 2100) || !(m >= 1 && m <= 12) || !(day >= 1 && day <= 31)) return null;
+    var d = new Date(y, m - 1, day);
     return isNaN(d.getTime()) ? null : d;
   }
 
