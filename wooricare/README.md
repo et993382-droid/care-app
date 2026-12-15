@@ -6,6 +6,12 @@
 - 정책 18개 · 월별 체크리스트 36항목 · 분기 업데이트 4개
 - 430px 모바일 셸, 앰버 테마, 외부 CDN 없음
 
+## 화면
+
+| 맞춤 혜택 | 정책 상세 |
+| --- | --- |
+| ![맞춤 혜택 화면](docs/screenshots/roadmap.png) | ![정책 상세 화면](docs/screenshots/detail.png) |
+
 ## 실행
 
 ```bash
