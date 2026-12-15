@@ -342,16 +342,15 @@
       if (q && haystack(p).indexOf(q) === -1) return false;
       return true;
     });
-    // 내 단계에 걸리는 정책을 먼저 보여 줍니다.
-    var order = { urgent: 0, deadline: 1, transition: 2, always: 3 };
+    // 상태를 설정하면 내 단계에 걸리는 정책을 먼저, 아니면 데이터 순서(계약→거주→피해)를 지킵니다.
+    if (!hasProfile()) return list;
     return list
       .map(function (p, i) {
-        var mine = state.status && (p.stages || []).indexOf(state.status) !== -1 ? 0 : 1;
-        return { p: p, mine: mine, rank: order[p.timingType] == null ? 3 : order[p.timingType], i: i };
+        var mine = (p.stages || []).indexOf(state.status) !== -1 ? 0 : 1;
+        return { p: p, mine: mine, i: i };
       })
       .sort(function (a, b) {
         if (a.mine !== b.mine) return a.mine - b.mine;
-        if (a.rank !== b.rank) return a.rank - b.rank;
         return a.i - b.i;
       })
       .map(function (x) {
@@ -1245,12 +1244,13 @@
 
   // ── 개인 조건 문구 ─────────────────────────────────────────
   function personalNote(p) {
+    if (!hasProfile()) return '';
     var deposit = depositValue();
     var st = smallTenantInfo();
 
     if (p.id === 'small-tenant-priority') {
       return st.eligible
-        ? '내 지역(' + st.row.label + ') 기준 보증금 ' + won(st.depositMax) + ' 이하 → 최대 ' + won(st.row.priority) + ' 먼저 변제'
+        ? '내 지역(' + st.row.label + ') 기준 보증금 ' + won(st.row.depositMax) + ' 이하 → 최대 ' + won(st.row.priority) + ' 먼저 변제'
         : '내 보증금 구간(' + depositEntry(state.deposit).label + ')은 ' + st.row.label + ' 기준 ' + won(st.row.depositMax) + '을 넘습니다.';
     }
     if (p.id === 'guarantee-fee-support') {
