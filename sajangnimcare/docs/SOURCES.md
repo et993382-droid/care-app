@@ -43,6 +43,7 @@
 | --- | --- | --- |
 | 희망리턴패키지 원스톱 | 컨설팅 12,000건, 철거비 30,000건(3.3㎡당 20만·최대 600만), 법률자문 1,250건, 채무조정 1,000건, 접수 1/19·1/28~10/21 | 소상공인시장진흥공단 2026년 공고 <https://ssrf.or.kr/kr/html/sub04/0401.html?category=sc04&file_id=3953&mode=D&no=abaae44719e649e9f32b348bdd1d35f0> |
 | 점포철거비 한도 | 2025.7.11 이후 폐업 600만 원, 이전 폐업 400만 원, 부가세 제외, 자력철거 불가 | 위 공고 2절 |
+| 2026년 접수 마감 | 사업정리컨설팅 1/19~10/21 18:00, 점포철거비 1/28~10/21 18:00, 법률자문·채무조정 4/3~예산 소진 시 / 2차 수정공고 전체 50,250건·2,139억 원 | 소상공인24 마감 공고 <https://fiifii.kr/business/21485> · 금천구청 공고 <https://geumcheon.go.kr/portal/selectBbsNttView.do?bbsNo=150682&nttNo=267190> |
 | 특화취업지원 | 1차 60만(심화교육 수료) + 2차 40만(고용보험 60일 이상), 국민취업지원 연계 월 20만×6개월 | 위 공고 · <https://welfarehelper.co.kr/posts/hope-return-package/> |
 | 재기사업화 | 지원 한도 2,000만 원, 자부담률 100%→50%(자부담 1,000만 원) | 중소벤처기업부 2026 통합공고 보도자료 <https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1064370&cbIdx=86> |
 | 혁신 소상공인 창업지원 | 560명, 예산 225.5억, 1월 공고·1~2월 접수·2~3월 선정·4월 교육·6~12월 사업화 | 2026년 소상공인 지원사업 통합공고 <https://mss.go.kr/common/board/Download.do?bcIdx=1064370&cbIdx=86&streFileNm=6910739f-1d7a-4cdc-abc9-19d0ce10cdcb.pdf> |
