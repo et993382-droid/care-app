@@ -161,11 +161,13 @@ node tests/validate-data.mjs      # 또는 npm test
 
 ## 브라우저 확인 (개발용)
 
-헤드리스 Chrome으로 HTTP·`file://` 렌더와 상호작용을 확인했습니다(콘솔 오류 0건).
+Chromium(HTTP)·jsdom(`file://` 로드)에서 렌더와 상호작용을 확인했습니다. jsdom 캡처에서 콘솔 오류·예외 0건,
+Chromium에서 상태 전환·프로필 적용·상세 시트·서류 체크·ESC 닫기가 모두 동작했습니다.
 
 - 스크린샷: [`docs/screenshots/jugeocare-roadmap.png`](docs/screenshots/jugeocare-roadmap.png), [`docs/screenshots/jugeocare-detail.png`](docs/screenshots/jugeocare-detail.png)
-- 확인한 동작: 상태 적용 → 골든타임 D-day 계산, 상세 시트 서류 체크·저장·상태·메모, ESC 닫기,
-  체크리스트 진행률, 분기 전환·제보 저장, 상태 전환, 새로고침 후 상태 유지, 320/360/430/768px 가로 스크롤 없음
+- 확인한 동작: 상태 전환 → 정책·골든타임 동시 변경, 프로필 적용 → D-day 계산(2026-12-31 D-16, 만료 2개월 전 D-136),
+  상세 시트 표·서류 체크(1/7)·관심정책 저장·상태·메모, ESC 닫기, 체크리스트 진행률, 분기 전환·제보 저장,
+  새로고침 후 상태 유지(localStorage), 단계 필터 5종 한 줄 표시
 
 ## 데이터 갱신
 
