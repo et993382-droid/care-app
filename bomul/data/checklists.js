@@ -171,7 +171,7 @@
       },
       {
         id: 'm7-3',
-        text: '유치원·중·고 입학 예정이면 특수교육대상자 접수 일정 확인(지역별 7~9월)',
+        text: '유치원·중·고 입학 예정이면 특수교육대상자 접수 일정 확인(지역별 6~10월)',
         type: '신청',
         policyIds: ['special_edu_placement']
       }
@@ -207,7 +207,7 @@
         id: 'm9-2',
         text: '만 9세 도래 전 장애 등록 진행 여부 결정 (미등록 지원 종료 대비)',
         type: '점검',
-        policyIds: ['dev_rehab', 'parent_counseling', 'lang_dev']
+        policyIds: ['dev_rehab', 'parent_counseling']
       },
       {
         id: 'm9-3',
