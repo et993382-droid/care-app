@@ -283,6 +283,11 @@
     return new Date(y, m + 1, 0);
   }
 
+  /** 로컬 날짜를 YYYY-MM-DD로 (toISOString은 UTC로 바뀌어 하루 밀릴 수 있음) */
+  function ymd(d) {
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+
   function daysUntil(target) {
     return Math.round((startOfDay(target) - startOfDay(TODAY)) / 86400000);
   }
@@ -453,7 +458,7 @@
       return '계약 만료 ' + state.contractEndYear + '.' + ('0' + state.contractEndMonth).slice(-2) + ' 기준';
     if (g.anchor === 'auctionEnd') return '배당요구 종기일 ' + formatDate(state.auctionEnd);
     if (g.anchor === 'fixed') return '법정 기한 ' + formatDate(g.fixedDate);
-    if (target) return '기산일 ' + formatDate(target.toISOString().slice(0, 10));
+    if (target) return '기산일 ' + formatDate(ymd(target));
     return '날짜 없이 순서만';
   }
 
@@ -1140,9 +1145,9 @@
       var windowStart = endOfMonthOffset(state.contractEndYear, state.contractEndMonth, -6);
       ch.textContent =
         '갱신거절 통지 창 ' +
-        formatDate(windowStart.toISOString().slice(0, 10)) +
+        formatDate(ymd(windowStart)) +
         '~' +
-        formatDate(notice.toISOString().slice(0, 10)) +
+        formatDate(ymd(notice)) +
         ' · 마감까지 ' +
         (daysUntil(notice) >= 0 ? daysUntil(notice) + '일' : '지남');
     }
