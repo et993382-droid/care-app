@@ -1,0 +1,24 @@
+{
+  "name": "narasarangcare",
+  "version": "2026.4.0",
+  "private": true,
+  "description": "입영예정·현역·전역 제대군인·국가보훈 대상과 가족을 위한 2026년 정책·서류·기한 안내 웹앱 (정적 HTML, 빌드 없음)",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node tests/validate-data.mjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "keywords": [
+    "장병내일준비적금",
+    "병 봉급",
+    "나라사랑카드",
+    "전직지원금",
+    "국민내일배움카드",
+    "예비군",
+    "국가유공자",
+    "참전명예수당",
+    "보훈병원",
+    "병역명문가"
+  ],
+  "license": "UNLICENSED"
+}

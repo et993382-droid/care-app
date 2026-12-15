@@ -178,8 +178,10 @@
   function won(n) {
     var num = Number(n) || 0;
     if (num >= 100000000) {
-      var eok = Math.round((num / 100000000) * 10) / 10;
-      return String(eok).replace(/\.0$/, '') + '억 원';
+      var eok = Math.floor(num / 100000000);
+      var man = Math.round((num % 100000000) / 10000);
+      if (man === 0) return eok + '억 원';
+      return eok + '억 ' + man.toLocaleString('ko-KR') + '만 원';
     }
     if (num >= 10000) {
       var man = Math.floor(num / 10000);
@@ -484,7 +486,8 @@
   // ── 렌더: 요약 바 ──────────────────────────────────────────
   function renderSummary() {
     var list = getFilteredPolicies();
-    $('summaryCount').innerHTML = '맞춤 정책 <strong>' + esc(String(list.length)) + '</strong>건';
+    $('summaryCount').innerHTML =
+      (hasProfile() ? '맞춤 정책 ' : '정책 ') + '<strong>' + esc(String(list.length)) + '</strong>건';
 
     var items = checklistItems(state.month);
     var done = items.filter(function (it) {
