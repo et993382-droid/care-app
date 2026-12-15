@@ -60,6 +60,7 @@
     .card--dundeun { --accent: linear-gradient(90deg, #14b8a6, #0f766e); }
     .card--hyodo { --accent: linear-gradient(90deg, #6366f1, #3730a3); }
     .card--hope { --accent: linear-gradient(90deg, #0ea5e9, #0369a1); }
+    .card--woori { --accent: linear-gradient(90deg, #f59e0b, #b45309); }
     .card__top { display: flex; align-items: center; gap: 10px; }
     .card__emoji { font-size: 24px; line-height: 1; }
     .card__name { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
@@ -74,6 +75,7 @@
     .card--ibom ul.feats li::before { background: #fecdd3; }
     .card--dundeun ul.feats li::before { background: #99f6e4; }
     .card--hope ul.feats li::before { background: #bae6fd; }
+    .card--woori ul.feats li::before { background: #fde68a; }
     .card__foot { margin-top: auto; padding-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .badge { font-size: 11px; font-weight: 800; color: var(--muted); background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }
     .go {
@@ -84,6 +86,7 @@
     .card--ibom .go { background: linear-gradient(135deg, #f43f5e, #be123c); }
     .card--dundeun .go { background: linear-gradient(135deg, #0d9488, #0f766e); }
     .card--hope .go { background: linear-gradient(135deg, #0ea5e9, #0369a1); }
+    .card--woori .go { background: linear-gradient(135deg, #d97706, #b45309); }
     .go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
     section.info { margin-top: 36px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
     .info__box { background: rgba(255, 255, 255, 0.72); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
@@ -115,7 +118,7 @@
         <span>기준 분기 2026 Q4</span>
         <span>검수 2026-12-15</span>
         <span>다음 검수 2027-03-15</span>
-        <span>정책 75개 · 체크 항목 164개</span>
+        <span>정책 93개 · 체크 항목 200개</span>
       </p>
     </header>
 
@@ -211,6 +214,31 @@
           <li>확진일 +30일·퇴원일 +180일 D-day 자동 계산</li>
           <li>준비 서류를 필수·해당 시·확인으로 구분한 체크리스트</li>
           <li>진행 상태 4단계와 메모, 제보 내역을 기기에 저장</li>
+        </ul>
+        <div class="card__foot">
+          <span class="badge">2026 Q4 · 정책 18개</span>
+          <span class="go">앱 열기
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+          </span>
+        </div>
+      </a>
+
+      <a class="card card--woori" href="./wooricare/index.html">
+        <div class="card__top">
+          <span class="card__emoji" aria-hidden="true">🧡</span>
+          <div>
+            <h2 class="card__name">우리가족케어</h2>
+            <p class="card__who">한부모·조손·다문화·다자녀 가구를 위해</p>
+          </div>
+        </div>
+        <p class="card__desc">
+          가족 유형과 자녀 나이를 고르면 2026년에 실제로 받을 수 있는 지원과 예상 금액, 준비 서류를 한 화면에 모아 줍니다.
+        </p>
+        <ul class="feats">
+          <li>정책 18개 — 아동양육비·양육비 선지급·다문화 방문교육·다자녀 취득세·KTX</li>
+          <li>가구 유형 다중 선택(한부모+다자녀)과 조건별 예상 지원 요약 바</li>
+          <li>초1·만 9·12·18·25세 전환 포인트 자동 안내</li>
+          <li>진행 상태·메모·지역 제보를 기기에만 저장</li>
         </ul>
         <div class="card__foot">
           <span class="badge">2026 Q4 · 정책 18개</span>
