@@ -1,9 +1,0 @@
-{
-  "name": "geunrocare",
-  "version": "2026.4.0",
-  "private": true,
-  "description": "근로안심케어 — 실직·산재·임금체불·생계위기 근로자를 위한 2026년 정책 길잡이 (정적 웹앱)",
-  "scripts": {
-    "test": "node tests/validate-data.mjs"
-  }
-}

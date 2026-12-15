@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta
+      name="description"
+      content="늘품 · 새길 — 자립준비청년과 은퇴전환 5060이 지금 쓸 수 있는 2026년 지원을 순서대로 안내합니다."
+    />
+    <title>늘품 · 새길 — 자립·재기·은퇴 준비 정책 안내</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23FFD447'/%3E%3Cpath d='M16 25c0-6 3-10 9-11-1 7-4 10-9 11Zm0 0c0-4-2.5-7-8-8 1 5 3.5 7.5 8 8Z' fill='none' stroke='%23191F28' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+    <div class="app">
+      <header class="topbar">
+        <a class="brand" href="../index.html" aria-label="늘품 시리즈 전체 보기">
+          <span class="brand__name">늘품</span><span class="brand__sep">·</span><span class="brand__b">새길</span>
+        </a>
+        <button type="button" class="region" id="regionBtn" aria-haspopup="dialog" aria-label="내 상황과 지역 설정">
+          <span id="regionBtnText">동작구</span>
+          <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      </header>
+
+      <main id="main">
+        <!-- 홈 · 혜택 -->
+        <section class="view" id="view-home" aria-label="받을 수 있는 혜택">
+          <section class="hero" id="hero">
+            <button type="button" class="hero__cond" id="heroEdit">
+              <span id="heroCondition">내 조건 전체</span>
+              <span class="hero__condSep" aria-hidden="true">·</span>
+              <span class="hero__condEdit">변경</span>
+              <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 6 6 6-6 6" />
+              </svg>
+            </button>
+            <p class="hero__amount">
+              <span class="hero__pre">월 최대</span> <strong id="heroMoneyValue">—</strong>
+            </p>
+            <p class="hero__count"><span id="heroCap">전체 혜택</span> <b id="heroCount">0</b>건</p>
+            <p class="hero__note" id="heroNote">제도별 최대 금액이에요. 조건에 따라 달라져요</p>
+          </section>
+
+          <div id="ddayStrip"></div>
+
+          <div class="band" aria-hidden="true"></div>
+
+          <div class="filters">
+            <div class="pills" id="stagePills" role="group" aria-label="내 상황 필터"></div>
+
+            <div class="search">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.4 3.3000000000000007a7.1 7.1 0 1 0 0 14.2a7.1 7.1 0 1 0 0 -14.2ZM10.4 5.5a4.9 4.9 0 1 1 0 9.8a4.9 4.9 0 1 1 0 -9.8Z"/><rect x="13.9" y="16.5" width="7.4" height="2.7" rx="1.35" transform="rotate(45 17.6 17.85)"/></svg>
+              <label class="sr-only" for="searchInput">혜택 검색</label>
+              <input id="searchInput" type="search" placeholder="자립수당, 실업급여, 국민연금" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="listhead">
+            <h2 class="listhead__title" id="listTitle">지금 챙길 혜택</h2>
+            <p class="listhead__count" id="listCount">20건</p>
+          </div>
+
+          <ul class="list" id="policyList"></ul>
+        </section>
+
+        <!-- 체크리스트 -->
+        <section class="view" id="view-checklist" aria-label="월별 체크리스트" hidden>
+          <div class="sechead">
+            <h2 class="sechead__title">이번 달 챙길 일</h2>
+            <p class="sechead__sub" id="checklistSub">신청·서류 일정을 체크하면 진행률이 기기에 저장됩니다.</p>
+          </div>
+
+          <div class="progress">
+            <div class="progress__row">
+              <span class="progress__label">12월 진행률</span>
+              <strong class="progress__value" id="monthProgressText">0%</strong>
+            </div>
+            <div class="progress__track" aria-hidden="true"><div class="progress__fill" id="monthProgressBar"></div></div>
+          </div>
+
+          <div class="months" id="monthTabs" role="group" aria-label="월 선택"></div>
+
+          <div class="list list--plain" id="checklistList"></div>
+        </section>
+
+        <!-- 관심 -->
+        <section class="view" id="view-saved" aria-label="관심 혜택" hidden>
+          <div class="sechead">
+            <h2 class="sechead__title">내가 담은 혜택</h2>
+            <p class="sechead__sub">신청 상태와 메모를 남겨 두면 다음 신청 때 바로 이어져요.</p>
+          </div>
+          <div class="list list--plain" id="savedList"></div>
+        </section>
+
+        <!-- 안내 -->
+        <section class="view" id="view-guide" aria-label="안내" hidden>
+          <div class="sechead">
+            <h2 class="sechead__title">늘품 · 새길 안내</h2>
+            <p class="sechead__sub" id="guideSub">2026년 4분기 기준으로 검수했어요.</p>
+          </div>
+
+          <div class="sect">
+            <p class="sect__label">검수 주기</p>
+            <div class="review">
+              <div class="review__cell">
+                <span>마지막 검수</span>
+                <strong id="lastReviewed">2026.12.15</strong>
+              </div>
+              <div class="review__cell">
+                <span>다음 검수</span>
+                <strong id="nextReview">2027.03.15</strong>
+              </div>
+            </div>
+            <p class="sect__text">
+              정부 사업안내와 공식 공고가 바뀌면 금액·일정이 달라져요. 늘품은 3개월마다 다시 확인해
+              문구를 고칩니다.
+            </p>
+          </div>
+
+          <div id="quarterBlock"></div>
+
+          <div class="sect">
+            <p class="sect__label">내 조건</p>
+            <p class="sect__text" id="profileSummaryText">아직 설정하지 않았어요.</p>
+            <button type="button" class="sect__btn" id="guideProfileBtn">내 상황 설정</button>
+          </div>
+
+          <div class="sect">
+            <p class="sect__label">전화로 물어보기</p>
+            <ul class="contacts" id="contactList"></ul>
+          </div>
+
+          <div class="sect">
+            <p class="sect__label">알아두세요</p>
+            <p class="sect__text">
+              금액과 일정은 자격·소득 구간과 선정 결과에 따라 달라지고, 지역마다 접수 창구가 다릅니다.
+              신청 전에 꼭 공식 페이지에서 확인해 주세요. 이 앱은 정부·지자체 공식 앱이 아닙니다.
+            </p>
+            <p class="sect__text sect__text--muted" id="quarterNote">
+              2026년 4분기 검수 · 제보는 이 기기에만 저장됩니다.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <nav class="tabbar" role="tablist" aria-label="주요 화면">
+        <button type="button" class="tab is-active" role="tab" data-tab="home" aria-selected="true" aria-controls="view-home">
+          <span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 3.4 20.9 10.3a1.1 1.1 0 0 1-.68 1.97H3.78a1.1 1.1 0 0 1-.68-1.97Z"/><path d="M5.3 11.9h13.4v7.1a1.6 1.6 0 0 1-1.6 1.6h-2.9v-4.7h-4.4v4.7H6.9a1.6 1.6 0 0 1-1.6-1.6Z" fill-opacity=".42"/></svg></span>
+          홈
+        </button>
+        <button type="button" class="tab" role="tab" data-tab="checklist" aria-selected="false" aria-controls="view-checklist">
+          <span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="3.2" y="4.2" width="17.6" height="15.6" rx="3.2" fill-opacity=".42"/><path d="M7 11.9 9.6 14.5 14 10l2.2 2.2-6.6 6.6-4.8-4.8Z"/></svg></span>
+          체크
+        </button>
+        <button type="button" class="tab" role="tab" data-tab="saved" aria-selected="false" aria-controls="view-saved">
+          <span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6.4 3.8h11.2a1.8 1.8 0 0 1 1.8 1.8v14.6a1.4 1.4 0 0 1-2.22 1.15L12 17.9l-5.18 3.45A1.4 1.4 0 0 1 4.6 20.2V5.6a1.8 1.8 0 0 1 1.8-1.8Z"/></svg></span>
+          관심
+        </button>
+        <button type="button" class="tab" role="tab" data-tab="guide" aria-selected="false" aria-controls="view-guide">
+          <span class="tab__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.6a9.4 9.4 0 1 0 0 18.8 9.4 9.4 0 0 0 0-18.8Zm0 3a6.4 6.4 0 1 1 0 12.8 6.4 6.4 0 0 1 0-12.8Z"/><circle cx="12" cy="8" r="1.5"/><rect x="10.8" y="10.6" width="2.4" height="6.2" rx="1.2"/></svg></span>
+          안내
+        </button>
+      </nav>
+    </div>
+
+    <!-- 조건 설정 시트 -->
+    <div class="sheet" id="profileSheet" role="dialog" aria-modal="true" aria-labelledby="profileTitle" hidden>
+      <div class="sheet__scrim" data-close="profile"></div>
+      <div class="sheet__panel">
+        <div class="sheet__head">
+          <div class="grabber" aria-hidden="true"></div>
+          <div class="sheet__headrow">
+            <div>
+              <h2 class="sheet__title" id="profileTitle">내 상황</h2>
+              <p class="sheet__sub">상황과 지역을 넣으면 지금 쓸 수 있는 지원만 골라 드려요.</p>
+            </div>
+            <button type="button" class="close" data-close="profile" aria-label="닫기">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="sheet__body" id="profileFields"></div>
+        <div class="sheet__foot">
+          <button type="button" class="btn btn--ghost" id="clearProfile">지우기</button>
+          <button type="button" class="btn btn--primary" id="applyProfile">이 조건으로 보기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 혜택 상세 시트 -->
+    <div class="sheet" id="detailSheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+      <div class="sheet__scrim" data-close="detail"></div>
+      <div class="sheet__panel">
+        <div class="sheet__head">
+          <div class="grabber" aria-hidden="true"></div>
+          <div class="sheet__headrow">
+            <div class="detail__meta" id="detailMeta"></div>
+            <button type="button" class="close" data-close="detail" aria-label="닫기">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <h2 class="sheet__title sheet__title--detail" id="detailTitle">혜택</h2>
+          <p class="sheet__sub sheet__sub--detail" id="detailSub"></p>
+        </div>
+        <div class="sheet__body sheet__body--detail" id="detailBody"></div>
+        <div class="sheet__foot sheet__foot--cta">
+          <button type="button" class="cta__save" id="detailSave" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M6.6 4h10.8a1.6 1.6 0 0 1 1.6 1.6v14.6a1.2 1.2 0 0 1-1.9 1L12 17.5l-5.1 3.7a1.2 1.2 0 0 1-1.9-1V5.6A1.6 1.6 0 0 1 6.6 4Z" /></svg>
+            <span id="detailSaveText">담기</span>
+          </button>
+          <a class="cta__link" id="detailCta" href="#" target="_blank" rel="noopener">공식 페이지에서 신청하기</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="data/meta.js"></script>
+    <script src="data/policies.js"></script>
+    <script src="data/checklists.js"></script>
+    <script src="data/quarterly.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

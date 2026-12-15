@@ -1,0 +1,1149 @@
+/**
+ * 늘품보물 — 화면 렌더링과 상호작용 (플랫 UI v0.2)
+ * 데이터: data/meta.js, data/policies.js, data/checklists.js, data/quarterly.js (file:// 에서도 동작)
+ */
+(function () {
+  'use strict';
+
+  var DATA = window.NEULPUM_BOMUL || {};
+  var META = DATA.META || {};
+  var POLICIES = DATA.POLICIES || [];
+  var CHECKLISTS = DATA.CHECKLISTS || {};
+  var QUARTERS = DATA.QUARTERS || [];
+
+  var STORE_KEY = 'neulpum-bomul:v1';
+  var REG_LABEL = { registered: '등록', unregistered: '미등록' };
+  var DOC_TYPE_LABEL = { required: '필수', conditional: '해당 시', check: '기관 확인' };
+  var STATUS_LIST = ['준비 중', '신청함', '완료'];
+
+  var state = {
+    profile: { age: null, reg: 'all', income: 'all', welfare: 'seoul_dongjak', edu: 'dongjak_gwanak' },
+    stage: 'all',
+    query: '',
+    saved: {},
+    checks: {},
+    docs: {},
+    tab: 'home',
+    month: new Date().getMonth() + 1
+  };
+
+  var lastFocus = null;
+  var toastTimer = null;
+  var nearest = null;
+
+  /* ── 유틸 ─────────────────────────────── */
+  function $(sel, root) {
+    return (root || document).querySelector(sel);
+  }
+
+  function $$(sel, root) {
+    return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  }
+
+  function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  function manWon(won) {
+    var man = Math.round((won / 10000) * 10) / 10;
+    return man + '만 원';
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return '-';
+    return iso.replace(/-/g, '.');
+  }
+
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var saved = JSON.parse(raw);
+      if (saved.profile) {
+        Object.keys(state.profile).forEach(function (key) {
+          if (saved.profile[key] !== undefined) state.profile[key] = saved.profile[key];
+        });
+      }
+      if (saved.stage) state.stage = saved.stage;
+      if (saved.saved && typeof saved.saved === 'object') state.saved = saved.saved;
+      if (saved.checks && typeof saved.checks === 'object') state.checks = saved.checks;
+      if (saved.docs && typeof saved.docs === 'object') state.docs = saved.docs;
+      if (saved.month) state.month = Number(saved.month) || state.month;
+    } catch (err) {
+      /* 저장소를 못 쓰면 기본값으로 진행 */
+    }
+  }
+
+  function persist() {
+    try {
+      window.localStorage.setItem(
+        STORE_KEY,
+        JSON.stringify({
+          profile: state.profile,
+          stage: state.stage,
+          saved: state.saved,
+          checks: state.checks,
+          docs: state.docs,
+          month: state.month
+        })
+      );
+    } catch (err) {
+      /* 저장 실패는 화면을 막지 않음 */
+    }
+  }
+
+  function toast(message) {
+    var el = $('#toast');
+    if (!el) return;
+    el.textContent = message;
+    el.hidden = false;
+    el.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.remove('is-on');
+      toastTimer = setTimeout(function () {
+        el.hidden = true;
+      }, 220);
+    }, 1700);
+  }
+
+  /* ── 데이터 해석 ──────────────────────── */
+  function findPolicy(id) {
+    for (var i = 0; i < POLICIES.length; i += 1) {
+      if (POLICIES[i].id === id) return POLICIES[i];
+    }
+    return null;
+  }
+
+  function regionIdFor(p) {
+    if (p.regionType === 'edu') return state.profile.edu;
+    return state.profile.welfare;
+  }
+
+  function regionLabel(p) {
+    var list = p.regionType === 'edu' ? META.eduRegions || [] : META.welfareRegions || [];
+    var id = regionIdFor(p);
+    for (var i = 0; i < list.length; i += 1) {
+      if (list[i].id === id) return list[i].short;
+    }
+    return '전국';
+  }
+
+  function localText(p) {
+    var overrides = p.localOverrides || {};
+    var key = regionIdFor(p);
+    if (overrides[key]) return overrides[key];
+    return overrides['default'] || '';
+  }
+
+  function stageOf(age) {
+    var stages = META.stages || [];
+    for (var i = 0; i < stages.length; i += 1) {
+      if (age >= stages[i].min && age <= stages[i].max) return stages[i].id;
+    }
+    return age > 18 ? 'stage4' : 'all';
+  }
+
+  function regText(p) {
+    var labels = (p.regTypes || []).map(function (type) {
+      return REG_LABEL[type] || type;
+    });
+    return labels.join('·');
+  }
+
+  function searchText(p) {
+    return [p.name, p.summary, p.stageLabel, p.channel].concat(p.categories || []).join(' ').toLowerCase();
+  }
+
+  function matched(useQuery) {
+    var q = useQuery ? state.query.trim().toLowerCase() : '';
+    return POLICIES.filter(function (p) {
+      if (state.stage !== 'all' && (p.stages || []).indexOf(state.stage) === -1) return false;
+      if (state.profile.reg !== 'all' && (p.regTypes || []).indexOf(state.profile.reg) === -1) return false;
+      if (state.profile.income !== 'all' && (p.incomeTypes || []).indexOf(state.profile.income) === -1) {
+        return false;
+      }
+      if (q && searchText(p).indexOf(q) === -1) return false;
+      return true;
+    });
+  }
+
+  function monthlyTotal(list) {
+    var map = META.monthlyCashWon || {};
+    return list.reduce(function (sum, p) {
+      return sum + (map[p.id] || 0);
+    }, 0);
+  }
+
+  function profileConditionText() {
+    var parts = [];
+    parts.push(state.profile.age == null ? '아이 나이 미설정' : '만 ' + state.profile.age + '세');
+    if (state.profile.reg !== 'all') parts.push(REG_LABEL[state.profile.reg] + ' 장애');
+    return parts.join(' · ');
+  }
+
+  function regionShort() {
+    var list = META.welfareRegions || [];
+    for (var i = 0; i < list.length; i += 1) {
+      if (list[i].id === state.profile.welfare) return list[i].short;
+    }
+    return '전국';
+  }
+
+  /* ── 아이콘 (v0.4 듀오톤 면 아이콘 · 24 그리드) ───────── */
+  var ICON_ART = {
+    voucher: '<path d="M4.3 5.4h12.9v13.2H4.3a2.7 2.7 0 0 1-2.7-2.7V8.1a2.7 2.7 0 0 1 2.7-2.7Z"/><rect x="18.4" y="5.4" width="4" height="13.2" rx="2"/><rect x="6.4" y="8.2" width="5.6" height="1.9" rx=".95" fill-opacity=".42"/><rect x="6.4" y="13.9" width="5.6" height="1.9" rx=".95" fill-opacity=".42"/>',
+    blocks: '<rect x="3.2" y="13.1" width="7.7" height="7.7" rx="2.1"/><rect x="8.2" y="4.1" width="7.7" height="7.7" rx="2.1"/><rect x="13.1" y="13.1" width="7.7" height="7.7" rx="2.1" fill-opacity=".42"/>',
+    cash: '<path fill-rule="evenodd" d="M6.1 5.8h11.8a3.3 3.3 0 0 1 3.3 3.3v5.8a3.3 3.3 0 0 1-3.3 3.3H6.1a3.3 3.3 0 0 1-3.3-3.3V9.1a3.3 3.3 0 0 1 3.3-3.3Zm5.9 3.1a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2Z"/><circle cx="6.4" cy="12" r="1.5" fill-opacity=".42"/><circle cx="17.6" cy="12" r="1.5" fill-opacity=".42"/>',
+    medical: '<rect x="9.7" y="4.3" width="4.6" height="15.4" rx="2.2"/><rect x="4.3" y="9.7" width="15.4" height="4.6" rx="2.2"/>',
+    counsel: '<path d="M12 4.1c4.9 0 8.9 3 8.9 6.9s-4 6.9-8.9 6.9c-1 0-1.9-.1-2.8-.4l-3.8 1.6a.9.9 0 0 1-1.2-1.1l.7-2.6a6.5 6.5 0 0 1-1.8-4.4c0-3.9 4-6.9 8.9-6.9Z"/><circle cx="8.3" cy="11" r="1.25" fill-opacity=".42"/><circle cx="12" cy="11" r="1.25" fill-opacity=".42"/><circle cx="15.7" cy="11" r="1.25" fill-opacity=".42"/>',
+    transition: '<path d="M21.2 3.1a1.3 1.3 0 0 1 .5 1.5l-5.9 15.6a1.3 1.3 0 0 1-2.35.2l-3-5.1-5.1-3a1.3 1.3 0 0 1 .2-2.35L21.2 3.1Z"/><path d="M9.9 15.6 4.6 20.9a.9.9 0 0 1-1.5-.63v-3.4a1.3 1.3 0 0 1 .38-.92l4.9-4.9Z" fill-opacity=".42"/>',
+    living: '<path d="M7.9 9.4a4.1 4.1 0 0 1 8.2 0h-2.2a1.9 1.9 0 0 0-3.8 0Z"/><path d="M3.4 9.4h17.2l-1.7 9.2a2.3 2.3 0 0 1-2.3 1.9H7.4a2.3 2.3 0 0 1-2.3-1.9Z"/><rect x="8.9" y="11.6" width="1.5" height="5.6" rx=".75" fill-opacity=".42"/><rect x="13.6" y="11.6" width="1.5" height="5.6" rx=".75" fill-opacity=".42"/>',
+    device: '<path fill-rule="evenodd" d="M8.8 10.599999999999998a5.8 5.8 0 1 0 0 11.6a5.8 5.8 0 1 0 0 -11.6ZM8.8 13.099999999999998a3.3 3.3 0 1 1 0 6.6a3.3 3.3 0 1 1 0 -6.6Z"/><circle cx="16.2" cy="4.4" r="2.1"/><rect x="15.1" y="6.9" width="2.5" height="7.4" rx="1.25"/><rect x="11.2" y="10.7" width="6.4" height="2.5" rx="1.25"/><rect x="11.2" y="12.9" width="2.3" height="3.2" rx="1.15"/>',
+    care: '<path d="M12 20.6a1.6 1.6 0 0 1-1-.35C8.4 18.3 3.4 14.5 3.4 10.2A4.9 4.9 0 0 1 12 6.9a4.9 4.9 0 0 1 8.6 3.3c0 4.3-5 8.1-7.6 10.05a1.6 1.6 0 0 1-1 .35Z"/><path d="M12 9.1a2.7 2.7 0 0 1 4.8 1.8c0 2.3-2.7 4.6-4.8 6-1.4-1-3-2.3-3.8-3.7Z" fill-opacity=".42"/>',
+    education: '<path d="M12 3.9 22.1 8.3a1 1 0 0 1 0 1.85L12 14.5 1.9 10.15a1 1 0 0 1 0-1.85Z"/><path d="M6.4 12.3v3.9c0 1.8 2.5 3.2 5.6 3.2s5.6-1.4 5.6-3.2v-3.9l-5.6 2.4Z" fill-opacity=".42"/>',
+    discount: '<path fill-rule="evenodd" d="M7.9 4.4a3.5 3.5 0 1 0 0 7.0a3.5 3.5 0 1 0 0 -7.0ZM7.9 6.4a1.5 1.5 0 1 1 0 3.0a1.5 1.5 0 1 1 0 -3.0Z"/><path fill-rule="evenodd" d="M16.1 12.600000000000001a3.5 3.5 0 1 0 0 7.0a3.5 3.5 0 1 0 0 -7.0ZM16.1 14.600000000000001a1.5 1.5 0 1 1 0 3.0a1.5 1.5 0 1 1 0 -3.0Z"/><rect x="10.6" y="3.2" width="3.4" height="17.6" rx="1.7" transform="rotate(45 12.3 12)"/>',
+    family: '<circle cx="8.2" cy="7.5" r="3.1"/><path d="M2.9 19.9c0-3.4 2.4-5.6 5.3-5.6s5.3 2.2 5.3 5.6Z"/><circle cx="16.6" cy="11.6" r="2.4" fill-opacity=".42"/><path d="M13.3 19.9c0-2.6 1.5-4.5 3.3-4.5s3.3 1.9 3.3 4.5Z" fill-opacity=".42"/>'
+  };
+
+  // 카테고리(첫 번째 기준) → [아이콘, 틴트]
+  var CAT_LOOK = {
+    바우처: ['voucher', 'mint'],
+    보육: ['blocks', 'butter'],
+    현금지원: ['cash', 'peach'],
+    의료: ['medical', 'mint'],
+    심리상담: ['counsel', 'lavender'],
+    성인전환: ['transition', 'sky'],
+    생활지원: ['living', 'butter'],
+    보조기기: ['device', 'sky'],
+    돌봄: ['care', 'peach'],
+    교육: ['education', 'butter'],
+    감면: ['discount', 'lavender'],
+    가족지원: ['family', 'mint']
+  };
+
+  function policyLook(p) {
+    var cats = p.categories || [];
+    for (var i = 0; i < cats.length; i += 1) {
+      if (CAT_LOOK[cats[i]]) return CAT_LOOK[cats[i]];
+    }
+    return ['voucher', 'mint'];
+  }
+
+  function policyIcon(p) {
+    var look = policyLook(p);
+    return (
+      '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">' +
+      ICON_ART[look[0]] +
+      '</svg>'
+    );
+  }
+
+  function iconBookmark() {
+    return (
+      '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">' +
+      '<path d="M6.6 4h10.8a1.6 1.6 0 0 1 1.6 1.6v14.6a1.2 1.2 0 0 1-1.9 1L12 17.5l-5.1 3.7a1.2 1.2 0 0 1-1.9-1V5.6A1.6 1.6 0 0 1 6.6 4Z" /></svg>'
+    );
+  }
+
+  function iconCheck() {
+    return (
+      '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.4 5 5L20 6.6" /></svg>'
+    );
+  }
+
+  var CHEV =
+    '<svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+    'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5.8 6.2 6.2L9 18.2" /></svg>';
+
+  var CLOCK =
+    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4" />' +
+    '<path d="M12 7.6V12l3 1.9" /></svg>';
+
+  /* ── 홈 ──────────────────────────────── */
+  function renderHero() {
+    var list = matched(false);
+    var money = monthlyTotal(list);
+    var empty = state.profile.age == null;
+
+    $('#heroCondition').textContent = empty ? '아이 조건 넣기' : profileConditionText();
+    $('#heroCount').textContent = String(list.length);
+    $('#heroCap').textContent = empty ? '전체 혜택' : '받을 수 있는 혜택';
+    $('#hero').classList.toggle('is-empty', empty);
+
+    var valueEl = $('#heroMoneyValue');
+    var noteEl = $('#heroNote');
+
+    if (empty) {
+      valueEl.textContent = '조건을 넣어 주세요';
+      noteEl.textContent = '나이와 등록 여부를 넣으면 월 최대 금액과 혜택 수를 계산해요';
+    } else if (money > 0) {
+      valueEl.textContent = manWon(money);
+      noteEl.textContent = '각 지원의 월 기준 최대 금액을 더한 참고값이에요';
+    } else {
+      valueEl.textContent = '—';
+      noteEl.textContent = '이 조건에서는 월 정기 지원이 없어요';
+    }
+  }
+
+  function nearestDeadline() {
+    if (nearest) return nearest;
+    var list = META.deadlines || [];
+    if (!list.length) return null;
+    var today = new Date();
+    var base = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    list.forEach(function (item) {
+      var bits = String(item.monthDay).split('-');
+      var at = new Date(base.getFullYear(), Number(bits[0]) - 1, Number(bits[1]));
+      if (at.getTime() < base.getTime()) {
+        at = new Date(base.getFullYear() + 1, Number(bits[0]) - 1, Number(bits[1]));
+      }
+      var days = Math.round((at.getTime() - base.getTime()) / 86400000);
+      if (!nearest || days < nearest.days) nearest = { item: item, at: at, days: days };
+    });
+    return nearest;
+  }
+
+  // 가까운 마감(30일 이내)이 이 혜택의 것이면 행에 그대로 표시합니다.
+  function deadlineFlag(p) {
+    var near = nearestDeadline();
+    if (!near || near.item.policyId !== p.id || near.days > 30) return '';
+    return near.days === 0 ? 'D-DAY' : 'D-' + near.days;
+  }
+
+  function renderDday() {
+    var box = $('#ddayStrip');
+    var best = nearestDeadline();
+
+    if (!best) {
+      box.hidden = true;
+      box.innerHTML = '';
+      return;
+    }
+    box.hidden = false;
+    var badge = best.days === 0 ? 'D-DAY' : 'D-' + best.days;
+    var date = best.at.getMonth() + 1 + '/' + best.at.getDate();
+    var open = best.item.policyId && findPolicy(best.item.policyId) ? ' data-open="' + esc(best.item.policyId) + '"' : '';
+
+    box.innerHTML =
+      '<button type="button" class="notice"' +
+      open +
+      '><span class="notice__badge">' +
+      CLOCK +
+      esc(badge) +
+      '</span><span class="notice__text">' +
+      esc(best.item.label) +
+      '</span><span class="notice__date">' +
+      esc(date) +
+      '</span>' +
+      CHEV +
+      '</button>';
+  }
+
+  function renderPills() {
+    var stages = [{ id: 'all', label: '전체' }].concat(
+      (META.stages || []).map(function (s) {
+        return { id: s.id, label: s.label };
+      })
+    );
+    $('#stagePills').innerHTML = stages
+      .map(function (s) {
+        var on = state.stage === s.id ? ' is-on' : '';
+        return (
+          '<button type="button" class="pill' +
+          on +
+          '" data-stage="' +
+          s.id +
+          '" aria-pressed="' +
+          (on ? 'true' : 'false') +
+          '">' +
+          esc(s.label) +
+          '</button>'
+        );
+      })
+      .join('');
+  }
+
+  function rowHTML(p) {
+    var saved = !!state.saved[p.id];
+    var look = policyLook(p);
+    var flagText = deadlineFlag(p);
+    var flag = flagText ? '<span class="prow__flag">' + esc(flagText) + '</span>' : '';
+    return (
+      '<li class="prow">' +
+      '<button type="button" class="prow__main" data-open="' +
+      esc(p.id) +
+      '" aria-label="' +
+      esc(p.name) +
+      ' 자세히 보기">' +
+      '<span class="prow__icon" data-tone="' +
+      esc(look[1]) +
+      '" aria-hidden="true">' +
+      policyIcon(p) +
+      '</span>' +
+      '<span class="prow__body">' +
+      '<span class="prow__title">' +
+      esc(p.name) +
+      '</span>' +
+      '<span class="prow__amount">' +
+      flag +
+      esc((p.highlights || [])[0] || '') +
+      '</span>' +
+      '<span class="prow__target">' +
+      esc(p.stageLabel || '') +
+      ' · ' +
+      esc(regText(p)) +
+      '</span>' +
+      '</span>' +
+      '</button>' +
+      '<button type="button" class="prow__save' +
+      (saved ? ' is-on' : '') +
+      '" data-save="' +
+      esc(p.id) +
+      '" aria-pressed="' +
+      (saved ? 'true' : 'false') +
+      '" aria-label="' +
+      esc(p.name) +
+      ' 관심에 담기">' +
+      iconBookmark() +
+      '</button>' +
+      '</li>'
+    );
+  }
+
+  function renderList() {
+    var list = matched(true);
+    var box = $('#policyList');
+    if (!list.length) {
+      box.innerHTML = '<li class="empty">조건에 맞는 혜택이 없어요.<br />검색어를 지우거나 시기를 바꿔 보세요.</li>';
+    } else {
+      box.innerHTML = list.map(rowHTML).join('');
+    }
+    $('#listCount').textContent = list.length + '건';
+    $('#listTitle').textContent = state.stage === 'all' ? '지금 챙길 혜택' : stageName(state.stage) + '에 챙길 혜택';
+  }
+
+  function stageName(id) {
+    var stages = META.stages || [];
+    for (var i = 0; i < stages.length; i += 1) {
+      if (stages[i].id === id) return stages[i].label;
+    }
+    return '지금';
+  }
+
+  /* ── 상세 시트 ────────────────────────── */
+  function detailHTML(p) {
+    var parts = [];
+
+    parts.push(
+      '<div class="dblock"><p class="dblock__label">받는 혜택</p>' +
+        '<p class="dlead">' +
+        esc((p.highlights || [])[0] || '') +
+        '</p>' +
+        '<p class="dtext">' +
+        esc(p.benefit) +
+        '</p>' +
+        tableHTML(p.table) +
+        '</div>'
+    );
+
+    if ((p.ageRules || []).length) {
+      parts.push(
+        '<div class="dblock"><p class="dblock__label">신청 대상</p><ul class="dlist">' +
+          p.ageRules
+            .map(function (rule) {
+              return '<li>' + esc(rule) + '</li>';
+            })
+            .join('') +
+          '</ul></div>'
+      );
+    }
+
+    if ((p.docs || []).length) {
+      var done = state.docs[p.id] || [];
+      parts.push(
+        '<div class="dblock"><p class="dblock__label">준비 서류 · 체크해 두세요</p><ul class="docs">' +
+          p.docs
+            .map(function (doc, index) {
+              var on = done.indexOf(index) !== -1;
+              return (
+                '<li class="doc' +
+                (on ? ' is-done' : '') +
+                '" data-doc="' +
+                esc(p.id) +
+                '" data-doc-index="' +
+                index +
+                '" role="checkbox" aria-checked="' +
+                (on ? 'true' : 'false') +
+                '" tabindex="0">' +
+                '<span class="doc__box">' +
+                iconCheck() +
+                '</span>' +
+                '<span class="doc__body"><span class="doc__label">' +
+                esc(doc.label) +
+                '</span>' +
+                (doc.note ? '<span class="doc__note">' + esc(doc.note) + '</span>' : '') +
+                '</span>' +
+                '<span class="doc__type" data-type="' +
+                esc(doc.type) +
+                '">' +
+                esc(DOC_TYPE_LABEL[doc.type] || '') +
+                '</span></li>'
+              );
+            })
+            .join('') +
+          '</ul></div>'
+      );
+    }
+
+    var local = localText(p);
+    if (local) {
+      parts.push(
+        '<div class="dblock"><p class="dblock__label">' +
+          esc(regionLabel(p)) +
+          ' 기준</p><div class="note-box note-box--butter">' +
+          esc(local) +
+          '</div></div>'
+      );
+    }
+
+    if (p.caution) {
+      parts.push(
+        '<div class="dblock"><p class="dblock__label">놓치면 아쉬워요</p><div class="note-box">' +
+          esc(p.caution) +
+          '</div></div>'
+      );
+    }
+
+    if ((p.overlapTags || []).length) {
+      parts.push(
+        '<div class="dblock"><p class="dblock__label">함께 받을 때 확인할 것</p><div class="overlap">' +
+          p.overlapTags
+            .map(function (tag) {
+              return '<span class="chip">' + esc(tag) + '</span>';
+            })
+            .join('') +
+          '</div></div>'
+      );
+    }
+
+    parts.push(
+      '<div class="dblock"><p class="dblock__label">신청 창구</p>' +
+        '<p class="dtext">' +
+        esc(p.channel) +
+        '</p>' +
+        '<p class="dtext">' +
+        esc(p.timing) +
+        '</p>' +
+        '<a class="linkrow" href="' +
+        esc(p.officialUrl) +
+        '" target="_blank" rel="noopener"><span>' +
+        esc(p.urlLabel || '공식 안내 보기') +
+        '</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.4 16.6 16.6 7.4M9.4 7.2h7.4v7.4" /></svg></a>' +
+        '<p class="dtext" style="font-size:11px;color:#8B95A1;margin-top:10px">' +
+        esc(p.verifiedQuarter) +
+        ' 기준 검수</p></div>'
+    );
+
+    return parts.join('');
+  }
+
+  function tableHTML(table) {
+    if (!table) return '';
+    return (
+      '<table class="dtable"><caption>' +
+      esc(table.title) +
+      '</caption><thead><tr>' +
+      table.head
+        .map(function (h) {
+          return '<th scope="col">' + esc(h) + '</th>';
+        })
+        .join('') +
+      '</tr></thead><tbody>' +
+      table.rows
+        .map(function (row) {
+          return (
+            '<tr>' +
+            row
+              .map(function (cell) {
+                return '<td>' + esc(cell) + '</td>';
+              })
+              .join('') +
+            '</tr>'
+          );
+        })
+        .join('') +
+      '</tbody></table>'
+    );
+  }
+
+  function openDetail(id) {
+    var p = findPolicy(id);
+    if (!p) return;
+
+    var flagText = deadlineFlag(p);
+    $('#detailMeta').innerHTML =
+      '<span class="detail__cat">' +
+      esc((p.categories || []).join(' · ')) +
+      '</span>' +
+      (flagText ? '<span class="prow__flag">' + esc(flagText) + ' 마감</span>' : '');
+    $('#detailTitle').textContent = p.name;
+    $('#detailTitle').dataset.id = p.id;
+    $('#detailSub').textContent = p.stageLabel + ' · ' + p.summary;
+    $('#detailBody').innerHTML = detailHTML(p);
+    $('#detailBody').scrollTop = 0;
+
+    var cta = $('#detailCta');
+    cta.href = p.officialUrl;
+    syncDetailSave(p);
+
+    openSheet('detail');
+  }
+
+  function syncDetailSave(p) {
+    var on = !!state.saved[p.id];
+    var btn = $('#detailSave');
+    btn.classList.toggle('is-on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('#detailSaveText').textContent = on ? '담았어요' : '담기';
+  }
+
+  function refreshDetail() {
+    var id = $('#detailTitle').dataset.id;
+    if (!id) return;
+    var p = findPolicy(id);
+    if (p) $('#detailBody').innerHTML = detailHTML(p);
+  }
+
+  /* ── 체크리스트 ───────────────────────── */
+  function monthItems(month) {
+    return CHECKLISTS[month] || CHECKLISTS[String(month)] || [];
+  }
+
+  function checkedIds(month) {
+    return state.checks[month] || state.checks[String(month)] || [];
+  }
+
+  function renderChecklist() {
+    var items = monthItems(state.month);
+    var done = checkedIds(state.month);
+    var percent = items.length ? Math.round((done.length / items.length) * 100) : 0;
+
+    $('#monthProgressText').textContent = percent + '%';
+    $('#monthProgressBar').style.width = percent + '%';
+    $('.progress__label').textContent = state.month + '월 진행률';
+    $('#checklistSub').textContent = items.length
+      ? items.length + '개 중 ' + done.length + '개를 챙겼어요. 체크한 내용은 이 기기에 저장됩니다.'
+      : '이번 달에 챙길 일이 없어요. 다른 달을 눌러 보세요.';
+
+    var months = [];
+    for (var m = 1; m <= 12; m += 1) {
+      var all = monthItems(m);
+      var ok = checkedIds(m);
+      var cls = 'month';
+      if (m === state.month) cls += ' is-on';
+      if (all.length && ok.length === all.length) cls += ' is-done';
+      months.push(
+        '<button type="button" class="' +
+          cls +
+          '" data-month="' +
+          m +
+          '" aria-pressed="' +
+          (m === state.month ? 'true' : 'false') +
+          '">' +
+          m +
+          '월</button>'
+      );
+    }
+    $('#monthTabs').innerHTML = months.join('');
+
+    var strip = $('#monthTabs');
+    var activeMonth = strip.querySelector('.month.is-on');
+    if (activeMonth) {
+      var sr = strip.getBoundingClientRect();
+      var ar = activeMonth.getBoundingClientRect();
+      strip.scrollLeft += ar.left - sr.left - (strip.clientWidth - ar.width) / 2;
+    }
+
+    if (!items.length) {
+      $('#checklistList').innerHTML = '<p class="empty">이번 달은 체크할 일정이 없어요.</p>';
+      return;
+    }
+
+    $('#checklistList').innerHTML = items
+      .map(function (item) {
+        var on = done.indexOf(item.id) !== -1;
+        return (
+          '<div class="ckitem' +
+          (on ? ' is-done' : '') +
+          '" data-check="' +
+          esc(item.id) +
+          '" role="checkbox" aria-checked="' +
+          (on ? 'true' : 'false') +
+          '" tabindex="0">' +
+          '<span class="ckitem__box">' +
+          iconCheck() +
+          '</span>' +
+          '<span class="ckitem__body"><p class="ckitem__text">' +
+          esc(item.text) +
+          '</p><span class="ckitem__tag">' +
+          esc(item.type) +
+          '</span></span></div>'
+        );
+      })
+      .join('');
+  }
+
+  function toggleCheck(id) {
+    var key = String(state.month);
+    var list = (state.checks[key] || []).slice();
+    var at = list.indexOf(id);
+    if (at === -1) list.push(id);
+    else list.splice(at, 1);
+    state.checks[key] = list;
+    persist();
+    renderChecklist();
+  }
+
+  /* ── 관심 ─────────────────────────────── */
+  function renderSaved() {
+    var ids = Object.keys(state.saved);
+    if (!ids.length) {
+      $('#savedList').innerHTML =
+        '<p class="empty">아직 담은 혜택이 없어요.<br />혜택 목록의 북마크를 누르면 여기에 모여요.</p>';
+      return;
+    }
+    ids.sort(function (a, b) {
+      return (state.saved[b].at || 0) - (state.saved[a].at || 0);
+    });
+    $('#savedList').innerHTML = ids
+      .map(function (id) {
+        var p = findPolicy(id);
+        if (!p) return '';
+        var entry = state.saved[id];
+        return (
+          '<div class="savedrow">' +
+          '<div class="savedrow__top"><div>' +
+          '<h3 class="savedrow__title">' +
+          esc(p.name) +
+          '</h3>' +
+          '<p class="savedrow__amount">' +
+          esc((p.highlights || [])[0] || '') +
+          '</p></div>' +
+          '<button type="button" class="savedrow__remove" data-unsave="' +
+          esc(id) +
+          '">빼기</button></div>' +
+          '<div class="statuses">' +
+          STATUS_LIST.map(function (status) {
+            var on = (entry.status || STATUS_LIST[0]) === status;
+            return (
+              '<button type="button" class="status' +
+              (on ? ' is-on' : '') +
+              '" data-status="' +
+              esc(status) +
+              '" data-status-id="' +
+              esc(id) +
+              '">' +
+              esc(status) +
+              '</button>'
+            );
+          }).join('') +
+          '</div>' +
+          '<input class="memo" type="text" maxlength="60" placeholder="메모 (예: 12/20 주민센터 방문)" value="' +
+          esc(entry.memo || '') +
+          '" data-memo="' +
+          esc(id) +
+          '" aria-label="메모" />' +
+          '</div>'
+        );
+      })
+      .join('');
+  }
+
+  function toggleSave(id) {
+    if (state.saved[id]) {
+      delete state.saved[id];
+      toast('관심에서 뺐어요');
+    } else {
+      state.saved[id] = { status: STATUS_LIST[0], memo: '', at: Date.now() };
+      toast('관심에 담았어요');
+    }
+    persist();
+    renderList();
+    renderSaved();
+    var current = $('#detailTitle').dataset.id;
+    if (current === id) {
+      var p = findPolicy(id);
+      if (p) syncDetailSave(p);
+    }
+  }
+
+  /* ── 안내 ─────────────────────────────── */
+  function renderGuide() {
+    $('#lastReviewed').textContent = fmtDate(META.lastReviewedAt);
+    $('#nextReview').textContent = fmtDate(META.nextReviewAt);
+    $('#quarterNote').textContent =
+      (META.currentQuarterLabel || '') + ' 검수 · ' + ((META.reporting || {}).storageHint || '');
+
+    var text = [];
+    if (state.profile.age != null) text.push('만 ' + state.profile.age + '세');
+    if (state.profile.reg !== 'all') text.push(REG_LABEL[state.profile.reg] + ' 장애');
+    else text.push('등록 여부 전체');
+    text.push(regionShort());
+    $('#profileSummaryText').textContent = text.join(' · ');
+
+    $('#contactList').innerHTML = (META.contacts || [])
+      .map(function (c) {
+        return (
+          '<li><span><span class="contacts__name">' +
+          esc(c.name) +
+          '</span><span class="contacts__note">' +
+          esc(c.note) +
+          '</span></span><a class="contacts__tel" href="tel:' +
+          esc(String(c.phone).replace(/[^0-9]/g, '')) +
+          '">' +
+          esc(c.phone) +
+          '</a></li>'
+        );
+      })
+      .join('');
+  }
+
+  /* ── 탭 ──────────────────────────────── */
+  function switchTab(tab) {
+    state.tab = tab;
+    $$('.tab').forEach(function (btn) {
+      var on = btn.dataset.tab === tab;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    ['home', 'checklist', 'saved', 'guide'].forEach(function (name) {
+      var view = $('#view-' + name);
+      if (view) view.hidden = name !== tab;
+    });
+    if (tab === 'checklist') renderChecklist();
+    if (tab === 'saved') renderSaved();
+    if (tab === 'guide') renderGuide();
+    window.scrollTo(0, 0);
+  }
+
+  /* ── 시트 열고 닫기 ───────────────────── */
+  function openSheet(name) {
+    var sheet = name === 'detail' ? $('#detailSheet') : $('#profileSheet');
+    if (!sheet) return;
+    lastFocus = document.activeElement;
+    sheet.hidden = false;
+    document.body.style.overflow = 'hidden';
+    window.requestAnimationFrame(function () {
+      sheet.classList.add('is-open');
+    });
+    var focus = sheet.querySelector('.close');
+    if (focus) focus.focus({ preventScroll: true });
+  }
+
+  function closeSheet(name) {
+    var sheet = name === 'detail' ? $('#detailSheet') : $('#profileSheet');
+    if (!sheet) return;
+    sheet.classList.remove('is-open');
+    document.body.style.overflow = '';
+    setTimeout(function () {
+      sheet.hidden = true;
+    }, 280);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    lastFocus = null;
+  }
+
+  /* ── 조건 설정 ────────────────────────── */
+  function fillSelects() {
+    var income = $('#incomeSelect');
+    income.innerHTML =
+      '<option value="all">전체 소득 구간</option>' +
+      (META.incomeLevels || [])
+        .map(function (level) {
+          return '<option value="' + esc(level.id) + '">' + esc(level.label) + '</option>';
+        })
+        .join('');
+
+    var welfare = $('#welfareSelect');
+    welfare.innerHTML = (META.welfareRegions || [])
+      .map(function (r) {
+        return '<option value="' + esc(r.id) + '">' + esc(r.label) + '</option>';
+      })
+      .join('');
+
+    var edu = $('#eduSelect');
+    edu.innerHTML = (META.eduRegions || [])
+      .map(function (r) {
+        return '<option value="' + esc(r.id) + '">' + esc(r.label) + '</option>';
+      })
+      .join('');
+  }
+
+  function syncProfileForm() {
+    $('#ageInput').value = state.profile.age == null ? '' : String(state.profile.age);
+    $('#incomeSelect').value = state.profile.income;
+    $('#welfareSelect').value = state.profile.welfare;
+    $('#eduSelect').value = state.profile.edu;
+    $$('#regSeg .seg__btn').forEach(function (btn) {
+      btn.classList.toggle('is-on', btn.dataset.reg === state.profile.reg);
+    });
+    updateAgeHint();
+  }
+
+  function updateAgeHint() {
+    var value = $('#ageInput').value.trim();
+    var hint = $('#ageHint');
+    if (!value) {
+      hint.textContent = '만 나이는 생일이 지난 기준이에요.';
+      return;
+    }
+    var age = Number(value);
+    if (isNaN(age) || age < 0 || age > 19) {
+      hint.textContent = '0~19세 사이로 넣어 주세요.';
+      return;
+    }
+    hint.textContent = '만 ' + age + '세 → ' + stageName(stageOf(age)) + ' 단계로 골라 드려요.';
+  }
+
+  function applyProfile() {
+    var value = $('#ageInput').value.trim();
+    var age = value === '' ? null : Number(value);
+    if (age != null && (isNaN(age) || age < 0 || age > 19)) {
+      toast('나이는 0~19세로 넣어 주세요');
+      return;
+    }
+    var regOn = $('#regSeg .seg__btn.is-on');
+    state.profile.age = age;
+    state.profile.reg = regOn ? regOn.dataset.reg : 'all';
+    state.profile.income = $('#incomeSelect').value;
+    state.profile.welfare = $('#welfareSelect').value;
+    state.profile.edu = $('#eduSelect').value;
+    if (age == null) state.stage = 'all';
+    else if (state.stage === 'all' || stageOf(age) !== state.stage) state.stage = stageOf(age);
+    persist();
+    renderAll();
+    closeSheet('profile');
+    toast('조건에 맞는 혜택을 다시 골랐어요');
+  }
+
+  /* ── 전체 렌더 ────────────────────────── */
+  function renderAll() {
+    renderHero();
+    renderPills();
+    renderList();
+    $('#regionBtnText').textContent = regionShort();
+    if (state.tab === 'checklist') renderChecklist();
+    if (state.tab === 'saved') renderSaved();
+    if (state.tab === 'guide') renderGuide();
+  }
+
+  /* ── 이벤트 ──────────────────────────── */
+  function onDocumentClick(event) {
+    var target = event.target;
+
+    var closeBtn = target.closest('[data-close]');
+    if (closeBtn) {
+      closeSheet(closeBtn.getAttribute('data-close'));
+      return;
+    }
+
+    var saveBtn = target.closest('[data-save]');
+    if (saveBtn) {
+      event.stopPropagation();
+      toggleSave(saveBtn.getAttribute('data-save'));
+      return;
+    }
+
+    var openCard = target.closest('[data-open]');
+    if (openCard) {
+      openDetail(openCard.getAttribute('data-open'));
+      return;
+    }
+
+    var pill = target.closest('[data-stage]');
+    if (pill) {
+      state.stage = pill.getAttribute('data-stage');
+      renderHero();
+      renderPills();
+      renderList();
+      return;
+    }
+
+    var doc = target.closest('[data-doc]');
+    if (doc) {
+      var id = doc.getAttribute('data-doc');
+      var index = Number(doc.getAttribute('data-doc-index'));
+      var list = (state.docs[id] || []).slice();
+      var at = list.indexOf(index);
+      if (at === -1) list.push(index);
+      else list.splice(at, 1);
+      state.docs[id] = list;
+      persist();
+      refreshDetail();
+      return;
+    }
+
+    var check = target.closest('[data-check]');
+    if (check) {
+      toggleCheck(check.getAttribute('data-check'));
+      return;
+    }
+
+    var month = target.closest('[data-month]');
+    if (month) {
+      state.month = Number(month.getAttribute('data-month'));
+      persist();
+      renderChecklist();
+      return;
+    }
+
+    var status = target.closest('[data-status-id]');
+    if (status) {
+      var sid = status.getAttribute('data-status-id');
+      if (state.saved[sid]) {
+        state.saved[sid].status = status.getAttribute('data-status');
+        persist();
+        renderSaved();
+      }
+      return;
+    }
+
+    var unsave = target.closest('[data-unsave]');
+    if (unsave) {
+      toggleSave(unsave.getAttribute('data-unsave'));
+      return;
+    }
+
+    var tab = target.closest('.tab');
+    if (tab) {
+      switchTab(tab.dataset.tab);
+      return;
+    }
+
+    if (target.closest('#detailSave')) {
+      var currentId = $('#detailTitle').dataset.id;
+      if (currentId) toggleSave(currentId);
+      return;
+    }
+
+    if (target.closest('#heroEdit') || target.closest('#regionBtn') || target.closest('#guideProfileBtn')) {
+      syncProfileForm();
+      openSheet('profile');
+      return;
+    }
+
+    if (target.closest('#applyProfile')) {
+      applyProfile();
+      return;
+    }
+
+    if (target.closest('#clearProfile')) {
+      state.profile = { age: null, reg: 'all', income: 'all', welfare: 'seoul_dongjak', edu: 'dongjak_gwanak' };
+      state.stage = 'all';
+      persist();
+      syncProfileForm();
+      renderAll();
+      toast('조건을 지웠어요');
+      return;
+    }
+
+    var reg = target.closest('[data-reg]');
+    if (reg) {
+      $$('#regSeg .seg__btn').forEach(function (btn) {
+        btn.classList.remove('is-on');
+      });
+      reg.classList.add('is-on');
+      return;
+    }
+  }
+
+  function onDocumentKeydown(event) {
+    if (event.key === 'Escape') {
+      if ($('#detailSheet').classList.contains('is-open')) {
+        closeSheet('detail');
+        return;
+      }
+      if ($('#profileSheet').classList.contains('is-open')) {
+        closeSheet('profile');
+        return;
+      }
+    }
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    var card = event.target.closest && event.target.closest('[data-open]');
+    if (card) {
+      event.preventDefault();
+      openDetail(card.getAttribute('data-open'));
+      return;
+    }
+    var check = event.target.closest && event.target.closest('[data-check]');
+    if (check) {
+      event.preventDefault();
+      toggleCheck(check.getAttribute('data-check'));
+      return;
+    }
+    var docRow = event.target.closest && event.target.closest('[data-doc]');
+    if (docRow) {
+      event.preventDefault();
+      docRow.click();
+    }
+  }
+
+  function bind() {
+    document.addEventListener('click', onDocumentClick);
+    document.addEventListener('keydown', onDocumentKeydown);
+
+    var search = $('#searchInput');
+    if (search) {
+      search.addEventListener('input', function () {
+        state.query = search.value;
+        renderList();
+      });
+    }
+
+    var age = $('#ageInput');
+    if (age) age.addEventListener('input', updateAgeHint);
+
+    var savedList = $('#savedList');
+    if (savedList) {
+      savedList.addEventListener('change', function (event) {
+        var memo = event.target.closest('[data-memo]');
+        if (!memo) return;
+        var id = memo.getAttribute('data-memo');
+        if (state.saved[id]) {
+          state.saved[id].memo = memo.value.slice(0, 60);
+          persist();
+        }
+      });
+    }
+  }
+
+  function init() {
+    load();
+
+    // 데이터에 없는 저장값은 버립니다.
+    Object.keys(state.saved).forEach(function (id) {
+      if (!findPolicy(id)) delete state.saved[id];
+    });
+
+    fillSelects();
+    syncProfileForm();
+    bind();
+
+    if (state.profile.age != null && state.stage === 'all') state.stage = stageOf(state.profile.age);
+
+    renderDday();
+    renderAll();
+
+    switchTab('home');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

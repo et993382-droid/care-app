@@ -1,165 +1,107 @@
-# 케어 시리즈 (Care Series)
+# 늘품 — 우리 가족을 챙기는 13개의 다정한 안내서
 
-돌봄을 맡은 보호자와, 자립·은퇴라는 전환점에 선 사람이 **"지금 무엇을 신청하고 무엇을 준비해야 하는지"**를 한 화면에서 확인하는 정적 웹앱 모음입니다. 빌드 도구도, 외부 CDN도, 서버도 쓰지 않습니다. `index.html`을 열면 바로 동작하고, GitHub Pages에 올리면 그대로 URL이 됩니다.
+가족의 시기마다 필요한 정부·지자체 지원을 13개의 앱으로 나눠 담은 정적 웹 앱 모음입니다.
+포털(`index.html`)에서 13종을 고르고, 각 앱에서 내 조건에 맞는 정책·신청 서류·월별 체크리스트를 확인합니다.
+빌드 도구도, 외부 CDN도 쓰지 않습니다. `file://`로 열어도 그대로 동작합니다.
 
-| 앱 | 누구를 위한 앱 | 담긴 내용 | 경로 |
-|---|---|---|---|
-| 💗 **아이봄케어** | 임신·출산·영유아 자녀를 키우는 부모 | 정책 18개 · 월별 체크리스트 48항목 · D-Day 12개 규칙 | [`./ibomcare/`](./ibomcare/) |
-| 💚 **든든케어** | 발달장애 아이를 키우는 부모 | 정책 20개 · 월별 체크리스트 12개월 · 분기 갱신 기록 | [`./dundeuncare/`](./dundeuncare/) |
-| 💜 **효도케어** | 치매·장기요양 어르신을 돌보는 가족 | 정책 19개 · 월별 체크리스트 48항목 · 분기 갱신 기록 | [`./hyodocare/`](./hyodocare/) |
-| 💙 **희망메디케어** | 희귀·난치·암환자를 돌보는 가족 | 정책 18개 · 월별 체크리스트 12개월 · 분기 갱신 기록 | [`./hopemedicare/`](./hopemedicare/) |
-| 🧡 **우리가족케어** | 한부모·조손·다문화·다자녀 가구 | 정책 18개 · 월별 체크리스트 36항목 · 가구 유형 다중 선택 | [`./wooricare/`](./wooricare/) |
-| 🌱 **새출발케어** | 자립준비청년(보호종료 5년 이내)·은퇴전환 5060 | 정책 18개 · 체크리스트 60항목 · 골든타임 D-day 계산 · 분기 갱신 기록 | [`./saechulbalcare/`](./saechulbalcare/) |
-| 🩵 **주거안심케어** | 전세 계약·거주·피해 회복·1인가구 | 정책 18개 · 체크리스트 48항목 · 4단계 골든타임 D-day · 최우선변제 계산 | [`./jugeocare/`](./jugeocare/) |
-| 🎖️ **나라사랑케어** | 입영예정·현역·전역 제대군인·국가보훈 대상과 가족 | 정책 18개 · 체크리스트 94항목 · 4구분 기한 D-day · **공개 저장소 개인정보 미포함** 검사 | [`./narasarangcare/`](./narasarangcare/) |
-| 💜 **근로안심케어** | 실직·산재·임금체불·생계위기 근로자와 가족 | 정책 18개 · 체크리스트 38항목 · 4상황 골든타임 D-day 11개 · **공개 저장소 개인정보 미포함** 검사 | [`./geunrocare/`](./geunrocare/) |
-| 💼 **사장님케어** | 예비창업·영업중·경영위기·폐업재기 소상공인 | 정책 18개 · 체크리스트 60항목 · 단계 자동 매칭 · 신청 창 D-day · 세무 캘린더 | [`./sajangnimcare/`](./sajangnimcare/) |
+- 포털: `index.html` — 13종 전체가 열려 있고, 각 행이 해당 앱으로 이동합니다.
+- 배포: GitHub Pages (`main` 브랜치 루트) → <https://et993382-droid.github.io/care-app/>
+- 기준 분기: **2026 Q4** (마지막 검수 2026-12-15 · 다음 검수 2027-03-15 · 3개월 주기)
 
-- 기준 분기: **2026 Q4** (검수 2026-12-15, 다음 검수 2027-03-15)
-- 모든 수치는 2026년 고시·사업안내에서 확인했고, 정책별 출처는 각 앱의 `docs/SOURCES.md`에 있습니다.
-- 저장 데이터(관심정책·체크·제보)는 브라우저 `localStorage`에만 남습니다. 서버·로그인·전송 없음.
+## 13종 전체 목록
 
-## 바로 열기
-
-이 저장소의 루트 `index.html`이 열 앱으로 들어가는 포털입니다.
-
-```bash
-# 저장소 루트에서
-python3 -m http.server 8080
-# → http://localhost:8080          (포털)
-# → http://localhost:8080/ibomcare/
-# → http://localhost:8080/dundeuncare/
-# → http://localhost:8080/hyodocare/
-# → http://localhost:8080/hopemedicare/
-# → http://localhost:8080/wooricare/
-# → http://localhost:8080/saechulbalcare/
-# → http://localhost:8080/jugeocare/
-# → http://localhost:8080/narasarangcare/
-# → http://localhost:8080/geunrocare/
-# → http://localhost:8080/sajangnimcare/
-```
-
-파일로 바로 열어도 됩니다: `ibomcare/index.html`, `dundeuncare/index.html`, `hyodocare/index.html`, `hopemedicare/index.html`, `wooricare/index.html`, `saechulbalcare/index.html`, `jugeocare/index.html`, `narasarangcare/index.html`, `geunrocare/index.html`, `sajangnimcare/index.html`.
-
-### GitHub Pages
-
-Settings → Pages → Source: **Deploy from a branch** → Branch: `main` / `/ (root)` → Save.
-잠시 뒤 `https://<계정>.github.io/care-app/` 에서 포털이 열리고, 각 앱은 `/care-app/ibomcare/`, `/care-app/dundeuncare/`, `/care-app/hyodocare/`, `/care-app/hopemedicare/`, `/care-app/wooricare/`, `/care-app/saechulbalcare/`, `/care-app/jugeocare/`, `/care-app/narasarangcare/`, `/care-app/geunrocare/`, `/care-app/sajangnimcare/` 로 접속됩니다.
+| # | 이름 | 폴더 | 대상 | 정책 | 체크리스트 |
+|---|---|---|---|---|---|
+| 01 | 늘품보물 | `bomul/` | 장애아동 · 발달지원 | 20 | 40 |
+| 02 | 늘품아가 | `aga/` | 임신 · 출산 · 영유아 | 18 | 48 |
+| 03 | 늘품아이 | `ai/` | 육아 · 아동 · 교육 | 20 | 36 |
+| 04 | 늘품효 | `hyo/` | 부모님 · 어르신 돌봄 | 19 | 48 |
+| 05 | 늘품건강 | `geongang/` | 의료비 · 질환 · 재활 | 18 | 28 |
+| 06 | 늘품새길 | `saegil/` | 자립준비청년 · 은퇴전환 5060 | 18 | 60 |
+| 07 | 늘품사장님 | `sajangnim/` | 소상공인 · 자영업자 · 폐업재기 | 18 | 60 |
+| 08 | 늘품우리집 | `urijip/` | 전세사기 예방 · 피해지원 · 월세 | 18 | 48 |
+| 09 | 늘품나라 | `nara/` | 입영 · 복무 · 전역 · 보훈 | 18 | 94 |
+| 10 | 늘품일터 | `ilteo/` | 실직 · 산재 · 임금체불 · 생계위기 | 18 | 38 |
+| 11 | 늘품배움 | `baeum/` | 교육비 · 훈련 · 평생교육 | 20 | 41 |
+| 12 | 늘품청춘 | `cheongchun/` | 청년 취업 · 주거 · 금융 | 20 | 48 |
+| 13 | 늘품동행 | `donghaeng/` | 성인 장애인 · 보호자 · 돌봄가족 | 24 | 47 |
+| | **합계** | **13종** | | **249** | **636** |
 
 ## 폴더 구조
 
 ```
 care-app/
-├── index.html                     # 케어 시리즈 포털 (앱 링크)
+├── index.html                 늘품 포털 (13행 플랫 리스트 · 전부 실제 링크 · 오른쪽 ›)
+├── styles.css                 포털 스타일 (Pretendard · 버터옐로우 액센트 · 듀오톤 아이콘)
+├── DESIGN-SYSTEM.md           컬러·타이포·아이콘·구성요소 규칙 (v0.4)
 ├── README.md
-├── ibomcare/
-│   ├── index.html · src/{app.js,styles.css}
-│   ├── data/{meta,policies,checklists,quarterly}.js
-│   ├── tests/validate-data.mjs
-│   ├── docs/SOURCES.md
-│   ├── README.md · QUARTERLY_UPDATE_GUIDE.md
-│   └── package.json
-├── dundeuncare/
-│   ├── index.html · src/{app.js,styles.css}
-│   ├── data/{meta,policies,checklists,quarterly}.js
-│   ├── tests/validate-data.mjs
-│   ├── docs/SOURCES.md · docs/screenshots/
-│   ├── README.md · QUARTERLY_UPDATE_GUIDE.md
-│   └── package.json
-├── hyodocare/
-│   ├── index.html · src/{app.js,styles.css}
-│   ├── data/{meta,policies,checklists,quarterly}.js
-│   ├── tests/validate-data.mjs
-│   ├── docs/SOURCES.md · assets/favicon.svg
-│   ├── README.md · QUARTERLY_UPDATE_GUIDE.md
-│   └── package.json
-├── hopemedicare/
-│   ├── index.html · src/{app.js,styles.css}
-│   ├── data/{meta,policies,checklists,quarterly}.js
-│   ├── tests/validate-data.mjs
-│   ├── docs/SOURCES.md · docs/screenshots/
-│   ├── README.md · QUARTERLY_UPDATE_GUIDE.md
-│   └── package.json
-├── wooricare/
-│   ├── index.html · src/{app.js,styles.css}
-│   ├── data/{meta,policies,checklists,quarterly}.js
-│   ├── tests/validate-data.mjs
-│   ├── docs/SOURCES.md · assets/favicon.svg
-│   ├── README.md · QUARTERLY_UPDATE_GUIDE.md
-│   └── package.json
-├── saechulbalcare/
-│   ├── index.html · src/{app.js,styles.css}
-│   ├── data/{meta,policies,checklists,quarterly}.js
-│   ├── tests/validate-data.mjs
-│   ├── docs/SOURCES.md · docs/screenshots/
-│   ├── README.md · QUARTERLY_UPDATE_GUIDE.md
-│   └── package.json
-├── jugeocare/
-│   ├── index.html · src/{app.js,styles.css}
-│   ├── data/{meta,policies,checklists,quarterly}.js
-│   ├── tests/validate-data.mjs
-│   ├── docs/SOURCES.md · docs/screenshots/
-│   ├── README.md · QUARTERLY_UPDATE_GUIDE.md
-│   └── package.json
-├── narasarangcare/
-│   ├── index.html · src/{app.js,styles.css}
-│   ├── data/{meta,policies,checklists,quarterly}.js
-│   ├── tests/validate-data.mjs
-│   ├── docs/SOURCES.md · docs/screenshots/
-│   ├── README.md · QUARTERLY_UPDATE_GUIDE.md
-│   └── package.json
-└── geunrocare/
-    ├── index.html · src/{app.js,styles.css}
-    ├── data/{meta,policies,checklists,quarterly}.js
-    ├── tests/validate-data.mjs
-    ├── docs/SOURCES.md · docs/screenshots/
-    ├── README.md · QUARTERLY_UPDATE_GUIDE.md
-    └── package.json
+├── assets/fonts/
+│   └── PretendardVariable.woff2   가변 폰트 45~920 (2,057,688B, 로컬 · CDN 없음)
+├── bomul/    늘품보물   index.html · styles.css · app.js · data/{meta,policies,checklists,quarterly}.js
+├── aga/      늘품아가   └ 같은 구조
+├── ai/       늘품아이
+├── hyo/      늘품효
+├── geongang/ 늘품건강
+├── saegil/   늘품새길
+├── sajangnim/ 늘품사장님
+├── urijip/   늘품우리집
+├── nara/     늘품나라
+├── ilteo/    늘품일터
+├── baeum/    늘품배움
+├── cheongchun/ 늘품청춘
+└── donghaeng/ 늘품동행
 ```
 
-열 앱은 같은 구조를 씁니다. **데이터(`data/*.js`)와 화면(`src/*`)이 분리**되어 있어, 3개월마다 데이터 파일만 갱신하면 앱 전체가 새 기준으로 바뀝니다.
+## 여는 방법
 
-## 데이터 검증
+- 파일 탐색기에서 `index.html`을 더블클릭 (`file://`에서도 동작, 외부 요청 없음)
+- 또는 `python3 -m http.server 8787` 후 `http://localhost:8787/`
+- 배포본: <https://et993382-droid.github.io/care-app/>
 
-```bash
-node ibomcare/tests/validate-data.mjs
-node dundeuncare/tests/validate-data.mjs
-node hyodocare/tests/validate-data.mjs
-node hopemedicare/tests/validate-data.mjs
-node wooricare/tests/validate-data.mjs
-node saechulbalcare/tests/validate-data.mjs
-node jugeocare/tests/validate-data.mjs
-node narasarangcare/tests/validate-data.mjs
-node geunrocare/tests/validate-data.mjs
-node sajangnimcare/tests/validate-data.mjs
-```
+## 앱 하나의 구성
 
-- 아이봄케어: 정책 18개 · 체크리스트 48항목 · 분기 5개 · D-Day 규칙 12개 검증
-- 든든케어: 정책 20개 · 체크 항목 40개 · 분기 5개 검증
-- 효도케어: 정책 19개 · 체크리스트 48항목 · 분기 5개 · 전환 포인트 5개 검증
-- 희망메디케어: 정책 18개 · 체크리스트 12개월 · 분기 5개 검증
-- 우리가족케어: 정책 18개 · 체크리스트 36항목 · 분기 4개 · 전환 포인트 6개 검증
-- 새출발케어: 정책 18개(자립준비청년 7·은퇴전환 9·공통 2) · 체크리스트 60항목 · 분기 5개 · 골든타임 9개 · **공개 저장소 개인정보 미포함** 검사
-- 주거안심케어: 정책 18개(계약 전 7·거주 13·피해 8·1인가구 7) · 체크리스트 48항목 · 분기 5개 · 골든타임 12개 · 소액임차인·기준임대료·중위소득 값 검사 · **공개 저장소 개인정보 미포함** 검사
-- 나라사랑케어: 정책 18개(입영예정 4·현역 8·전역 6·보훈 5) · 체크리스트 94항목 · 분기 5개 · 기한 11개 · 복무 형태 필터(5년·10년·군인연금 제외) 검사 · **공개 저장소 개인정보 미포함** 검사
-- 근로안심케어: 정책 18개(실직 6·산재 5·체불 4·위기 3, 중복 연결 포함) · 체크리스트 38항목 · 분기 4개 · 골든타임 11개 · 실업급여 상·하한 계산 일치·기준중위소득 75%·대지급금 한도 검사 · **공개 저장소 개인정보 미포함** 검사
-- 사장님케어: 정책 18개(예비창업 2·영업중 11·경영위기 10·폐업재기 6) · 체크리스트 60항목 · 분기 5개 · 신청 창 9개·세무 일정 10개 · 바우처 25만 원·철거비 600만 원·대환 4.5% 값 검사 · **공개 저장소 개인정보 미포함** 검사
+각 앱 폴더는 같은 5개 파일 구조를 씁니다.
 
-검사 항목: 필수 필드, ID 중복, 단계·등급·소득·지역 키 정합성, 공식 URL 형식, 표 열 수, 서류 유형, 정책별 체크리스트 연결, 분기 status(`current` 1개)·정렬, 전환 포인트·D-Day 규칙 정합성, 메타 수치와 정책 표 금액 일치. 새출발케어·주거안심케어·나라사랑케어·사장님케어는 여기에 이름·전화·메일 패턴 검사(공개 저장소 안전성)와 CDN·인라인 핸들러 금지 검사를 더합니다.
+- `index.html` — 화면 골격(홈·체크·관심·안내 4탭, 상세 시트)
+- `styles.css` — 앱 스타일 (공통 팔레트·타이포 규칙은 `DESIGN-SYSTEM.md`)
+- `app.js` — 조건 매칭·필터·검색·상세 렌더링·localStorage 저장
+- `data/meta.js` — 브랜드·단계·지역·소득 구간·연락처·마감 일정·기준 분기/검수일
+- `data/policies.js` — 정책 본문(금액·자격·서류·지역 문구·공식 URL·검수 분기)
+- `data/checklists.js` — 월별 체크리스트
+- `data/quarterly.js` — 분기 갱신 내역·알림 문구
 
-> CI를 붙이려면 저장소에 `.github/workflows/validate.yml`을 추가하고 각 앱에서 `node tests/validate-data.mjs`를 실행하도록 설정하세요(예시는 `dundeuncare/.github`에 있던 파일과 동일).
+저장 키는 앱마다 `neulpum-<appKey>:v1`로 분리되어 있어, 한 앱의 조건·담은 혜택·체크가 다른 앱에 섞이지 않습니다.
 
-## 3개월 갱신
+## 분기 갱신 규칙
 
-각 앱의 `QUARTERLY_UPDATE_GUIDE.md`를 따릅니다. 공통 순서는 같습니다.
+1. `data/meta.js`의 `currentQuarter` · `lastReviewedAt` · `nextReviewAt`을 먼저 바꿉니다.
+2. `data/policies.js`는 수치(benefit/table) → 서류(docs) → 지역 문구(localOverrides) → `verifiedQuarter` 순으로 손봅니다.
+3. `data/quarterly.js`에 바뀐 항목과 사용자 알림 문구를 남깁니다.
+4. 금액·일정은 2026년 사업안내·공식 공고 기준이며, 신청 전 공식 페이지에서 지역 기준을 다시 확인하도록 안내합니다.
 
-1. `data/meta.js`의 기준 분기·검수일·다음 검수일·데이터 버전 수정
-2. `docs/SOURCES.md`의 링크를 다시 열어 수치 비교
-3. `data/policies.js` → `data/checklists.js` → `data/quarterly.js` 순서로 반영
-4. `node <앱>/tests/validate-data.mjs` 통과
-5. 브라우저에서 탭·필터·상세·체크·저장 동작 확인 후 커밋
+## 디자인 시스템 (v0.4)
 
-## 주의
+토스·당근식 초심플 플랫 UI. 순백 바탕 · 쿨뉴트럴 8px 구분띠 · 테두리 없는 행.
 
-- 이 앱들은 **정보 제공용 길잡이**입니다. 개별 수급 자격과 금액은 관할 기관(국민건강보험공단 1577-1000, 국민연금공단 1355, 고용센터 1350, 치매안심센터 1899-9988, HUG 1566-9009, 전세피해지원센터 1533-8119, LH 1600-1004, 주민센터, 교육청 등)에서 확인하세요.
-- 지자체 자체 사업은 예산에 따라 자주 바뀌므로, 앱의 지역 안내는 "어디에 물어보고 무엇을 확인할지" 수준으로 유지합니다.
+- 컬러: 잉크 `#191F28` / 보조 `#4E5968` / 뮤트 `#8B95A1` / 헤어라인 `#F0F2F5`, 포인트 버터옐로우 `#FFD447` + 딥차콜 글자, 금액 리치 앰버 `#B77900`
+- 아이콘 틴트 5색(배경/심볼): butter `#FFF4D0`/`#E79A00`, peach `#FFEDE4`/`#E4703F`, mint `#E3F6EF`/`#1E9B76`, sky `#E8F1FE`/`#3676CE`, lavender `#F0EBFE`/`#6C4FC9`
+- 타이포: Pretendard 로컬 가변폰트, 제목 800/`-0.03em`, 본문 16px/`-0.02em`/1.35, `font-variant-numeric: tabular-nums`
+- 아이콘: 40×40 틴트 박스 안 24px **면(duotone)** 도형, 보조 면은 같은 색 `fill-opacity=".42"`
+- 자세한 규칙은 `DESIGN-SYSTEM.md`
+
+## 검증 (2026-12-15 v0.5 · 최종, 헤드리스 Chromium 430×932 · DPR 2)
+
+포털 + 13종 전부, 콘솔 에러·페이지 예외·요청 실패 **0건** (81개 항목 전부 통과).
+
+- 포털: 13행 모두 `<a>` 링크, href가 `./bomul` … `./donghaeng` 순서와 일치, `준비 중` 버튼·`data-soon` 0개, 오른쪽 전부 `›`(텍스트 없음)
+- 포털 배너 `13개 늘품 시리즈가 모두 열려 있어요` → `늘품보물 바로가기 ›`, 첫 행 클릭 이동 확인
+- 13개 앱: 각각 status 200, 정책 18~24개 · 목록 행 수 = 정책 수, Pretendard 로드, 가로 스크롤 없음
+- 합계 확인: **정책 249개 · 체크리스트 636개**
+- 최종 포털 스크린샷: `browser/neulpum-portal-final.png` (430×932, 전체 페이지)
+
+### 이전 버전 기록
+
+- v0.4 (2026-12-15): Pretendard 로컬 폰트 · 도톰한 듀오톤 면 아이콘 · 한국 앱식 자간/행간 적용
+- v0.3 (2026-12-15): 크림·테라코타·세이지 색감 제거 → 버터옐로우 · 딥차콜 · 순백 팔레트
+- v0.2 (2026-12-15): 카드 박스 제거 → 플랫 리스트 UI (8px 구분띠 · 헤어라인 행)
+- v0.1: 늘품보물 첫 프로토타입 (디자인 시스템 · 데이터 구조 확정)

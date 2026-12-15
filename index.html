@@ -1,414 +1,193 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#4338ca" />
-  <meta name="description" content="돌봄과 전환기를 위한 정책 길잡이 — 임신·출산·육아 아이봄케어, 발달장애 든든케어, 치매·장기요양 효도케어, 희귀·난치·암 희망메디케어, 한부모·다자녀 우리가족케어, 자립준비청년·은퇴전환 5060 새출발케어, 전세사기 예방·피해지원·1인가구 주거안심케어, 입영·전역 장병·국가보훈 가족 나라사랑케어, 실직·산재·체불 근로자 근로안심케어, 예비창업·영업중·경영위기·폐업재기 소상공인 사장님케어." />
-  <title>케어 시리즈 — 돌봄과 전환기 정책 길잡이</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234338ca'/%3E%3Cpath d='M32 47 18 33a10 10 0 0 1 14-14 10 10 0 0 1 14 14Z' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <style>
-    :root {
-      --ink: #0f172a;
-      --ink-2: #334155;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --bg: #f1f5f9;
-      --indigo: #4f46e5;
-      --indigo-deep: #3730a3;
-      --teal: #0d9488;
-      --teal-deep: #0f766e;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', Roboto, sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(1200px 600px at 15% -10%, #e0e7ff 0%, transparent 60%),
-        radial-gradient(900px 500px at 100% 0%, #ccfbf1 0%, transparent 55%),
-        var(--bg);
-      line-height: 1.6;
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 48px 20px 64px; }
-    header .eyebrow {
-      display: inline-block; margin: 0 0 12px;
-      font-size: 12px; font-weight: 800; letter-spacing: 0.08em;
-      color: var(--indigo-deep); background: #eef2ff;
-      border: 1px solid #c7d2fe; border-radius: 999px; padding: 4px 12px;
-    }
-    h1 { margin: 0 0 10px; font-size: clamp(26px, 5vw, 38px); font-weight: 800; letter-spacing: -0.02em; }
-    .lead { margin: 0; max-width: 640px; color: var(--ink-2); font-size: clamp(14px, 2.4vw, 16px); }
-    .meta { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
-    .meta span {
-      font-size: 12px; font-weight: 700; color: var(--muted);
-      background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px;
-    }
-    .grid { margin-top: 32px; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-    .card {
-      position: relative; display: flex; flex-direction: column;
-      background: #fff; border: 1px solid var(--line); border-radius: 22px;
-      padding: 24px 22px 20px; box-shadow: 0 12px 34px rgba(15, 23, 42, 0.07);
-      text-decoration: none; color: inherit; transition: transform 160ms ease, box-shadow 160ms ease;
-      overflow: hidden;
-    }
-    .card::before { content: ''; position: absolute; inset: 0 0 auto; height: 5px; background: var(--accent); }
-    .card:hover, .card:focus-visible { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(15, 23, 42, 0.13); }
-    .card--ibom { --accent: linear-gradient(90deg, #fb7185, #e11d48); }
-    .card--dundeun { --accent: linear-gradient(90deg, #14b8a6, #0f766e); }
-    .card--hyodo { --accent: linear-gradient(90deg, #6366f1, #3730a3); }
-    .card--hope { --accent: linear-gradient(90deg, #0ea5e9, #0369a1); }
-    .card--woori { --accent: linear-gradient(90deg, #f59e0b, #b45309); }
-    .card--saechulbal { --accent: linear-gradient(90deg, #34d399, #047857); }
-    .card--jugeo { --accent: linear-gradient(90deg, #22d3ee, #0e7490); }
-    .card--nara { --accent: linear-gradient(90deg, #60a5fa, #1d4ed8); }
-    .card--geunro { --accent: linear-gradient(90deg, #a78bfa, #6d28d9); }
-    .card--sajang { --accent: linear-gradient(90deg, #fb923c, #c2410c); }
-    .card__top { display: flex; align-items: center; gap: 10px; }
-    .card__emoji { font-size: 24px; line-height: 1; }
-    .card__name { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
-    .card__who { margin: 2px 0 0; font-size: 12px; font-weight: 700; color: var(--muted); }
-    .card__desc { margin: 14px 0 0 ; font-size: 14px; color: var(--ink-2); }
-    ul.feats { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; }
-    ul.feats li { position: relative; padding-left: 22px; font-size: 13px; color: var(--ink-2); }
-    ul.feats li::before {
-      content: ''; position: absolute; left: 4px; top: 8px;
-      width: 8px; height: 8px; border-radius: 50%; background: #c7d2fe;
-    }
-    .card--ibom ul.feats li::before { background: #fecdd3; }
-    .card--dundeun ul.feats li::before { background: #99f6e4; }
-    .card--hope ul.feats li::before { background: #bae6fd; }
-    .card--woori ul.feats li::before { background: #fde68a; }
-    .card--saechulbal ul.feats li::before { background: #a7f3d0; }
-    .card--jugeo ul.feats li::before { background: #a5f3fc; }
-    .card--nara ul.feats li::before { background: #bfdbfe; }
-    .card--geunro ul.feats li::before { background: #ddd6fe; }
-    .card--sajang ul.feats li::before { background: #fed7aa; }
-    .card__foot { margin-top: auto; padding-top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .badge { font-size: 11px; font-weight: 800; color: var(--muted); background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }
-    .go {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 13px; font-weight: 800; color: #fff; border-radius: 12px; padding: 10px 16px;
-      background: linear-gradient(135deg, #4f46e5, #3730a3);
-    }
-    .card--ibom .go { background: linear-gradient(135deg, #f43f5e, #be123c); }
-    .card--dundeun .go { background: linear-gradient(135deg, #0d9488, #0f766e); }
-    .card--hope .go { background: linear-gradient(135deg, #0ea5e9, #0369a1); }
-    .card--woori .go { background: linear-gradient(135deg, #d97706, #b45309); }
-    .card--saechulbal .go { background: linear-gradient(135deg, #059669, #047857); }
-    .card--jugeo .go { background: linear-gradient(135deg, #0891b2, #0e7490); }
-    .card--geunro .go { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
-    .card--sajang .go { background: linear-gradient(135deg, #ea580c, #9a3412); }
-    .go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-    section.info { margin-top: 36px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-    .info__box { background: rgba(255, 255, 255, 0.72); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
-    .info__box h2 { margin: 0 0 6px; font-size: 13px; font-weight: 800; color: var(--indigo-deep); }
-    .info__box p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: #f1f5f9; border: 1px solid var(--line); border-radius: 6px; padding: 1px 5px; }
-    footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
-    footer a { color: var(--indigo-deep); }
-    @media (prefers-color-scheme: dark) {
-      :root { --ink: #e2e8f0; --ink-2: #cbd5e1; --muted: #94a3b8; --line: #1e293b; --bg: #0b1120; }
-      body { background: radial-gradient(1200px 600px at 15% -10%, #1e1b4b 0%, transparent 60%), radial-gradient(900px 500px at 100% 0%, #042f2e 0%, transparent 55%), var(--bg); }
-      .card, .info__box, .meta span { background: #0f172a; }
-      .lead, .card__desc, ul.feats li, .info__box p { color: #cbd5e1; }
-      code { background: #111c33; }
-      .badge { background: #111c33; }
-    }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <header>
-      <p class="eyebrow">CARE SERIES</p>
-      <h1>돌봄과 전환기 정책 길잡이</h1>
-      <p class="lead">
-        돌봄과 자립·은퇴, 주거, 사업은 시기가 바뀔 때마다 챙길 것이 달라집니다. 앱마다 그때그때 필요한 제도와 준비 서류, 신청 기한을
-        한 화면에 모아 둔 정적 웹앱입니다. 설치도 로그인도 없이 브라우저에서 바로 열립니다.
-      </p>
-      <p class="meta">
-        <span>기준 분기 2026 Q4</span>
-        <span>검수 2026-12-15</span>
-        <span>다음 검수 2027-03-15</span>
-        <span>정책 183개 · 체크 항목 500개</span>
-      </p>
-    </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta
+      name="description"
+      content="늘품 — 우리 가족을 챙기는 13개의 다정한 안내서. 임신·육아·돌봄·건강·주거·일까지 가족의 시기마다 필요한 정책을 13개의 늘품으로 모았습니다."
+    />
+    <title>늘품 — 우리 가족을 챙기는 13개의 다정한 안내서</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23FFD447'/%3E%3Cpath d='M16 25c0-6 3-10 9-11-1 7-4 10-9 11Zm0 0c0-4-2.5-7-8-8 1 5 3.5 7.5 8 8Z' fill='none' stroke='%23191F28' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="top">
+        <p class="top__mark">늘품</p>
+        <h1 class="top__title">우리 가족을 챙기는<br />13개의 다정한 안내서</h1>
+      </header>
 
-    <div class="grid">
-      <a class="card card--ibom" href="./ibomcare/index.html">
-        <div class="card__top">
-          <span class="card__emoji" aria-hidden="true">💗</span>
-          <div>
-            <h2 class="card__name">아이봄케어</h2>
-            <p class="card__who">임신·출산·영유아 자녀를 키우는 부모를 위해</p>
-          </div>
-        </div>
-        <p class="card__desc">
-          임신 주차나 아이 개월수를 넣으면 지금 신청할 지원금과 놓치면 사라지는 기한(출생 60일 소급, 24개월 소멸)을 먼저 보여 줍니다.
-        </p>
-        <ul class="feats">
-          <li>정책 18개 — 진료비 바우처·부모급여·육아휴직·아이돌봄·다자녀</li>
-          <li>D-Day 12개 규칙 자동 계산(임신 5·8·10·32주, 출생 60·180일)</li>
-          <li>2026년 금액만 골라 담은 부모급여·보육료·6+6 급여 표</li>
-          <li>서울·경기·비수도권·인구감소지역별 금액 차이 안내</li>
-        </ul>
-        <div class="card__foot">
-          <span class="badge">2026 Q4 · 정책 18개</span>
-          <span class="go">앱 열기
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
-          </span>
-        </div>
+      <a class="open" href="./bomul/index.html">
+        <span class="open__dot" aria-hidden="true"></span>
+        <span class="open__body">
+          <span class="open__name">13개 늘품 시리즈가 모두 열려 있어요</span>
+          <span class="open__state">늘품보물 바로가기 · 마지막 검수 2026.12.15</span>
+        </span>
+        <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m9 6 6 6-6 6" />
+        </svg>
       </a>
 
-      <a class="card card--dundeun" href="./dundeuncare/index.html">
-        <div class="card__top">
-          <span class="card__emoji" aria-hidden="true">💚</span>
-          <div>
-            <h2 class="card__name">든든케어</h2>
-            <p class="card__who">발달장애 아이를 키우는 부모를 위해</p>
-          </div>
-        </div>
-        <p class="card__desc">
-          영유아부터 성인 전환까지, 아이 나이를 넣으면 지금 챙길 지원과 곧 도래하는 전환 지점을 먼저 보여 줍니다.
-        </p>
-        <ul class="feats">
-          <li>정책 20개 — 바우처·수당·활동지원·교육·공공후견</li>
-          <li>준비 서류를 의뢰서·소견서·진단서로 구분한 체크리스트</li>
-          <li>만 6·9·12·18·19세 전환 포인트 자동 안내</li>
-          <li>월별 체크리스트와 관심정책 진행 상태·메모</li>
-        </ul>
-        <div class="card__foot">
-          <span class="badge">2026 Q4 · 정책 20개</span>
-          <span class="go">앱 열기
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
-          </span>
-        </div>
-      </a>
+      <div class="band" aria-hidden="true"></div>
 
-      <a class="card card--hyodo" href="./hyodocare/index.html">
-        <div class="card__top">
-          <span class="card__emoji" aria-hidden="true">💜</span>
-          <div>
-            <h2 class="card__name">효도케어</h2>
-            <p class="card__who">치매·장기요양 어르신을 돌보는 가족을 위해</p>
-          </div>
-        </div>
-        <p class="card__desc">
-          치매 진단부터 등급 신청, 재가·시설 돌봄, 의료비와 세제 혜택까지. 어르신 상태를 넣으면 지금 챙길 것이 먼저 보입니다.
-        </p>
-        <ul class="feats">
-          <li>정책 19개 — 장기요양·치매안심센터·기초연금·의료비·세제</li>
-          <li>2026년 수가·본인부담률·소득기준을 고시로 확인</li>
-          <li>등급 갱신 90일 전, 만 65세 기초연금 등 기한 안내</li>
-          <li>지역(동작·관악·서초·양평 등)별 문의처와 분기 갱신 기록</li>
+      <section class="series" aria-labelledby="seriesTitle">
+        <h2 class="series__head" id="seriesTitle">전체 시리즈 <span>13</span></h2>
+        <ul class="list">
+          <li>
+            <a class="row" href="./bomul/index.html">
+              <span class="row__icon" data-tone="mint" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M7.1 14.2h9.8l-1 4.9a2.2 2.2 0 0 1-2.2 1.75h-3.4a2.2 2.2 0 0 1-2.2-1.75Z"/><rect x="6.1" y="12" width="11.8" height="3.4" rx="1.7" fill-opacity=".42"/><path d="M11.9 11.6c0-1.7-.4-4.0-1.9-5.6-1-1-2.3-1.5-3.6-1.5.4 2.5 1.5 4.5 3 5.6 1 .7 1.9 1.1 2.5 1.5Z"/><path d="M12.2 11.6c0-1.9.5-4.5 2.2-6.2 1.1-1.1 2.6-1.7 4-1.7-.5 2.8-1.7 5-3.4 6.2-1.1.8-2.1 1.2-2.8 1.7Z" fill-opacity=".42"/></svg></span>
+              <span class="row__body">
+                <span class="row__name">늘품보물</span>
+                <span class="row__desc">장애아동 · 발달지원</span>
+              </span>
+              <span class="row__side">
+                <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="./aga/index.html">
+              <span class="row__icon" data-tone="peach" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="13.2" r="7.4" fill-opacity=".42"/><path d="M4.6 11.4c0-4.6 3.2-7.6 7.4-7.6s7.4 3 7.4 7.6c-2.5-1.7-4.6-2.6-7.4-2.6s-4.9.9-7.4 2.6Z"/><circle cx="9.5" cy="13" r="1.15"/><circle cx="14.5" cy="13" r="1.15"/><path d="M9.7 16.4h4.6a2.3 2.3 0 0 1-4.6 0Z"/></svg></span>
+              <span class="row__body">
+                <span class="row__name">늘품아가</span>
+                <span class="row__desc">임신 · 출산 · 영유아</span>
+              </span>
+              <span class="row__side"><svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="./ai/index.html">
+              <span class="row__icon" data-tone="butter" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><rect x="3.2" y="13.1" width="7.7" height="7.7" rx="2.1"/><rect x="8.2" y="4.1" width="7.7" height="7.7" rx="2.1"/><rect x="13.1" y="13.1" width="7.7" height="7.7" rx="2.1" fill-opacity=".42"/></svg></span>
+              <span class="row__body">
+                <span class="row__name">늘품아이</span>
+                <span class="row__desc">육아 · 아동 · 교육</span>
+              </span>
+              <span class="row__side"><svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="./hyo/index.html">
+              <span class="row__icon" data-tone="lavender" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 20.6a1.6 1.6 0 0 1-1-.35C8.4 18.3 3.4 14.5 3.4 10.2A4.9 4.9 0 0 1 12 6.9a4.9 4.9 0 0 1 8.6 3.3c0 4.3-5 8.1-7.6 10.05a1.6 1.6 0 0 1-1 .35Z"/><path d="M12 9.1a2.7 2.7 0 0 1 4.8 1.8c0 2.3-2.7 4.6-4.8 6-1.4-1-3-2.3-3.8-3.7Z" fill-opacity=".42"/></svg></span>
+              <span class="row__body">
+                <span class="row__name">늘품효</span>
+                <span class="row__desc">부모님 · 어르신 돌봄</span>
+              </span>
+              <span class="row__side"><svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="./geongang/index.html">
+              <span class="row__icon" data-tone="mint" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><rect x="9.7" y="4.3" width="4.6" height="15.4" rx="2.2"/><rect x="4.3" y="9.7" width="15.4" height="4.6" rx="2.2"/></svg></span>
+              <span class="row__body">
+                <span class="row__name">늘품건강</span>
+                <span class="row__desc">의료비 · 질환 · 재활</span>
+              </span>
+              <span class="row__side"><svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="./saegil/index.html">
+              <span class="row__icon" data-tone="sky" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M11.1 3.7a1.3 1.3 0 0 1 1.8 0l6.6 6.6a1.3 1.3 0 0 1-.92 2.2H5.42a1.3 1.3 0 0 1-.92-2.2Z"/><rect x="9.8" y="10.6" width="4.4" height="9.2" rx="2.2"/></svg></span>
+              <span class="row__body">
+                <span class="row__name">늘품새길</span>
+                <span class="row__desc">자립 · 재기 · 은퇴 준비</span>
+              </span>
+              <span class="row__side"><svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="./sajangnim/index.html">
+              <span class="row__icon" data-tone="peach" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M6.7 3.4h10.6a1.6 1.6 0 0 1 1.6 1.6v14.9a.7.7 0 0 1-1.1.58l-1.7-1.24-1.7 1.24a.7.7 0 0 1-.84 0L12 19.24l-1.66 1.24a.7.7 0 0 1-.84 0l-1.7-1.24-1.7 1.24a.7.7 0 0 1-1.1-.58V5a1.6 1.6 0 0 1 1.6-1.6Zm2.4 3.4a.9.9 0 0 0 0 1.8h5.8a.9.9 0 0 0 0-1.8Zm0 3.9a.9.9 0 0 0 0 1.8h5.8a.9.9 0 0 0 0-1.8Zm0 3.9a.9.9 0 0 0 0 1.8h3.2a.9.9 0 0 0 0-1.8Z"/></svg></span>
+              <span class="row__body">
+                <span class="row__name">늘품사장님</span>
+                <span class="row__desc">소상공인 · 자영업자</span>
+              </span>
+              <span class="row__side"><svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="./urijip/index.html">
+              <span class="row__icon" data-tone="butter" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 3.9 20.6 10.5a1.2 1.2 0 0 1-.74 2.15H4.14A1.2 1.2 0 0 1 3.4 10.5Z"/><rect x="5.2" y="11.4" width="13.6" height="8.4" rx="2.2" fill-opacity=".42"/><path d="M10.1 19.8v-4.2a1.4 1.4 0 0 1 1.4-1.4h1a1.4 1.4 0 0 1 1.4 1.4v4.2Z"/></svg></span>
+              <span class="row__body">
+                <span class="row__name">늘품우리집</span>
+                <span class="row__desc">주거 · 전세 · 월세</span>
+              </span>
+              <span class="row__side"><svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="./nara/index.html">
+              <span class="row__icon" data-tone="sky" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M11.3 3.5a2 2 0 0 1 1.4 0l6.3 2.4a1.7 1.7 0 0 1 1.1 1.6v4.4c0 4.4-3.3 8.2-7.6 9.7a1.6 1.6 0 0 1-.9 0C7.2 20 3.9 16.2 3.9 11.9V7.5a1.7 1.7 0 0 1 1.1-1.6ZM12 6.7l1.5 3 3.3.48-2.4 2.34.57 3.3L12 14.27l-2.97 1.55.57-3.3-2.4-2.34 3.3-.48Z"/></svg></span>
+              <span class="row__body">
+                <span class="row__name">늘품나라</span>
+                <span class="row__desc">군인 · 보훈 · 국가유공자</span>
+              </span>
+              <span class="row__side"><svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="./ilteo/index.html">
+              <span class="row__icon" data-tone="lavender" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><rect x="3.1" y="7.6" width="17.8" height="11.9" rx="2.6"/><path d="M8.8 8.3V6.4A2.3 2.3 0 0 1 11.1 4.1h1.8a2.3 2.3 0 0 1 2.3 2.3v1.9h-2.1V6.5a.3.3 0 0 0-.3-.3h-1.6a.3.3 0 0 0-.3.3v1.8Z"/><rect x="6.2" y="11.4" width="11.6" height="5" rx="1.8" fill-opacity=".42"/><rect x="10.3" y="11.9" width="3.4" height="3" rx="1"/></svg></span>
+              <span class="row__body">
+                <span class="row__name">늘품일터</span>
+                <span class="row__desc">근로 · 실직 · 산재 · 고용</span>
+              </span>
+              <span class="row__side"><svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="./baeum/index.html">
+              <span class="row__icon" data-tone="butter" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 3.9 22.1 8.3a1 1 0 0 1 0 1.85L12 14.5 1.9 10.15a1 1 0 0 1 0-1.85Z"/><path d="M6.4 12.3v3.9c0 1.8 2.5 3.2 5.6 3.2s5.6-1.4 5.6-3.2v-3.9l-5.6 2.4Z" fill-opacity=".42"/></svg></span>
+              <span class="row__body">
+                <span class="row__name">늘품배움</span>
+                <span class="row__desc">교육비 · 훈련 · 평생교육</span>
+              </span>
+              <span class="row__side"><svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="./cheongchun/index.html">
+              <span class="row__icon" data-tone="peach" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M9.6 3.3c.7 3.5 2 4.8 5.5 5.5-3.5.7-4.8 2-5.5 5.5-.7-3.5-2-4.8-5.5-5.5 3.5-.7 4.8-2 5.5-5.5Z"/><path d="M17 12.4c.55 2.7 1.5 3.65 4.2 4.2-2.7.55-3.65 1.5-4.2 4.2-.55-2.7-1.5-3.65-4.2-4.2 2.7-.55 3.65-1.5 4.2-4.2Z" fill-opacity=".42"/><circle cx="5.2" cy="17.6" r="1.7" fill-opacity=".42"/></svg></span>
+              <span class="row__body">
+                <span class="row__name">늘품청춘</span>
+                <span class="row__desc">청년 취업 · 주거 · 금융</span>
+              </span>
+              <span class="row__side"><svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span>
+            </a>
+          </li>
+          <li>
+            <a class="row" href="./donghaeng/index.html">
+              <span class="row__icon" data-tone="mint" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="8.5" cy="8" r="3.1" fill-opacity=".42"/><path d="M3.2 19.8c0-3.3 2.4-5.4 5.3-5.4s5.3 2.1 5.3 5.4Z" fill-opacity=".42"/><circle cx="16.4" cy="9.4" r="2.6"/><path d="M13.3 19.8c0-2.9 1.7-4.9 3.9-4.9s3.9 2 3.9 4.9Z"/></svg></span>
+              <span class="row__body">
+                <span class="row__name">늘품동행</span>
+                <span class="row__desc">장애인 · 보호자 · 돌봄가족</span>
+              </span>
+              <span class="row__side"><svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg></span>
+            </a>
+          </li>
         </ul>
-        <div class="card__foot">
-          <span class="badge">2026 Q4 · 정책 19개</span>
-          <span class="go">앱 열기
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
-          </span>
-        </div>
-      </a>
+      </section>
 
-      <a class="card card--hope" href="./hopemedicare/index.html">
-        <div class="card__top">
-          <span class="card__emoji" aria-hidden="true">💙</span>
-          <div>
-            <h2 class="card__name">희망메디케어</h2>
-            <p class="card__who">희귀·난치·암환자를 돌보는 가족을 위해</p>
-          </div>
-        </div>
-        <p class="card__desc">
-          확진 직후 30일부터 5년 재등록까지. 질환·단계·소득을 넣으면 지금 신청할 의료비 지원과 놓치면 안 되는 기한을 먼저 보여 줍니다.
+      <div class="band" aria-hidden="true"></div>
+
+      <section class="note">
+        <p class="note__title">정확한 안내를 위해</p>
+        <p class="note__body">
+          모든 금액과 일정은 2026년 사업안내·공식 공고를 기준으로 확인했고, 3개월마다 다시 검수합니다.
+          신청 전에는 꼭 공식 페이지에서 우리 지역 기준을 한 번 더 확인해 주세요.
         </p>
-        <ul class="feats">
-          <li>정책 18개 — 산정특례·재난적 의료비·희귀·암 의료비·간병·완화의료</li>
-          <li>확진일 +30일·퇴원일 +180일 D-day 자동 계산</li>
-          <li>준비 서류를 필수·해당 시·확인으로 구분한 체크리스트</li>
-          <li>진행 상태 4단계와 메모, 제보 내역을 기기에 저장</li>
-        </ul>
-        <div class="card__foot">
-          <span class="badge">2026 Q4 · 정책 18개</span>
-          <span class="go">앱 열기
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
-          </span>
-        </div>
-      </a>
+        <p class="note__meta">마지막 검수 2026.12.15 · 다음 검수 2027.03.15</p>
+      </section>
 
-      <a class="card card--woori" href="./wooricare/index.html">
-        <div class="card__top">
-          <span class="card__emoji" aria-hidden="true">🧡</span>
-          <div>
-            <h2 class="card__name">우리가족케어</h2>
-            <p class="card__who">한부모·조손·다문화·다자녀 가구를 위해</p>
-          </div>
-        </div>
-        <p class="card__desc">
-          가족 유형과 자녀 나이를 고르면 2026년에 실제로 받을 수 있는 지원과 예상 금액, 준비 서류를 한 화면에 모아 줍니다.
-        </p>
-        <ul class="feats">
-          <li>정책 18개 — 아동양육비·양육비 선지급·다문화 방문교육·다자녀 취득세·KTX</li>
-          <li>가구 유형 다중 선택(한부모+다자녀)과 조건별 예상 지원 요약 바</li>
-          <li>초1·만 9·12·18·25세 전환 포인트 자동 안내</li>
-          <li>진행 상태·메모·지역 제보를 기기에만 저장</li>
-        </ul>
-        <div class="card__foot">
-          <span class="badge">2026 Q4 · 정책 18개</span>
-          <span class="go">앱 열기
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
-          </span>
-        </div>
-      </a>
-
-      <a class="card card--saechulbal" href="./saechulbalcare/index.html">
-        <div class="card__top">
-          <span class="card__emoji" aria-hidden="true">🌱</span>
-          <div>
-            <h2 class="card__name">새출발케어</h2>
-            <p class="card__who">자립준비청년·은퇴전환 5060을 위해</p>
-          </div>
-        </div>
-        <p class="card__desc">
-          보호종료 5년, 퇴직 후 12개월. 지나면 되돌릴 수 없는 기한을 내 날짜로 계산해 가장 급한 것부터 보여 줍니다.
-        </p>
-        <ul class="feats">
-          <li>정책 18개 — 자립수당·자립정착금·LH 주거·실업급여·건보·IRP·주택연금</li>
-          <li>트랙 전환 한 번으로 자립준비청년 ↔ 은퇴전환 5060 로드맵 교체</li>
-          <li>골든타임 D-day — 자립수당 60회차·실업급여 12개월·건보 2개월</li>
-          <li>내 지역 자립정착금(서울 2,000만 원 등)과 예상 지원 요약</li>
-        </ul>
-        <div class="card__foot">
-          <span class="badge">2026 Q4 · 정책 18개</span>
-          <span class="go">앱 열기
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
-          </span>
-        </div>
-      </a>
-
-      <a class="card card--jugeo" href="./jugeocare/index.html">
-        <div class="card__top">
-          <span class="card__emoji" aria-hidden="true">🩵</span>
-          <div>
-            <h2 class="card__name">주거안심케어</h2>
-            <p class="card__who">전세 계약·거주·피해 회복·1인가구를 위해</p>
-          </div>
-        </div>
-        <p class="card__desc">
-          계약 전 위험진단부터 보증료 지원, 피해자 결정과 LH 매입까지. 내 상태와 만료일을 넣으면 남은 기한을 세어 가장 급한 것부터 보여 줍니다.
-        </p>
-        <ul class="feats">
-          <li>정책 18개 — 안심전세앱·반환보증·소액임차인·피해자 결정·LH 매입·긴급주거</li>
-          <li>4단계 상태(계약 준비·거주·피해·월세)에 맞춘 골든타임 D-day</li>
-          <li>내 지역·보증금 기준 최우선변제액과 예상 지원 요약</li>
-          <li>서류 체크·진행 상태·메모·제보를 기기에만 저장</li>
-        </ul>
-        <div class="card__foot">
-          <span class="badge">2026 Q4 · 정책 18개</span>
-          <span class="go">앱 열기
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
-          </span>
-        </div>
-      </a>
-
-      <a class="card card--nara" href="./narasarangcare/index.html">
-        <div class="card__top">
-          <span class="card__emoji" aria-hidden="true">🎖️</span>
-          <div>
-            <h2 class="card__name">나라사랑케어</h2>
-            <p class="card__who">입영예정·현역·전역 제대군인·국가보훈 가족을 위해</p>
-          </div>
-        </div>
-        <p class="card__desc">
-          입영 전 3종 세팅부터 전역 후 6개월, 보훈 등록과 75세 위탁병원 감면까지. 내 구분과 날짜를 넣으면 지금 챙길 정책과 남은 기한을 먼저 보여 줍니다.
-        </p>
-        <ul class="feats">
-          <li>정책 18개 — 장병내일준비적금·병 봉급·전직지원금·보훈급여금·보훈병원</li>
-          <li>4구분(입영예정·현역·전역·보훈) 전환과 복무 형태별 제도 필터</li>
-          <li>기한 D-day — 적금 만기·전직지원금 6개월·교육비 3년·예비군 1년차</li>
-          <li>관할 보훈청·보훈병원·제대군인지원센터 지역 안내와 분기 갱신 기록</li>
-        </ul>
-        <div class="card__foot">
-          <span class="badge">2026 Q4 · 정책 18개</span>
-          <span class="go">앱 열기
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
-          </span>
-        </div>
-      </a>
-
-      <a class="card card--geunro" href="./geunrocare/index.html">
-        <div class="card__top">
-          <span class="card__emoji" aria-hidden="true">💜</span>
-          <div>
-            <h2 class="card__name">근로안심케어</h2>
-            <p class="card__who">실직·산재·임금체불·생계위기 근로자와 가족을 위해</p>
-          </div>
-        </div>
-        <p class="card__desc">
-          퇴직일·재해일을 넣으면 실업급여 12개월 창, 산재 시효, 부당해고 3개월까지 남은 날을 세어 보여 줍니다. 회사가 알려 주지 않는 대지급금·긴급복지·임의계속가입까지 한 화면에.
-        </p>
-        <ul class="feats">
-          <li>정책 18개 — 실업급여·국민취업지원·산재 급여·대지급금·긴급복지·실업크레딧</li>
-          <li>4상황(실직·산재·체불·위기) 골든타임 D-day 11개 규칙 자동 계산</li>
-          <li>이직 연도별 상·하한(68,100/66,048원)과 산재 2026년 고시 반영</li>
-          <li>중복 수급 제한을 반영한 예상 지원 요약, 진행 상태·메모, 지역별 창구</li>
-        </ul>
-        <div class="card__foot">
-          <span class="badge">2026 Q4 · 정책 18개</span>
-          <span class="go">앱 열기
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
-          </span>
-        </div>
-      </a>
-
-
-      <a class="card card--sajang" href="./sajangnimcare/index.html">
-        <div class="card__top">
-          <span class="card__emoji" aria-hidden="true">💼</span>
-          <div>
-            <h2 class="card__name">사장님케어</h2>
-            <p class="card__who">예비창업·영업중·경영위기·폐업재기 소상공인을 위해</p>
-          </div>
-        </div>
-        <p class="card__desc">
-          가게를 여는 날부터 문을 닫는 날까지. 단계와 업력·연매출을 넣으면 지금 쓸 수 있는 정책자금·고정비 지원과
-          놓치면 사라지는 신청 창(바우처 12/31, 철거비는 폐업 전)을 먼저 보여 줍니다.
-        </p>
-        <ul class="feats">
-          <li>정책 18개 — 정책자금·대환·바우처·고용보험료·노란우산·희망리턴패키지</li>
-          <li>4단계(예비창업·영업중·경영위기·폐업재기) 자동 매칭과 기한 D-day</li>
-          <li>세무 캘린더 — 부가세 1·7월, 종소세 5월, 장려금 5~6월 주말 보정</li>
-          <li>준비 서류·진행 상태·메모·지역별(서울/경기·인천/비수도권) 안내</li>
-        </ul>
-        <div class="card__foot">
-          <span class="badge">2026 Q4 · 정책 18개</span>
-          <span class="go">앱 열기
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
-          </span>
-        </div>
-      </a>
+      <footer class="foot">
+        <span class="foot__mark">늘품</span>
+        <span class="foot__text">가족의 오늘과 내일 사이, 늘 곁에.</span>
+      </footer>
     </div>
-
-    <section class="info">
-      <div class="info__box">
-        <h2>3개월마다 갱신합니다</h2>
-        <p>수가·소득기준·서류가 바뀌면 데이터 파일만 갈아 끼웁니다. 각 앱의 <code>QUARTERLY_UPDATE_GUIDE.md</code>에 절차가 있습니다.</p>
-      </div>
-      <div class="info__box">
-        <h2>출처를 함께 둡니다</h2>
-        <p>정책별 근거 링크와 확인값은 각 앱의 <code>docs/SOURCES.md</code>에 정리되어 있어, 다음 검수 때 링크만 다시 열어 비교하면 됩니다.</p>
-      </div>
-      <div class="info__box">
-        <h2>정보는 기기에만</h2>
-        <p>관심정책·체크·제보는 브라우저 <code>localStorage</code>에만 저장됩니다. 서버도 로그인도 없습니다.</p>
-      </div>
-    </section>
-
-    <footer>
-      정보 제공용 길잡이입니다. 개별 수급 자격과 금액은 관할 기관(고용노동부 1350, 근로복지공단 1588-0075, 국민건강보험공단 1577-1000, 보건복지상담센터 129, 대한법률구조공단 132, 치매안심센터 1899-9988, 주민센터, 교육청, HUG 1566-9009·전세피해지원센터 1533-8119, LH 1600-1004, 병무청 1588-9090, 국가보훈부 1577-0606·제대군인지원센터 1666-9279, 소상공인 1533-0100·국세청 126·근로복지공단 1588-0075)에서 확인하세요.
-      · <a href="./README.md">README</a>
-    </footer>
-  </div>
-</body>
+  </body>
 </html>
