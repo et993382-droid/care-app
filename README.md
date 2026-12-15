@@ -6,6 +6,7 @@
 |---|---|---|---|
 | 💚 **든든케어** | 발달장애 아이를 키우는 부모 | 정책 20개 · 월별 체크리스트 12개월 · 분기 갱신 기록 | [`./dundeuncare/`](./dundeuncare/) |
 | 💜 **효도케어** | 치매·장기요양 어르신을 돌보는 가족 | 정책 19개 · 월별 체크리스트 48항목 · 분기 갱신 기록 | [`./hyodocare/`](./hyodocare/) |
+| 💙 **희망메디케어** | 희귀·난치·암환자를 돌보는 가족 | 정책 18개 · 월별 체크리스트 12개월 · 분기 갱신 기록 | [`./hopemedicare/`](./hopemedicare/) |
 
 - 기준 분기: **2026 Q4** (검수 2026-12-15, 다음 검수 2027-03-15)
 - 모든 수치는 2026년 고시·사업안내에서 확인했고, 정책별 출처는 각 앱의 `docs/SOURCES.md`에 있습니다.
@@ -13,7 +14,7 @@
 
 ## 바로 열기
 
-이 저장소의 루트 `index.html`이 두 앱으로 들어가는 포털입니다.
+이 저장소의 루트 `index.html`이 세 앱으로 들어가는 포털입니다.
 
 ```bash
 # 저장소 루트에서
@@ -21,14 +22,15 @@ python3 -m http.server 8080
 # → http://localhost:8080          (포털)
 # → http://localhost:8080/dundeuncare/
 # → http://localhost:8080/hyodocare/
+# → http://localhost:8080/hopemedicare/
 ```
 
-파일로 바로 열어도 됩니다: `dundeuncare/index.html`, `hyodocare/index.html`.
+파일로 바로 열어도 됩니다: `dundeuncare/index.html`, `hyodocare/index.html`, `hopemedicare/index.html`.
 
 ### GitHub Pages
 
 Settings → Pages → Source: **Deploy from a branch** → Branch: `main` / `/ (root)` → Save.
-잠시 뒤 `https://<계정>.github.io/care-app/` 에서 포털이 열리고, 각 앱은 `/care-app/dundeuncare/`, `/care-app/hyodocare/` 로 접속됩니다.
+잠시 뒤 `https://<계정>.github.io/care-app/` 에서 포털이 열리고, 각 앱은 `/care-app/dundeuncare/`, `/care-app/hyodocare/`, `/care-app/hopemedicare/` 로 접속됩니다.
 
 ## 폴더 구조
 
@@ -43,16 +45,23 @@ care-app/
 │   ├── docs/SOURCES.md · docs/screenshots/
 │   ├── README.md · QUARTERLY_UPDATE_GUIDE.md
 │   └── package.json
-└── hyodocare/
+├── hyodocare/
+│   ├── index.html · src/{app.js,styles.css}
+│   ├── data/{meta,policies,checklists,quarterly}.js
+│   ├── tests/validate-data.mjs
+│   ├── docs/SOURCES.md · assets/favicon.svg
+│   ├── README.md · QUARTERLY_UPDATE_GUIDE.md
+│   └── package.json
+└── hopemedicare/
     ├── index.html · src/{app.js,styles.css}
     ├── data/{meta,policies,checklists,quarterly}.js
     ├── tests/validate-data.mjs
-    ├── docs/SOURCES.md · assets/favicon.svg
+    ├── docs/SOURCES.md · docs/screenshots/
     ├── README.md · QUARTERLY_UPDATE_GUIDE.md
     └── package.json
 ```
 
-두 앱은 같은 구조를 씁니다. **데이터(`data/*.js`)와 화면(`src/*`)이 분리**되어 있어, 3개월마다 데이터 파일만 갱신하면 앱 전체가 새 기준으로 바뀝니다.
+세 앱은 같은 구조를 씁니다. **데이터(`data/*.js`)와 화면(`src/*`)이 분리**되어 있어, 3개월마다 데이터 파일만 갱신하면 앱 전체가 새 기준으로 바뀝니다.
 
 ## 데이터 검증
 
