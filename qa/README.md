@@ -46,7 +46,26 @@ node qa/tools/dump_data.mjs --out /tmp/alldata.json   # 13개 앱 data/*.js 를 
 python3 qa/tools/classify_policies.py /tmp/alldata.json  # 지원 형태·모집 상태 분류표(policy_meta.json)
 python3 qa/tools/apply_policy_meta.py                 # 분류표를 data/policies.js 에 반영
 python3 qa/tools/patch_engines.py                     # 공통 엔진(app.js) QA 패치(이미 반영됨, 재실행 안전)
+python3 qa/tools/check_mobile_safe_area.py            # 모바일 하단 시트·탭바가 안드로이드 내비바에 가리는지
 ```
 
 `patch_engines.py` 는 이미 적용된 부분을 건너뛰므로 여러 번 실행해도 결과가 같습니다.
 `qa/tools/qa-theme.css` 는 13개 앱 `styles.css` 끝에 붙는 공통 QA 스타일입니다.
+`patch_sheet_safe_area.py` 도 같은 방식으로, 모바일 하단 안전 여백 규칙을
+`qa-theme.css` 와 13개 앱 `styles.css` 에 넣습니다(이미 반영된 파일은 건너뜀).
+
+## 모바일 하단 안전 영역(안드로이드 3버튼 내비바)
+
+화면 아래를 내비게이션 바가 덮는데 `env(safe-area-inset-bottom)` 가 0으로 보고되는
+브라우저(WebView·전체화면)가 있어, 모바일(`max-width: 767px`)에서
+`.sheet__foot` 은 `padding-bottom: max(56px, calc(16px + env(safe-area-inset-bottom)))`,
+`.tabbar` 는 `padding-bottom: max(56px, env(safe-area-inset-bottom))` 로 고정 최소 여백을
+둡니다. 56px 은 사용자 스크린샷(360×780 CSS · DPR 2, 내비바 띠 126px ÷ 2.625 = 48 CSS px)
+실측에 8px 여유를 더한 값입니다.
+
+```bash
+python3 qa/tools/check_mobile_safe_area.py            # 390×844 · 13개 앱 버튼 위치 확인
+python3 qa/tools/check_mobile_safe_area.py --shots    # qa-screenshots/bomul-mobile-detail-fixed.png
+python3 qa/tools/check_mobile_safe_area.py --device   # 360×780 · 내비바 48px 띠를 합성해 눈으로 확인
+python3 qa/tools/check_mobile_safe_area.py --before   # 수정 전 CSS 와 비교 컷
+```
