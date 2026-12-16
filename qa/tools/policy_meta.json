@@ -1,0 +1,1044 @@
+{
+  "bomul": {
+    "dev_rehab": {
+      "supportType": "voucher",
+      "status": "always"
+    },
+    "child_allowance": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "childcare_fee": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "special_edu_placement": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "family_care_support": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "lang_dev": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "activity_support": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "afterschool_activity": {
+      "supportType": "voucher",
+      "status": "always"
+    },
+    "afterschool_childcare": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "special_edu_services": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "adult_transition": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "emergency_care": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "dev_checkup": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "parent_counseling": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "parent_education": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "assistive_device": {
+      "supportType": "voucher",
+      "status": "always"
+    },
+    "incontinence_supplies": {
+      "supportType": "voucher",
+      "status": "always"
+    },
+    "school_entry_fund": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "utility_relief": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "public_guardianship": {
+      "supportType": "inkind",
+      "status": "check"
+    },
+    "special_edu_tax": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "dev_diagnosis_cost": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "dental_center": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "disability_trust": {
+      "supportType": "loan",
+      "status": "always"
+    },
+    "dev_support_center": {
+      "supportType": "inkind",
+      "status": "always"
+    }
+  },
+  "aga": {
+    "infertility": {
+      "supportType": "cash",
+      "status": "open"
+    },
+    "maternity_voucher": {
+      "supportType": "voucher",
+      "status": "open"
+    },
+    "preg_supplement": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "high_risk": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "preg_work": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "seoul_preg_postpartum": {
+      "supportType": "voucher",
+      "status": "open"
+    },
+    "first_meeting": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "parent_benefit": {
+      "supportType": "cash",
+      "status": "open"
+    },
+    "child_allowance": {
+      "supportType": "cash",
+      "status": "open"
+    },
+    "postpartum_care": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "premature": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "diaper_formula": {
+      "supportType": "voucher",
+      "status": "open"
+    },
+    "birth_leave": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "parental_leave": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "work_reduction": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "childcare_fee": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "multi_child": {
+      "supportType": "voucher",
+      "status": "always"
+    },
+    "idolbom": {
+      "supportType": "voucher",
+      "status": "always"
+    }
+  },
+  "baeum": {
+    "naeil_card": {
+      "supportType": "voucher",
+      "status": "always"
+    },
+    "kdt": {
+      "supportType": "voucher",
+      "status": "always"
+    },
+    "kdc": {
+      "supportType": "voucher",
+      "status": "always"
+    },
+    "lifelong_voucher": {
+      "supportType": "voucher",
+      "status": "open"
+    },
+    "scholarship1": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "scholarship2": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "multi_child": {
+      "supportType": "cash",
+      "status": "open"
+    },
+    "icl": {
+      "supportType": "loan",
+      "status": "always"
+    },
+    "general_loan": {
+      "supportType": "loan",
+      "status": "always"
+    },
+    "cert_fee": {
+      "supportType": "discount",
+      "status": "open"
+    },
+    "seoulrun": {
+      "supportType": "voucher",
+      "status": "always"
+    },
+    "digital_baeumteo": {
+      "supportType": "voucher",
+      "status": "closed"
+    },
+    "adult_literacy": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "ged": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "work_study": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "national_training": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "saeil": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "work_scholarship": {
+      "supportType": "loan",
+      "status": "always"
+    },
+    "credit_bank": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "local_lifelong": {
+      "supportType": "inkind",
+      "status": "always"
+    }
+  },
+  "cheongchun": {
+    "youth_future_saving": {
+      "supportType": "cash",
+      "status": "open"
+    },
+    "youth_tomorrow_account": {
+      "supportType": "cash",
+      "status": "closed"
+    },
+    "youth_rent": {
+      "supportType": "inkind",
+      "status": "closed"
+    },
+    "housing_dream_account": {
+      "supportType": "loan",
+      "status": "always"
+    },
+    "jeonse_loan": {
+      "supportType": "loan",
+      "status": "always"
+    },
+    "kua_1": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "kua_2": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "youth_hiring_incentive": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "kpass": {
+      "supportType": "voucher",
+      "status": "always"
+    },
+    "culture_pass": {
+      "supportType": "voucher",
+      "status": "closed"
+    },
+    "seoul_allowance": {
+      "supportType": "cash",
+      "status": "closed"
+    },
+    "youth_mind": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "hope_account": {
+      "supportType": "cash",
+      "status": "closed"
+    },
+    "work_experience": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "youth_rental_house": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "youth_jeonse_rental": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "startup_package": {
+      "supportType": "inkind",
+      "status": "closed"
+    },
+    "sme_tax": {
+      "supportType": "discount",
+      "status": "open"
+    },
+    "deposit_fee": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "housing_benefit_split": {
+      "supportType": "cash",
+      "status": "always"
+    }
+  },
+  "geongang": {
+    "special_copay": {
+      "supportType": "discount",
+      "status": "open"
+    },
+    "catastrophic_med": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "rare_med_support": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "cancer_med_support": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "child_cancer_support": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "copay_ceiling": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "medical_aid": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "cha_sangwi": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "emergency_welfare": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "hospice": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "integrated_nursing": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "caregiver_support": {
+      "supportType": "inkind",
+      "status": "check"
+    },
+    "family_care_leave": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "tax_relief": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "indemnity_insurance": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "medical_transport": {
+      "supportType": "voucher",
+      "status": "always"
+    },
+    "disability_register": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "pediatric_homecare": {
+      "supportType": "inkind",
+      "status": "always"
+    }
+  },
+  "hyo": {
+    "ltc_apply": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "ltc_renew": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "ltc_home": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "ltc_facility": {
+      "supportType": "discount",
+      "status": "open"
+    },
+    "family_vacation": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "welfare_equip": {
+      "supportType": "voucher",
+      "status": "always"
+    },
+    "family_caregiver": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "dementia_med": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "dementia_exam": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "dementia_center": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "dementia_hospital": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "public_guardian": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "basic_pension": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "custom_care": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "emergency_safety": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "copay_cap": {
+      "supportType": "discount",
+      "status": "open"
+    },
+    "catastrophic": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "tax_relief": {
+      "supportType": "discount",
+      "status": "open"
+    },
+    "dementia_family": {
+      "supportType": "inkind",
+      "status": "always"
+    }
+  },
+  "ilteo": {
+    "unemployment_benefit": {
+      "supportType": "cash",
+      "status": "open"
+    },
+    "early_reemployment": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "kukchwi_1": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "kukchwi_2": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "naeil_card": {
+      "supportType": "voucher",
+      "status": "always"
+    },
+    "injury_medical": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "injury_leave": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "injury_disability": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "injury_nursing": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "injury_rehab": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "living_loan": {
+      "supportType": "loan",
+      "status": "always"
+    },
+    "unpaid_loan": {
+      "supportType": "loan",
+      "status": "open"
+    },
+    "unpaid_guarantee": {
+      "supportType": "cash",
+      "status": "open"
+    },
+    "emergency_welfare": {
+      "supportType": "discount",
+      "status": "open"
+    },
+    "nhis_continue": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "pension_credit": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "legal_aid": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "unfair_dismissal": {
+      "supportType": "inkind",
+      "status": "open"
+    }
+  },
+  "nara": {
+    "pre_enlist": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "soldier_savings": {
+      "supportType": "cash",
+      "status": "open"
+    },
+    "soldier_pay": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "nara_card": {
+      "supportType": "voucher",
+      "status": "always"
+    },
+    "soldier_selfdev": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "soldier_costs": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "social_service": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "veteran_duty_job": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "veteran_job_fund": {
+      "supportType": "cash",
+      "status": "open"
+    },
+    "veteran_edu": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "veteran_baeum": {
+      "supportType": "voucher",
+      "status": "always"
+    },
+    "veteran_reserve": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "myeongmun": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "merit_register": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "merit_allowance": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "merit_medical": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "merit_family": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "merit_housing": {
+      "supportType": "inkind",
+      "status": "always"
+    }
+  },
+  "saegil": {
+    "self_reliance_allowance": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "settlement_fund": {
+      "supportType": "loan",
+      "status": "always"
+    },
+    "didim_seed": {
+      "supportType": "voucher",
+      "status": "open"
+    },
+    "lh_housing": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "medical_support": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "college_fund": {
+      "supportType": "loan",
+      "status": "always"
+    },
+    "youth_future_savings": {
+      "supportType": "cash",
+      "status": "closed"
+    },
+    "tomorrow_card": {
+      "supportType": "voucher",
+      "status": "always"
+    },
+    "kukchwi": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "unemployment": {
+      "supportType": "cash",
+      "status": "open"
+    },
+    "nhis_continue": {
+      "supportType": "cash",
+      "status": "open"
+    },
+    "nps_voluntary": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "nps_timing": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "senior_center": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "seoul_50plus": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "irp_tax": {
+      "supportType": "discount",
+      "status": "open"
+    },
+    "housing_pension": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "basic_pension": {
+      "supportType": "cash",
+      "status": "always"
+    }
+  },
+  "sajangnim": {
+    "startup_support": {
+      "supportType": "cash",
+      "status": "open"
+    },
+    "policy_loan_general": {
+      "supportType": "loan",
+      "status": "upcoming"
+    },
+    "policy_loan_growth": {
+      "supportType": "loan",
+      "status": "upcoming"
+    },
+    "policy_loan_urgent": {
+      "supportType": "loan",
+      "status": "always"
+    },
+    "refinance": {
+      "supportType": "loan",
+      "status": "always"
+    },
+    "credit_guarantee": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "voucher": {
+      "supportType": "voucher",
+      "status": "open"
+    },
+    "digital_store": {
+      "supportType": "voucher",
+      "status": "upcoming"
+    },
+    "consulting": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "yellow_umbrella": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "employment_insurance": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "durunuri": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "eitc": {
+      "supportType": "cash",
+      "status": "open"
+    },
+    "newstart": {
+      "supportType": "loan",
+      "status": "open"
+    },
+    "oneshot_close": {
+      "supportType": "inkind",
+      "status": "upcoming"
+    },
+    "hope_job": {
+      "supportType": "cash",
+      "status": "upcoming"
+    },
+    "rechallenge": {
+      "supportType": "loan",
+      "status": "upcoming"
+    },
+    "hope_rebiz": {
+      "supportType": "inkind",
+      "status": "always"
+    }
+  },
+  "urijip": {
+    "prevent-checkup": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "move-in-fixed-date": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "deposit-guarantee": {
+      "supportType": "loan",
+      "status": "open"
+    },
+    "guarantee-fee-support": {
+      "supportType": "voucher",
+      "status": "always"
+    },
+    "beotimmok": {
+      "supportType": "loan",
+      "status": "always"
+    },
+    "seoul-youth-interest": {
+      "supportType": "loan",
+      "status": "always"
+    },
+    "small-tenant-priority": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "contract-renewal": {
+      "supportType": "inkind",
+      "status": "open"
+    },
+    "lease-dispute": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "housing-benefit": {
+      "supportType": "voucher",
+      "status": "always"
+    },
+    "youth-monthly-rent": {
+      "supportType": "cash",
+      "status": "open"
+    },
+    "youth-housing-lh": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "single-household-seoul": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "fraud-victim-decision": {
+      "supportType": "cash",
+      "status": "open"
+    },
+    "lh-buyback": {
+      "supportType": "cash",
+      "status": "open"
+    },
+    "emergency-housing": {
+      "supportType": "cash",
+      "status": "open"
+    },
+    "victim-finance": {
+      "supportType": "loan",
+      "status": "always"
+    },
+    "lease-registration": {
+      "supportType": "inkind",
+      "status": "open"
+    }
+  },
+  "ai": {
+    "childcare_fee": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "child_allowance": {
+      "supportType": "cash",
+      "status": "open"
+    },
+    "idolbom": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "neulbom": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "education_cost": {
+      "supportType": "voucher",
+      "status": "always"
+    },
+    "single_parent_allowance": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "single_parent_teen": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "child_support_advance": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "single_parent_housing": {
+      "supportType": "loan",
+      "status": "always"
+    },
+    "single_parent_facility": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "multicultural_visit_edu": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "multicultural_language": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "multicultural_translate": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "multicultural_child_edu": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "multi_car_tax": {
+      "supportType": "discount",
+      "status": "open"
+    },
+    "multi_utility": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "multi_transit": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "multi_housing": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "multi_scholarship_tax": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "culture_energy": {
+      "supportType": "voucher",
+      "status": "open"
+    }
+  },
+  "donghaeng": {
+    "disability_pension": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "disability_allowance": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "activity_support": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "total_care": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "daytime_activity": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "developmental_emergency": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "emergency_care_service": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "device_allowance": {
+      "supportType": "voucher",
+      "status": "always"
+    },
+    "device_insurance": {
+      "supportType": "voucher",
+      "status": "always"
+    },
+    "vehicle_excise": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "vehicle_local_tax": {
+      "supportType": "discount",
+      "status": "open"
+    },
+    "telecom_discount": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "utility_discount": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "highway_discount": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "rail_discount": {
+      "supportType": "discount",
+      "status": "always"
+    },
+    "family_care_leave": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "family_youth_selfcare": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "self_reliance_fund": {
+      "supportType": "loan",
+      "status": "always"
+    },
+    "employment_incentive": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "health_doctor": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "housing_renovation": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "emergency_safety": {
+      "supportType": "inkind",
+      "status": "always"
+    },
+    "women_childbirth": {
+      "supportType": "cash",
+      "status": "always"
+    },
+    "disability_lifelong": {
+      "supportType": "inkind",
+      "status": "open"
+    }
+  }
+}
