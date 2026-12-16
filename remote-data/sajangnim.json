@@ -14,7 +14,7 @@
   "reviewedAt": "2026-12-15",
   "nextReviewAt": "2027-03-15",
   "reviewCycleMonths": 3,
-  "generatedAt": "2026-12-16T00:08:14.436Z",
+  "generatedAt": "2026-12-16T01:54:12.572Z",
   "counts": {
     "policies": 18,
     "checklistItems": 60,
@@ -67,6 +67,12 @@
     ],
     "regions": [
       {
+        "id": "national",
+        "label": "전국 공통",
+        "short": "전국 공통",
+        "group": "national"
+      },
+      {
         "id": "seoul",
         "label": "서울",
         "short": "서울",
@@ -94,12 +100,6 @@
         "id": "daegu",
         "label": "대구",
         "short": "대구",
-        "group": "noncap"
-      },
-      {
-        "id": "gwangju",
-        "label": "광주",
-        "short": "광주",
         "group": "noncap"
       },
       {
@@ -145,9 +145,9 @@
         "group": "noncap"
       },
       {
-        "id": "jeonnam",
-        "label": "전남",
-        "short": "전남",
+        "id": "gwangju_jeonnam",
+        "label": "전남광주통합특별시",
+        "short": "전남광주",
         "group": "noncap"
       },
       {
@@ -362,7 +362,7 @@
           "key": "region",
           "type": "select",
           "label": "가게 위치 (시·도)",
-          "def": "seoul",
+          "def": "national",
           "metaKey": "regions"
         }
       ],
@@ -545,9 +545,14 @@
       "key": "welfare",
       "kind": "select",
       "label": "사는 곳 (시·군·구)",
-      "defaultValue": "seoul",
+      "defaultValue": "national",
       "inSummary": true,
       "options": [
+        {
+          "id": "national",
+          "label": "전국 공통",
+          "short": "전국 공통"
+        },
         {
           "id": "seoul",
           "label": "서울",
@@ -572,11 +577,6 @@
           "id": "daegu",
           "label": "대구",
           "short": "대구"
-        },
-        {
-          "id": "gwangju",
-          "label": "광주",
-          "short": "광주"
         },
         {
           "id": "daejeon",
@@ -614,9 +614,9 @@
           "short": "전북"
         },
         {
-          "id": "jeonnam",
-          "label": "전남",
-          "short": "전남"
+          "id": "gwangju_jeonnam",
+          "label": "전남광주통합특별시",
+          "short": "전남광주"
         },
         {
           "id": "gyeongbuk",
@@ -1878,7 +1878,7 @@
       ],
       "caution": "정기신청 기한이 지난 뒤 하는 기한 후 신청은 산정액의 95%만 받고, 12월 1일이 지나면 신청할 수 없습니다(2026년은 5월 31일이 일요일이라 정기신청이 6월 1일까지였습니다). 5월에 신청하면 8월 말 지급이라, 급하면 9월 상반기분(근로소득자만) 일정을 착각하지 마세요.",
       "table": {
-        "title": "2025년 귀속 기준 장려금",
+        "title": "2026년 귀속 장려금 (2027년 5월 신청 · 금액은 2025년 귀속 기준)",
         "head": [
           "가구 유형",
           "총소득 기준",
@@ -2045,8 +2045,8 @@
         "once": 6000000,
         "amountNote": "점포철거비 최대"
       },
-      "channel": "컨설팅·법률자문·채무조정은 희망리턴패키지(hope.sbiz.or.kr), 철거비는 소상공인24(sbiz24.kr)",
-      "officialUrl": "https://hope.sbiz.or.kr",
+      "channel": "컨설팅·법률자문·채무조정은 희망리턴패키지(sbiz.or.kr/nhrp), 철거비는 소상공인24(sbiz24.kr)",
+      "officialUrl": "https://www.sbiz.or.kr/nhrp/main.do",
       "urlLabel": "희망리턴패키지 — 원스톱폐업지원",
       "docs": [
         {
@@ -2104,7 +2104,7 @@
           [
             "사업정리컨설팅",
             "12,000건",
-            "hope.sbiz.or.kr"
+            "sbiz.or.kr/nhrp"
           ],
           [
             "점포철거비",
@@ -2114,12 +2114,12 @@
           [
             "폐업 법률자문",
             "1,250건",
-            "hope.sbiz.or.kr"
+            "sbiz.or.kr/nhrp"
           ],
           [
             "채무조정 신청지원",
             "1,000건",
-            "hope.sbiz.or.kr"
+            "sbiz.or.kr/nhrp"
           ]
         ]
       },
@@ -2337,8 +2337,8 @@
         "once": 20000000,
         "amountNote": "정부 지원 한도(자부담 50%)"
       },
-      "channel": "희망리턴패키지(hope.sbiz.or.kr) 공고별 온라인 접수",
-      "officialUrl": "https://hope.sbiz.or.kr",
+      "channel": "희망리턴패키지(sbiz.or.kr/nhrp) 공고별 온라인 접수",
+      "officialUrl": "https://www.sbiz.or.kr/nhrp/main.do",
       "urlLabel": "희망리턴패키지 — 재기사업화",
       "docs": [
         {
@@ -3250,7 +3250,7 @@
       "quarter": "2027 Q1",
       "label": "2027년 1분기",
       "status": "next",
-      "reviewedAt": "",
+      "reviewedAt": null,
       "title": "다음 검수에서 확인할 것",
       "updates": [
         {
@@ -3287,5 +3287,5 @@
       ]
     }
   ],
-  "hash": "fnv1a32x2:7a41f8f52c7351e7:42326"
+  "hash": "fnv1a32x2:82cbf35314b28d39:42406"
 }

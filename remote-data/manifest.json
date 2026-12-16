@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T01:03:37.541Z",
+  "generatedAt": "2026-12-16T01:54:12.572Z",
   "apps": {
     "bomul": {
       "app": "bomul",
       "file": "bomul.json",
       "name": "늘품보물",
       "version": "2026.4.0",
-      "hash": "fnv1a32x2:e838d91f8a0685e9:51747",
+      "hash": "fnv1a32x2:b1567c37d9a68915:52793",
       "quarter": "2026 Q4",
       "reviewedAt": "2026-12-15",
       "nextReviewAt": "2027-03-15",
       "policies": 25,
-      "checklistItems": 40
+      "checklistItems": 48
     },
     "aga": {
       "app": "aga",
       "file": "aga.json",
       "name": "늘품아가",
       "version": "2026.4.0",
-      "hash": "fnv1a32x2:a95866cf473b1919:41288",
+      "hash": "fnv1a32x2:7328c1173a11c2ed:69132",
       "quarter": "2026 Q4",
       "reviewedAt": "2026-12-15",
       "nextReviewAt": "2027-03-15",
@@ -55,19 +55,19 @@
       "file": "geongang.json",
       "name": "늘품건강",
       "version": "2026.4.0",
-      "hash": "fnv1a32x2:dae1316f63b357e1:40751",
+      "hash": "fnv1a32x2:f8e625bd5743c92b:64786",
       "quarter": "2026 Q4",
       "reviewedAt": "2026-12-15",
       "nextReviewAt": "2027-03-15",
       "policies": 18,
-      "checklistItems": 28
+      "checklistItems": 36
     },
     "hyo": {
       "app": "hyo",
       "file": "hyo.json",
       "name": "늘품효",
       "version": "2026.4.0",
-      "hash": "fnv1a32x2:698fe5e8f466397e:43400",
+      "hash": "fnv1a32x2:8a7d5e281e76d59e:68349",
       "quarter": "2026 Q4",
       "reviewedAt": "2026-12-15",
       "nextReviewAt": "2027-03-15",
@@ -103,7 +103,7 @@
       "file": "saegil.json",
       "name": "늘품 · 새길",
       "version": "2026.4.0",
-      "hash": "fnv1a32x2:11ddd8c9949b967b:37176",
+      "hash": "fnv1a32x2:42df0e710904a22b:67993",
       "quarter": "2026 Q4",
       "reviewedAt": "2026-12-15",
       "nextReviewAt": "2027-03-15",
@@ -115,7 +115,7 @@
       "file": "sajangnim.json",
       "name": "늘품 · 사장님",
       "version": "2026.4.0",
-      "hash": "fnv1a32x2:7a41f8f52c7351e7:42326",
+      "hash": "fnv1a32x2:82cbf35314b28d39:42406",
       "quarter": "2026 Q4",
       "reviewedAt": "2026-12-15",
       "nextReviewAt": "2027-03-15",
@@ -139,12 +139,12 @@
       "file": "ai.json",
       "name": "늘품아이",
       "version": "2026.4.0",
-      "hash": "fnv1a32x2:73f3006858958f9e:42404",
+      "hash": "fnv1a32x2:d653423e61729304:71243",
       "quarter": "2026 Q4",
       "reviewedAt": "2026-12-15",
       "nextReviewAt": "2027-03-15",
       "policies": 20,
-      "checklistItems": 36
+      "checklistItems": 41
     },
     "donghaeng": {
       "app": "donghaeng",
@@ -162,6 +162,6 @@
   "totals": {
     "apps": 13,
     "policies": 254,
-    "checklistItems": 636
+    "checklistItems": 657
   }
 }

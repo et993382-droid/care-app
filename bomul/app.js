@@ -17,7 +17,7 @@
   var STATUS_LIST = ['준비 중', '신청함', '완료'];
 
   var state = {
-    profile: { age: null, reg: 'all', income: 'all', welfare: 'seoul_dongjak', edu: 'dongjak_gwanak' },
+    profile: { age: null, reg: 'all', income: 'all', welfare: 'national', edu: 'national_edu' },
     stage: 'all',
     query: '',
     saved: {},
@@ -66,6 +66,9 @@
           if (saved.profile[key] !== undefined) state.profile[key] = saved.profile[key];
         });
       }
+      // 2026.7.1 전남광주통합특별시 이전 저장값을 통합 지역으로 이어 줍니다.
+      if (state.profile.welfare === 'gwangju' || state.profile.welfare === 'jeonnam') state.profile.welfare = 'gwangju_jeonnam';
+      if (state.profile.edu === 'gwangju_edu' || state.profile.edu === 'jeonnam_edu') state.profile.edu = 'gwangju_jeonnam_edu';
       if (saved.stage) state.stage = saved.stage;
       if (saved.saved && typeof saved.saved === 'object') state.saved = saved.saved;
       if (saved.checks && typeof saved.checks === 'object') state.checks = saved.checks;
@@ -138,6 +141,45 @@
     return overrides['default'] || '';
   }
 
+  // 사는 곳(시·도)을 고르면 관할 교육청도 같은 시·도로 맞춰 줍니다.
+  var EDU_BY_WELFARE = {
+    seoul_dongjak: 'dongjak_gwanak',
+    seoul_gwanak: 'dongjak_gwanak',
+    seoul_seocho: 'gangnam_seocho',
+    seoul_other: 'seoul_edu',
+    busan: 'busan_edu',
+    daegu: 'daegu_edu',
+    incheon: 'incheon_edu',
+    daejeon: 'daejeon_edu',
+    ulsan: 'ulsan_edu',
+    sejong: 'sejong_edu',
+    gyeonggi_suwon: 'suwon',
+    gyeonggi_other: 'gyeonggi_edu',
+    gangwon: 'gangwon_edu',
+    chungbuk: 'chungbuk_edu',
+    chungnam: 'chungnam_edu',
+    jeonbuk: 'jeonbuk_edu',
+    gwangju_jeonnam: 'gwangju_jeonnam_edu',
+    gyeongbuk: 'gyeongbuk_edu',
+    gyeongnam: 'gyeongnam_edu',
+    jeju: 'jeju_edu',
+    national: 'national_edu'
+  };
+
+  function eduForWelfare(id) {
+    return EDU_BY_WELFARE[id] || '';
+  }
+
+  var SEOUL_WELFARE = ['seoul_dongjak', 'seoul_gwanak', 'seoul_seocho', 'seoul_other'];
+  var SEOUL_EDU = ['dongjak_gwanak', 'gangnam_seocho', 'seoul_edu'];
+
+  // regionOnly: 'seoul' 정책은 서울(시·군·구 또는 관할 교육청)을 골랐을 때만 보여 줍니다.
+  function regionVisible(p) {
+    if (p.regionOnly !== 'seoul') return true;
+    if (p.regionType === 'edu') return SEOUL_EDU.indexOf(state.profile.edu) !== -1;
+    return SEOUL_WELFARE.indexOf(state.profile.welfare) !== -1;
+  }
+
   function stageOf(age) {
     var stages = META.stages || [];
     for (var i = 0; i < stages.length; i += 1) {
@@ -165,6 +207,7 @@
       if (state.profile.income !== 'all' && (p.incomeTypes || []).indexOf(state.profile.income) === -1) {
         return false;
       }
+      if (!regionVisible(p)) return false;
       if (q && searchText(p).indexOf(q) === -1) return false;
       return true;
     });
@@ -291,12 +334,16 @@
   }
 
   function nearestDeadline() {
-    if (nearest) return nearest;
+    nearest = null;
     var list = META.deadlines || [];
     if (!list.length) return null;
     var today = new Date();
     var base = new Date(today.getFullYear(), today.getMonth(), today.getDate());
     list.forEach(function (item) {
+      if (item.policyId) {
+        var pol = findPolicy(item.policyId);
+        if (pol && !regionVisible(pol)) return;
+      }
       var bits = String(item.monthDay).split('-');
       var at = new Date(base.getFullYear(), Number(bits[0]) - 1, Number(bits[1]));
       if (at.getTime() < base.getTime()) {
@@ -884,7 +931,9 @@
     text.push(regionShort());
     $('#profileSummaryText').textContent = text.join(' · ');
 
-    $('#contactList').innerHTML = (META.contacts || [])
+    var regionContacts = (META.regionCenters || {})[state.profile.welfare] || [];
+    var allContacts = regionContacts.concat(META.contacts || []);
+    $('#contactList').innerHTML = allContacts
       .map(function (c) {
         return (
           '<li><span><span class="contacts__name">' +
@@ -1022,6 +1071,7 @@
   /* ── 전체 렌더 ────────────────────────── */
   function renderAll() {
     renderHero();
+    renderDday();
     renderPills();
     renderList();
     $('#regionBtnText').textContent = regionShort();
@@ -1143,7 +1193,7 @@
     }
 
     if (target.closest('#clearProfile')) {
-      state.profile = { age: null, reg: 'all', income: 'all', welfare: 'seoul_dongjak', edu: 'dongjak_gwanak' };
+      state.profile = { age: null, reg: 'all', income: 'all', welfare: 'national', edu: 'national_edu' };
       state.stage = 'all';
       persist();
       syncProfileForm();
@@ -1207,6 +1257,15 @@
 
     var age = $('#ageInput');
     if (age) age.addEventListener('input', updateAgeHint);
+
+    var welfare = $('#welfareSelect');
+    if (welfare) {
+      welfare.addEventListener('change', function () {
+        var edu = eduForWelfare(welfare.value);
+        var eduSelect = $('#eduSelect');
+        if (edu && eduSelect) eduSelect.value = edu;
+      });
+    }
 
     var savedList = $('#savedList');
     if (savedList) {

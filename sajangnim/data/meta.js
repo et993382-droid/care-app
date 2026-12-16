@@ -19,12 +19,12 @@
   'use strict';
 
   var REGIONS = [
+    { id: 'national', label: '전국 공통', short: '전국 공통', group: 'national' },
     { id: 'seoul', label: '서울', short: '서울', group: 'seoul' },
     { id: 'gyeonggi', label: '경기', short: '경기', group: 'gyeonggi' },
     { id: 'incheon', label: '인천', short: '인천', group: 'gyeonggi' },
     { id: 'busan', label: '부산', short: '부산', group: 'noncap' },
     { id: 'daegu', label: '대구', short: '대구', group: 'noncap' },
-    { id: 'gwangju', label: '광주', short: '광주', group: 'noncap' },
     { id: 'daejeon', label: '대전', short: '대전', group: 'noncap' },
     { id: 'ulsan', label: '울산', short: '울산', group: 'noncap' },
     { id: 'sejong', label: '세종', short: '세종', group: 'noncap' },
@@ -32,7 +32,7 @@
     { id: 'chungbuk', label: '충북', short: '충북', group: 'noncap' },
     { id: 'chungnam', label: '충남', short: '충남', group: 'noncap' },
     { id: 'jeonbuk', label: '전북', short: '전북', group: 'noncap' },
-    { id: 'jeonnam', label: '전남', short: '전남', group: 'noncap' },
+    { id: 'gwangju_jeonnam', label: '전남광주통합특별시', short: '전남광주', group: 'noncap' },
     { id: 'gyeongbuk', label: '경북', short: '경북', group: 'noncap' },
     { id: 'gyeongnam', label: '경남', short: '경남', group: 'noncap' },
     { id: 'jeju', label: '제주', short: '제주', group: 'noncap' }
@@ -55,10 +55,12 @@
   ];
 
   function regionGroup(id) {
+    // 2026.7.1 전남광주통합특별시 출범 전 저장값(광주·전남)도 비수도권 안내로 이어 줍니다.
+    if (id === 'gwangju' || id === 'jeonnam') return 'noncap';
     for (var i = 0; i < REGIONS.length; i += 1) {
       if (REGIONS[i].id === id) return REGIONS[i].group;
     }
-    return 'seoul';
+    return 'national';
   }
 
   var META = {
@@ -143,7 +145,7 @@
           key: 'region',
           type: 'select',
           label: '가게 위치 (시·도)',
-          def: 'seoul',
+          def: 'national',
           metaKey: 'regions'
         }
       ],

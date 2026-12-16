@@ -80,6 +80,11 @@
         Object.keys(saved.profile).forEach(function (key) {
           if (state.profile[key] === undefined) state.profile[key] = saved.profile[key];
         });
+        // 2026.7.1 전남광주통합특별시 이전 저장값(광주·전남)을 통합 지역으로 이어 줍니다.
+        var regionKey = CFG.regionKey || 'region';
+        if (state.profile[regionKey] === 'gwangju' || state.profile[regionKey] === 'jeonnam') {
+          state.profile[regionKey] = 'gwangju_jeonnam';
+        }
       }
       if (saved.pill) state.pill = saved.pill;
       if (saved.saved && typeof saved.saved === 'object') state.saved = saved.saved;

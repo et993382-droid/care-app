@@ -82,6 +82,7 @@
       }
     ],
     welfareRegions: [
+      { id: 'national', label: '전국 공통', short: '전국 공통' },
       { id: 'seoul_dongjak', label: '서울 동작구', short: '동작구' },
       { id: 'seoul_gwanak', label: '서울 관악구', short: '관악구' },
       { id: 'seoul_seocho', label: '서울 서초구', short: '서초구' },
@@ -89,7 +90,6 @@
       { id: 'busan', label: '부산', short: '부산' },
       { id: 'daegu', label: '대구', short: '대구' },
       { id: 'incheon', label: '인천', short: '인천' },
-      { id: 'gwangju', label: '광주', short: '광주' },
       { id: 'daejeon', label: '대전', short: '대전' },
       { id: 'ulsan', label: '울산', short: '울산' },
       { id: 'sejong', label: '세종', short: '세종' },
@@ -99,20 +99,20 @@
       { id: 'chungbuk', label: '충북', short: '충북' },
       { id: 'chungnam', label: '충남', short: '충남' },
       { id: 'jeonbuk', label: '전북', short: '전북' },
-      { id: 'jeonnam', label: '전남', short: '전남' },
+      { id: 'gwangju_jeonnam', label: '전남광주통합특별시', short: '전남광주' },
       { id: 'gyeongbuk', label: '경북', short: '경북' },
       { id: 'gyeongnam', label: '경남', short: '경남' },
       { id: 'jeju', label: '제주', short: '제주' },
-      { id: 'other', label: '기타 시·군·구 (전국 공통)', short: '전국 공통' }
+      { id: 'other', label: '기타 시·군·구', short: '기타 지역' }
     ],
     eduRegions: [
+      { id: 'national_edu', label: '전국 공통', short: '전국 공통' },
       { id: 'dongjak_gwanak', label: '서울 동작·관악 (동작관악교육지원청)', short: '동작관악' },
       { id: 'gangnam_seocho', label: '서울 강남·서초 (강남서초교육지원청)', short: '강남서초' },
       { id: 'seoul_edu', label: '서울 (그 외 교육지원청)', short: '서울' },
       { id: 'busan_edu', label: '부산', short: '부산' },
       { id: 'daegu_edu', label: '대구', short: '대구' },
       { id: 'incheon_edu', label: '인천', short: '인천' },
-      { id: 'gwangju_edu', label: '광주 (전남광주통합특별시교육청)', short: '광주' },
       { id: 'daejeon_edu', label: '대전', short: '대전' },
       { id: 'ulsan_edu', label: '울산', short: '울산' },
       { id: 'sejong_edu', label: '세종', short: '세종' },
@@ -122,7 +122,7 @@
       { id: 'chungbuk_edu', label: '충북', short: '충북' },
       { id: 'chungnam_edu', label: '충남', short: '충남' },
       { id: 'jeonbuk_edu', label: '전북', short: '전북' },
-      { id: 'jeonnam_edu', label: '전남 (전남광주통합특별시교육청)', short: '전남' },
+      { id: 'gwangju_jeonnam_edu', label: '전남광주통합특별시교육청', short: '전남광주' },
       { id: 'gyeongbuk_edu', label: '경북', short: '경북' },
       { id: 'gyeongnam_edu', label: '경남', short: '경남' },
       { id: 'jeju_edu', label: '제주', short: '제주' },
@@ -156,11 +156,38 @@
       { name: '보건복지상담센터', phone: '129', note: '복지 서비스 전반 상담' },
       { name: '중앙·지역발달장애인지원센터', phone: '1800-5921', note: '긴급돌봄·부모교육·공공후견' },
       { name: '한국장애인개발원 (중앙센터 운영)', phone: '02-3433-0600', note: '양육지원·부모상담 등 사업 문의 (대표번호)' },
-      { name: '서울발달장애인지원센터', phone: '02-2135-3635', note: '서울 지역 부모교육·상담' },
       { name: '지역보조기기센터', phone: '1670-5529', note: '보조기기 품목·지원 상담' },
-      { name: '다산콜센터', phone: '120', note: '서울시 정책·신변처리용품 문의' },
-      { name: '서울교육콜센터', phone: '02-1396', note: '입학준비금·특수교육 문의' }
+      { name: '아이사랑 헬프데스크', phone: '1566-3232', note: '특수교육대상자 선정·배치·보육료 전국 안내' },
+      { name: '서울발달장애인지원센터 (서울)', phone: '02-2135-3635', note: '서울 지역 부모교육·상담' },
+      { name: '다산콜센터 (서울)', phone: '120', note: '서울시 정책·신변처리용품 문의' },
+      { name: '서울교육콜센터 (서울)', phone: '02-1396', note: '서울 입학준비금·특수교육 문의' }
     ],
+    // 선택한 시·도에 맞춰 안내 탭 연락처 맨 위에 함께 보여 주는 지역 발달장애인지원센터
+    regionCenters: {
+      seoul_dongjak: [{ name: '발달장애인지원센터 서울지역센터', phone: '02-2135-3635', note: '서울 지역 부모교육·상담·공공후견' }],
+      seoul_gwanak: [{ name: '발달장애인지원센터 서울지역센터', phone: '02-2135-3635', note: '서울 지역 부모교육·상담·공공후견' }],
+      seoul_seocho: [{ name: '발달장애인지원센터 서울지역센터', phone: '02-2135-3635', note: '서울 지역 부모교육·상담·공공후견' }],
+      seoul_other: [{ name: '발달장애인지원센터 서울지역센터', phone: '02-2135-3635', note: '서울 지역 부모교육·상담·공공후견' }],
+      busan: [{ name: '발달장애인지원센터 부산지역센터', phone: '051-714-7360', note: '부산 지역 부모교육·상담·공공후견' }],
+      daegu: [{ name: '발달장애인지원센터 대구지역센터', phone: '053-719-0340', note: '대구 지역 부모교육·상담·공공후견' }],
+      incheon: [{ name: '발달장애인지원센터 인천지역센터', phone: '032-715-4363', note: '인천 지역 부모교육·상담·공공후견' }],
+      daejeon: [{ name: '발달장애인지원센터 대전지역센터', phone: '042-719-1085', note: '대전 지역 부모교육·상담·공공후견' }],
+      ulsan: [{ name: '발달장애인지원센터 울산지역센터', phone: '052-710-3154', note: '울산 지역 부모교육·상담·공공후견' }],
+      sejong: [{ name: '발달장애인지원센터 세종지역센터', phone: '044-414-9176', note: '세종 지역 부모교육·상담·공공후견' }],
+      gyeonggi_suwon: [{ name: '발달장애인지원센터 경기지역센터', phone: '031-548-1393', note: '경기 지역 부모교육·상담·공공후견' }],
+      gyeonggi_other: [{ name: '발달장애인지원센터 경기지역센터', phone: '031-548-1393', note: '경기 지역 부모교육·상담·공공후견' }],
+      gangwon: [{ name: '발달장애인지원센터 강원지역센터', phone: '033-817-2357', note: '강원 지역 부모교육·상담·공공후견' }],
+      chungbuk: [{ name: '발달장애인지원센터 충북지역센터', phone: '043-716-2160', note: '충북 지역 부모교육·상담·공공후견' }],
+      chungnam: [{ name: '발달장애인지원센터 충남지역센터', phone: '041-415-1215', note: '충남 지역 부모교육·상담·공공후견' }],
+      jeonbuk: [{ name: '발달장애인지원센터 전북지역센터', phone: '063-714-2610', note: '전북 지역 부모교육·상담·공공후견' }],
+      gwangju_jeonnam: [
+        { name: '발달장애인지원센터 광주지역센터', phone: '062-714-3352', note: '광주 지역 부모교육·상담·공공후견' },
+        { name: '발달장애인지원센터 전남지역센터', phone: '061-802-1062', note: '전남 지역 부모교육·상담·공공후견' }
+      ],
+      gyeongbuk: [{ name: '발달장애인지원센터 경북지역센터', phone: '054-805-7310', note: '경북 지역 부모교육·상담·공공후견' }],
+      gyeongnam: [{ name: '발달장애인지원센터 경남지역센터', phone: '055-716-2390', note: '경남 지역 부모교육·상담·공공후견' }],
+      jeju: [{ name: '발달장애인지원센터 제주지역센터', phone: '064-803-3714', note: '제주 지역 부모교육·상담·공공후견' }]
+    },
     reporting: {
       storageHint: '제보는 이 기기에만 저장되며 분기 검수 때 반영됩니다.'
     }

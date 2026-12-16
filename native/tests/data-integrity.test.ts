@@ -22,7 +22,7 @@ describe('13개 JSON 무결성', () => {
     }
   });
 
-  it('정책 254건 · 체크리스트 636항목이 그대로 들어 있다', () => {
+  it('정책 254건 · 체크리스트 657항목이 그대로 들어 있다', () => {
     let policies = 0;
     let items = 0;
     for (const app of APP_KEYS) {
@@ -32,7 +32,7 @@ describe('13개 JSON 무결성', () => {
       expect(data.counts?.policies).toBe(data.policies.length);
     }
     expect(policies).toBe(254);
-    expect(items).toBe(636);
+    expect(items).toBe(657);
   });
 
   it('정책 id 와 체크 항목 id 가 앱 안에서 유일하다', () => {
@@ -66,7 +66,7 @@ describe('13개 JSON 무결성', () => {
     const manifest = loadManifest();
     expect(manifest.schemaVersion).toBe(SCHEMA_VERSION);
     expect(Object.keys(manifest.apps).sort()).toEqual([...APP_KEYS].sort());
-    expect(manifest.totals).toEqual({ apps: 13, policies: 254, checklistItems: 636 });
+    expect(manifest.totals).toEqual({ apps: 13, policies: 254, checklistItems: 657 });
     for (const app of APP_KEYS) {
       const data = loadApp(app);
       const entry = manifest.apps[app];

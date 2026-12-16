@@ -1054,6 +1054,7 @@
         })
       );
     }
+    if (field.key === 'region' && (META.regions || []).length) return META.regions;
     return field.options || [];
   }
 

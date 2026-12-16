@@ -19,11 +19,11 @@
   'use strict';
 
   var REGIONS = [
+    { id: 'national', label: '전국 공통', short: '전국 공통' },
     { id: 'seoul', label: '서울', short: '서울' },
     { id: 'busan', label: '부산', short: '부산' },
     { id: 'daegu', label: '대구', short: '대구' },
     { id: 'incheon', label: '인천', short: '인천' },
-    { id: 'gwangju', label: '광주', short: '광주' },
     { id: 'daejeon', label: '대전', short: '대전' },
     { id: 'ulsan', label: '울산', short: '울산' },
     { id: 'sejong', label: '세종', short: '세종' },
@@ -32,7 +32,7 @@
     { id: 'chungbuk', label: '충북', short: '충북' },
     { id: 'chungnam', label: '충남', short: '충남' },
     { id: 'jeonbuk', label: '전북', short: '전북' },
-    { id: 'jeonnam', label: '전남', short: '전남' },
+    { id: 'gwangju_jeonnam', label: '전남광주통합특별시', short: '전남광주' },
     { id: 'gyeongbuk', label: '경북', short: '경북' },
     { id: 'gyeongnam', label: '경남', short: '경남' },
     { id: 'jeju', label: '제주', short: '제주' }
@@ -146,7 +146,7 @@
           key: 'region',
           type: 'select',
           label: '사는 곳 (시·도)',
-          def: 'seoul',
+          def: 'national',
           metaKey: 'regions'
         }
       ],
@@ -181,8 +181,9 @@
       target: function (p) {
         return p.eligibility || p.timing;
       },
-      local: function () {
-        return '';
+      local: function (p, prof) {
+        var notes = p.regionNotes || {};
+        return notes[prof.region] || notes['default'] || '';
       },
       listTitle: function (label) {
         return label + '에 챙길 혜택';
