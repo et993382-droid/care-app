@@ -2105,3 +2105,63 @@ summary:focus-visible {
     transition: none;
   }
 }
+
+────────────────────────────────────────── */
+
+/* ── SEO 정적 프리렌더 (scripts/prerender-seo.mjs 생성) ─────────────
+   JS 실행 전·검색로봇이 읽는 정적 목록. 브라우저에서는 app.js 가 이 블록을
+   통째로 교체하므로 실제 화면에는 나타나지 않습니다. */
+.seo-prerender {
+  padding: 4px 20px 20px;
+}
+
+.seo-prerender__title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink, #191f28);
+}
+
+.seo-prerender__intro {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted, #8b95a1);
+}
+
+.seo-prerender__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.seo-prerender__item {
+  padding: 12px 0;
+  border-top: 1px solid var(--line, #f0f2f5);
+}
+
+.seo-prerender__name {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink, #191f28);
+}
+
+.seo-prerender__item p {
+  margin: 0 0 3px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted, #8b95a1);
+}
+
+.seo-prerender__desc {
+  color: var(--ink-2, #4e5968) !important;
+}
+
+.seo-prerender__link a {
+  color: #1e6fd9;
+  text-underline-offset: 2px;
+}
+/* ── SEO 정적 프리렌더 끝 ─────────────────────────────────────────── */
