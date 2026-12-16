@@ -30,6 +30,8 @@
     // ────────────────────────────── 입영·복무 ──────────────────────────────
     {
       id: 'pre_enlist',
+      supportType: 'inkind',
+      status: 'open',
       name: '입영 전 3종 세팅(급여계좌·나라사랑카드·적금 자격확인서)',
       group: 'soldier',
       stages: ['enlist'],
@@ -74,6 +76,8 @@
     },
     {
       id: 'soldier_savings',
+      supportType: 'cash',
+      status: 'open',
       name: '장병내일준비적금(정부 매칭 100%)',
       group: 'soldier',
       stages: ['enlist', 'serving'],
@@ -123,6 +127,8 @@
     },
     {
       id: 'soldier_pay',
+      supportType: 'cash',
+      status: 'always',
       name: '병 봉급(2026년 동결)과 비과세',
       group: 'soldier',
       stages: ['serving'],
@@ -166,6 +172,8 @@
     },
     {
       id: 'nara_card',
+      supportType: 'voucher',
+      status: 'always',
       name: '나라사랑카드·통신 할인·나라사랑가게',
       group: 'soldier',
       stages: ['enlist', 'serving'],
@@ -213,6 +221,8 @@
     },
     {
       id: 'soldier_selfdev',
+      supportType: 'inkind',
+      status: 'always',
       name: '복무 중 자기개발(맞춤형 e북·군내 자격·원격 학점)',
       group: 'soldier',
       stages: ['serving'],
@@ -261,6 +271,8 @@
     },
     {
       id: 'soldier_costs',
+      supportType: 'discount',
+      status: 'always',
       name: '복무 중 3대 고정비 면제(학자금 이자·건강보험료·국민연금)',
       group: 'soldier',
       stages: ['serving'],
@@ -308,6 +320,8 @@
     },
     {
       id: 'social_service',
+      supportType: 'cash',
+      status: 'always',
       name: '사회복무요원·대체복무 보수와 사회복귀준비금',
       group: 'soldier',
       stages: ['enlist', 'serving'],
@@ -359,6 +373,8 @@
     // ────────────────────────────── 전역·제대군인 ──────────────────────────────
     {
       id: 'veteran_duty_job',
+      supportType: 'inkind',
+      status: 'always',
       name: '의무복무 제대군인 취업지원·사이버교육',
       group: 'veteran',
       stages: ['discharged'],
@@ -406,6 +422,8 @@
     },
     {
       id: 'veteran_job_fund',
+      supportType: 'cash',
+      status: 'open',
       name: '제대군인 전직지원금(중기 58만·장기 81만)',
       group: 'veteran',
       stages: ['serving', 'discharged'],
@@ -455,6 +473,8 @@
     },
     {
       id: 'veteran_edu',
+      supportType: 'inkind',
+      status: 'open',
       name: '제대군인 직업교육훈련·창업지원',
       group: 'veteran',
       stages: ['serving', 'discharged'],
@@ -504,6 +524,8 @@
     },
     {
       id: 'veteran_baeum',
+      supportType: 'voucher',
+      status: 'always',
       name: '국민내일배움카드(5년 300만 원+200만 원)',
       group: 'veteran',
       stages: ['discharged'],
@@ -552,6 +574,8 @@
     },
     {
       id: 'veteran_reserve',
+      supportType: 'cash',
+      status: 'always',
       name: '예비군 훈련 참가비·교통비(2026년 신설)',
       group: 'veteran',
       stages: ['discharged'],
@@ -600,6 +624,8 @@
     },
     {
       id: 'myeongmun',
+      supportType: 'discount',
+      status: 'always',
       name: '병역명문가 예우(보훈병원 30% 감면 등)',
       group: 'veteran',
       stages: ['discharged'],
@@ -649,6 +675,8 @@
     // ────────────────────────────── 국가보훈 ──────────────────────────────
     {
       id: 'merit_register',
+      supportType: 'inkind',
+      status: 'always',
       name: '국가유공자·보훈보상대상자 등록과 보훈급여금',
       group: 'merit',
       stages: ['merit'],
@@ -700,6 +728,8 @@
     },
     {
       id: 'merit_allowance',
+      supportType: 'cash',
+      status: 'always',
       name: '참전명예수당 49만·무공영예수당·배우자 생계지원',
       group: 'merit',
       stages: ['merit'],
@@ -751,6 +781,8 @@
     },
     {
       id: 'merit_medical',
+      supportType: 'inkind',
+      status: 'always',
       name: '보훈병원·위탁병원 의료 감면',
       group: 'merit',
       stages: ['merit'],
@@ -801,6 +833,8 @@
     },
     {
       id: 'merit_family',
+      supportType: 'inkind',
+      status: 'always',
       name: '보훈가족 교육지원·취업 가점(5~10%)',
       group: 'merit',
       stages: ['merit'],
@@ -849,6 +883,8 @@
     },
     {
       id: 'merit_housing',
+      supportType: 'inkind',
+      status: 'always',
       name: '보훈 대부(주택·생활안정)와 주택 우선공급',
       group: 'merit',
       stages: ['merit'],

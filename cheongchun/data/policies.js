@@ -22,6 +22,8 @@
   var POLICIES = [
     {
       id: 'youth_future_saving',
+      supportType: 'cash',
+      status: 'open',
       name: '청년미래적금',
       icon: 'coin',
       tone: 'butter',
@@ -74,6 +76,8 @@
 
     {
       id: 'youth_tomorrow_account',
+      supportType: 'cash',
+      status: 'closed',
       name: '청년내일저축계좌',
       icon: 'piggy',
       tone: 'peach',
@@ -118,6 +122,8 @@
 
     {
       id: 'youth_rent',
+      supportType: 'inkind',
+      status: 'closed',
       name: '청년월세 지원',
       categories: ['주거', '지원금'],
       stages: ['housing'],
@@ -173,6 +179,8 @@
 
     {
       id: 'housing_dream_account',
+      supportType: 'loan',
+      status: 'always',
       name: '청년 주택드림 청약통장',
       icon: 'shield',
       tone: 'sky',
@@ -213,6 +221,8 @@
 
     {
       id: 'jeonse_loan',
+      supportType: 'loan',
+      status: 'always',
       name: '청년전용 버팀목 전세자금대출',
       icon: 'loan',
       tone: 'lavender',
@@ -263,6 +273,8 @@
 
     {
       id: 'kua_1',
+      supportType: 'cash',
+      status: 'always',
       name: '국민취업지원제도 Ⅰ유형',
       categories: ['취업', '지원금'],
       stages: ['work'],
@@ -312,6 +324,8 @@
 
     {
       id: 'kua_2',
+      supportType: 'cash',
+      status: 'always',
       name: '국민취업지원제도 Ⅱ유형',
       icon: 'work',
       tone: 'sky',
@@ -350,6 +364,8 @@
 
     {
       id: 'youth_hiring_incentive',
+      supportType: 'inkind',
+      status: 'always',
       name: '청년일자리도약장려금',
       categories: ['취업', '지원금'],
       stages: ['work'],
@@ -400,6 +416,8 @@
 
     {
       id: 'kpass',
+      supportType: 'voucher',
+      status: 'always',
       name: 'K-패스',
       categories: ['교통', '지원금'],
       stages: ['life'],
@@ -450,6 +468,8 @@
 
     {
       id: 'culture_pass',
+      supportType: 'voucher',
+      status: 'closed',
       name: '청년문화예술패스',
       icon: 'ticket',
       tone: 'lavender',
@@ -488,6 +508,8 @@
 
     {
       id: 'seoul_allowance',
+      supportType: 'cash',
+      status: 'closed',
       name: '서울 청년수당',
       categories: ['취업', '지원금'],
       stages: ['work', 'finance'],
@@ -537,6 +559,8 @@
 
     {
       id: 'youth_mind',
+      supportType: 'inkind',
+      status: 'always',
       name: '청년마음건강지원',
       icon: 'heart',
       tone: 'peach',
@@ -579,6 +603,8 @@
 
     {
       id: 'hope_account',
+      supportType: 'cash',
+      status: 'closed',
       name: '희망두배 청년통장',
       icon: 'bank',
       tone: 'mint',
@@ -622,6 +648,8 @@
 
     {
       id: 'work_experience',
+      supportType: 'inkind',
+      status: 'open',
       name: '미래내일 일경험',
       categories: ['일경험', '취업'],
       stages: ['work'],
@@ -662,6 +690,8 @@
 
     {
       id: 'youth_rental_house',
+      supportType: 'inkind',
+      status: 'always',
       name: '청년 매입임대주택',
       categories: ['주거'],
       stages: ['housing'],
@@ -704,6 +734,8 @@
 
     {
       id: 'youth_jeonse_rental',
+      supportType: 'inkind',
+      status: 'always',
       name: '청년 전세임대주택',
       icon: 'key',
       tone: 'mint',
@@ -745,6 +777,8 @@
 
     {
       id: 'startup_package',
+      supportType: 'inkind',
+      status: 'closed',
       name: '예비창업패키지',
       categories: ['창업', '지원금'],
       stages: ['work'],
@@ -791,6 +825,8 @@
 
     {
       id: 'sme_tax',
+      supportType: 'discount',
+      status: 'open',
       name: '중소기업 취업자 소득세 감면',
       categories: ['감면', '취업'],
       stages: ['work'],
@@ -828,6 +864,8 @@
 
     {
       id: 'deposit_fee',
+      supportType: 'cash',
+      status: 'always',
       name: '전세보증금 반환보증 보증료 지원',
       categories: ['보증', '주거'],
       stages: ['housing'],
@@ -870,6 +908,8 @@
 
     {
       id: 'housing_benefit_split',
+      supportType: 'cash',
+      status: 'always',
       name: '청년 주거급여 분리지급',
       categories: ['주거', '지원금'],
       stages: ['housing'],

@@ -57,6 +57,7 @@
         min: 55,
         max: 105,
         placeholder: '예: 82',
+        inCondition: true,
         inSummary: true,
         hint: '기초연금은 만 65세부터, 치매 검사는 만 60세부터예요.'
       },

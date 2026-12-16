@@ -27,6 +27,8 @@
   var POLICIES =   [
     {
       "id": "ltc_apply",
+      "supportType": "inkind",
+      "status": "always",
       "name": "노인장기요양 인정신청·등급판정",
       "icon": "document",
       "tone": "butter",
@@ -159,6 +161,8 @@
     },
     {
       "id": "ltc_renew",
+      "supportType": "inkind",
+      "status": "open",
       "name": "등급 갱신·변경·이의신청(심사청구)",
       "icon": "document",
       "tone": "sky",
@@ -287,6 +291,8 @@
     },
     {
       "id": "ltc_home",
+      "supportType": "discount",
+      "status": "always",
       "name": "재가급여 (방문요양·주야간보호)",
       "icon": "house",
       "tone": "butter",
@@ -412,6 +418,8 @@
     },
     {
       "id": "ltc_facility",
+      "supportType": "discount",
+      "status": "open",
       "name": "시설급여·치매전담형 요양시설",
       "icon": "house",
       "tone": "mint",
@@ -545,6 +553,8 @@
     },
     {
       "id": "family_vacation",
+      "supportType": "inkind",
+      "status": "always",
       "name": "장기요양 가족휴가제·단기보호",
       "icon": "care",
       "tone": "lavender",
@@ -625,6 +635,8 @@
     },
     {
       "id": "welfare_equip",
+      "supportType": "voucher",
+      "status": "always",
       "name": "복지용구 구입·대여",
       "icon": "device",
       "tone": "sky",
@@ -710,6 +722,8 @@
     },
     {
       "id": "family_caregiver",
+      "supportType": "inkind",
+      "status": "always",
       "name": "가족요양보호사·지역사회 통합돌봄",
       "icon": "two_people",
       "tone": "mint",
@@ -828,6 +842,8 @@
     },
     {
       "id": "dementia_med",
+      "supportType": "cash",
+      "status": "always",
       "name": "치매치료관리비 지원",
       "icon": "cash",
       "tone": "peach",
@@ -944,6 +960,8 @@
     },
     {
       "id": "dementia_exam",
+      "supportType": "inkind",
+      "status": "always",
       "name": "치매 검사비 지원 (선별·진단·감별)",
       "icon": "medical",
       "tone": "mint",
@@ -1059,6 +1077,8 @@
     },
     {
       "id": "dementia_center",
+      "supportType": "inkind",
+      "status": "always",
       "name": "치매안심센터 (조호물품·쉼터·배회감지기)",
       "icon": "sparkle",
       "tone": "lavender",
@@ -1183,6 +1203,8 @@
     },
     {
       "id": "dementia_hospital",
+      "supportType": "inkind",
+      "status": "always",
       "name": "치매안심병원 단기입원",
       "icon": "medical",
       "tone": "sky",
@@ -1307,6 +1329,8 @@
     },
     {
       "id": "public_guardian",
+      "supportType": "inkind",
+      "status": "always",
       "name": "치매공공후견",
       "icon": "shield",
       "tone": "sky",
@@ -1401,6 +1425,8 @@
     },
     {
       "id": "basic_pension",
+      "supportType": "cash",
+      "status": "always",
       "name": "기초연금 (만 65세 이상)",
       "icon": "cane",
       "tone": "butter",
@@ -1513,6 +1539,8 @@
     },
     {
       "id": "custom_care",
+      "supportType": "inkind",
+      "status": "always",
       "name": "노인맞춤돌봄서비스",
       "icon": "living",
       "tone": "butter",
@@ -1597,6 +1625,8 @@
     },
     {
       "id": "emergency_safety",
+      "supportType": "inkind",
+      "status": "always",
       "name": "응급안전안심서비스 (ICT 돌봄)",
       "icon": "shield",
       "tone": "mint",
@@ -1684,6 +1714,8 @@
     },
     {
       "id": "copay_cap",
+      "supportType": "discount",
+      "status": "open",
       "name": "건강보험 본인부담상한제",
       "icon": "receipt",
       "tone": "butter",
@@ -1815,6 +1847,8 @@
     },
     {
       "id": "catastrophic",
+      "supportType": "inkind",
+      "status": "open",
       "name": "재난적 의료비 지원",
       "icon": "receipt",
       "tone": "peach",
@@ -1948,6 +1982,8 @@
     },
     {
       "id": "tax_relief",
+      "supportType": "discount",
+      "status": "open",
       "name": "연말정산 장애인공제·의료비 세액공제",
       "icon": "document",
       "tone": "lavender",
@@ -2081,6 +2117,8 @@
     },
     {
       "id": "dementia_family",
+      "supportType": "inkind",
+      "status": "always",
       "name": "치매 가족 상담·힐링 프로그램",
       "icon": "counsel",
       "tone": "peach",

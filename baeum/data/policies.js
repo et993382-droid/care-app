@@ -27,6 +27,8 @@
   var POLICIES = [
     {
       id: 'naeil_card',
+      supportType: 'voucher',
+      status: 'always',
       name: '국민내일배움카드',
       icon: 'card',
       tone: 'mint',
@@ -81,6 +83,8 @@
 
     {
       id: 'kdt',
+      supportType: 'voucher',
+      status: 'always',
       name: 'K-디지털 트레이닝',
       categories: ['훈련', '디지털'],
       stages: ['train'],
@@ -125,6 +129,8 @@
 
     {
       id: 'kdc',
+      supportType: 'voucher',
+      status: 'always',
       name: 'K-디지털 기초역량훈련',
       icon: 'laptop',
       tone: 'sky',
@@ -162,6 +168,8 @@
 
     {
       id: 'lifelong_voucher',
+      supportType: 'voucher',
+      status: 'open',
       name: '평생교육이용권',
       categories: ['평생학습', '지원금'],
       stages: ['life'],
@@ -214,6 +222,8 @@
 
     {
       id: 'scholarship1',
+      supportType: 'cash',
+      status: 'always',
       name: '국가장학금 Ⅰ유형',
       categories: ['장학', '학자금'],
       stages: ['tuition'],
@@ -265,6 +275,8 @@
 
     {
       id: 'scholarship2',
+      supportType: 'cash',
+      status: 'always',
       name: '국가장학금 Ⅱ유형',
       categories: ['장학'],
       stages: ['tuition'],
@@ -300,6 +312,8 @@
 
     {
       id: 'multi_child',
+      supportType: 'cash',
+      status: 'open',
       name: '다자녀 국가장학금',
       categories: ['장학'],
       stages: ['tuition'],
@@ -342,6 +356,8 @@
 
     {
       id: 'icl',
+      supportType: 'loan',
+      status: 'always',
       name: '취업 후 상환 학자금대출',
       categories: ['학자금'],
       stages: ['tuition'],
@@ -389,6 +405,8 @@
 
     {
       id: 'general_loan',
+      supportType: 'loan',
+      status: 'always',
       name: '일반 상환 학자금대출',
       categories: ['학자금'],
       stages: ['tuition'],
@@ -423,6 +441,8 @@
 
     {
       id: 'cert_fee',
+      supportType: 'discount',
+      status: 'open',
       name: '청년 국가기술자격 응시료 지원',
       categories: ['자격증', '지원금'],
       stages: ['cert'],
@@ -464,6 +484,8 @@
 
     {
       id: 'seoulrun',
+      supportType: 'voucher',
+      status: 'always',
       name: '서울런',
       categories: ['평생학습', '지원금'],
       stages: ['life'],
@@ -503,6 +525,8 @@
 
     {
       id: 'digital_baeumteo',
+      supportType: 'voucher',
+      status: 'closed',
       name: 'AI디지털배움터',
       categories: ['디지털', '평생학습'],
       stages: ['life'],
@@ -519,7 +543,7 @@
         '전 국민 누구나 무료. 스마트폰 기초, 키오스크, 생성형 AI 문서작성·이미지 제작, 온라인 쇼핑 등 실생활 중심 과정을 집합·온라인으로 운영합니다. 집합교육이 어려운 중증 장애인을 위한 1:1 방문교육도 있으니 1800-0096으로 문의하세요.',
       highlights: ['무료 디지털 교육'],
       channel: '디지털배움터 누리집 또는 콜센터 1800-0096',
-      officialUrl: 'https://www.디지털배움터.kr',
+      officialUrl: 'https://www.xn--2z1bw8k1pjz5ccumkb.kr',
       urlLabel: 'AI디지털배움터',
       docs: [{ label: '없음', type: 'check', note: '홈페이지 가입 후 교육 신청만 하면 됩니다.' }],
       overlapTags: ['다른 무료 교육과 중복 참여 가능'],
@@ -534,6 +558,8 @@
 
     {
       id: 'adult_literacy',
+      supportType: 'inkind',
+      status: 'always',
       name: '성인문해교육',
       categories: ['평생학습'],
       stages: ['life'],
@@ -570,6 +596,8 @@
 
     {
       id: 'ged',
+      supportType: 'inkind',
+      status: 'open',
       name: '검정고시 (초졸·중졸·고졸)',
       categories: ['검정고시'],
       stages: ['school'],
@@ -622,6 +650,8 @@
 
     {
       id: 'work_study',
+      supportType: 'inkind',
+      status: 'always',
       name: '일학습병행',
       categories: ['훈련', '자격증'],
       stages: ['train', 'cert'],
@@ -654,6 +684,8 @@
 
     {
       id: 'national_training',
+      supportType: 'inkind',
+      status: 'always',
       name: '국가기간·전략산업직종훈련',
       categories: ['훈련'],
       stages: ['train'],
@@ -687,6 +719,8 @@
 
     {
       id: 'saeil',
+      supportType: 'inkind',
+      status: 'always',
       name: '새일센터 직업교육훈련',
       categories: ['훈련', '지원금'],
       stages: ['train'],
@@ -724,6 +758,8 @@
 
     {
       id: 'work_scholarship',
+      supportType: 'loan',
+      status: 'always',
       name: '국가근로장학금',
       categories: ['근로', '장학'],
       stages: ['tuition'],
@@ -757,6 +793,8 @@
 
     {
       id: 'credit_bank',
+      supportType: 'inkind',
+      status: 'always',
       name: '학점은행제',
       categories: ['학점', '평생학습'],
       stages: ['school'],
@@ -800,6 +838,8 @@
 
     {
       id: 'local_lifelong',
+      supportType: 'inkind',
+      status: 'always',
       name: '우리 동네 평생학습',
       categories: ['평생학습'],
       stages: ['life'],

@@ -25,6 +25,8 @@
   var POLICIES =   [
     {
       "id": "dev_rehab",
+      "supportType": "voucher",
+      "status": "always",
       "name": "발달재활서비스",
       "categories": [
         "바우처",
@@ -144,6 +146,8 @@
     },
     {
       "id": "child_allowance",
+      "supportType": "cash",
+      "status": "always",
       "name": "장애아동수당",
       "categories": [
         "현금지원"
@@ -214,6 +218,8 @@
     },
     {
       "id": "childcare_fee",
+      "supportType": "cash",
+      "status": "always",
       "name": "장애아 보육료",
       "categories": [
         "보육"
@@ -293,6 +299,8 @@
     },
     {
       "id": "special_edu_placement",
+      "supportType": "inkind",
+      "status": "open",
       "name": "특수교육대상자 선정·배치",
       "categories": [
         "교육",
@@ -381,6 +389,8 @@
     },
     {
       "id": "family_care_support",
+      "supportType": "inkind",
+      "status": "always",
       "name": "장애아가족 양육지원",
       "categories": [
         "돌봄",
@@ -455,6 +465,8 @@
     },
     {
       "id": "lang_dev",
+      "supportType": "inkind",
+      "status": "always",
       "name": "언어발달지원",
       "categories": [
         "바우처",
@@ -555,6 +567,8 @@
     },
     {
       "id": "activity_support",
+      "supportType": "discount",
+      "status": "always",
       "name": "장애인 활동지원",
       "categories": [
         "돌봄",
@@ -663,6 +677,8 @@
     },
     {
       "id": "afterschool_activity",
+      "supportType": "voucher",
+      "status": "always",
       "name": "청소년 발달장애인 방과후활동서비스",
       "categories": [
         "바우처",
@@ -741,6 +757,8 @@
     },
     {
       "id": "afterschool_childcare",
+      "supportType": "inkind",
+      "status": "always",
       "name": "방과후 보육료",
       "categories": [
         "보육"
@@ -807,6 +825,8 @@
     },
     {
       "id": "special_edu_services",
+      "supportType": "inkind",
+      "status": "always",
       "name": "특수교육 관련서비스 (치료·통학·방과후)",
       "categories": [
         "교육",
@@ -881,6 +901,8 @@
     },
     {
       "id": "adult_transition",
+      "supportType": "inkind",
+      "status": "always",
       "name": "성인기 전환 (주간활동·장애인연금)",
       "categories": [
         "성인전환",
@@ -954,6 +976,8 @@
     },
     {
       "id": "emergency_care",
+      "supportType": "discount",
+      "status": "always",
       "name": "발달장애인 긴급돌봄",
       "categories": [
         "돌봄",
@@ -1049,6 +1073,8 @@
     },
     {
       "id": "dev_checkup",
+      "supportType": "inkind",
+      "status": "open",
       "name": "영유아 발달 정밀검사비",
       "categories": [
         "의료",
@@ -1128,6 +1154,8 @@
     },
     {
       "id": "parent_counseling",
+      "supportType": "inkind",
+      "status": "always",
       "name": "발달장애인 부모상담지원",
       "categories": [
         "심리상담"
@@ -1202,6 +1230,8 @@
     },
     {
       "id": "parent_education",
+      "supportType": "inkind",
+      "status": "always",
       "name": "부모교육·가족휴식 지원",
       "categories": [
         "가족지원",
@@ -1275,6 +1305,8 @@
     },
     {
       "id": "assistive_device",
+      "supportType": "voucher",
+      "status": "always",
       "name": "장애인 보조기기 (교부·건강보험)",
       "categories": [
         "보조기기",
@@ -1371,6 +1403,8 @@
     },
     {
       "id": "incontinence_supplies",
+      "supportType": "voucher",
+      "status": "always",
       "name": "신변처리용품(기저귀) 구입비 지원",
       "categories": [
         "생활지원",
@@ -1451,6 +1485,8 @@
     },
     {
       "id": "school_entry_fund",
+      "supportType": "cash",
+      "status": "always",
       "name": "초등 입학준비금",
       "categories": [
         "교육",
@@ -1533,6 +1569,8 @@
     },
     {
       "id": "utility_relief",
+      "supportType": "discount",
+      "status": "always",
       "name": "공공요금·교통·세금 감면 총정리",
       "categories": [
         "감면",
@@ -1654,6 +1692,8 @@
     },
     {
       "id": "public_guardianship",
+      "supportType": "inkind",
+      "status": "check",
       "name": "발달장애인 공공후견",
       "categories": [
         "성인전환",
@@ -1747,6 +1787,8 @@
     },
     {
       "id": "special_edu_tax",
+      "supportType": "discount",
+      "status": "always",
       "name": "장애인 특수교육비 세액공제",
       "categories": [
         "세제",
@@ -1809,6 +1851,8 @@
     },
     {
       "id": "dev_diagnosis_cost",
+      "supportType": "inkind",
+      "status": "always",
       "name": "장애 진단·판정 비용 지원",
       "categories": [
         "행정",
@@ -1871,6 +1915,8 @@
     },
     {
       "id": "dental_center",
+      "supportType": "inkind",
+      "status": "always",
       "name": "장애인구강진료센터 이용",
       "categories": [
         "의료",
@@ -1931,6 +1977,8 @@
     },
     {
       "id": "disability_trust",
+      "supportType": "loan",
+      "status": "always",
       "name": "장애인 신탁 증여세 특례",
       "categories": [
         "세제",
@@ -1999,6 +2047,8 @@
     },
     {
       "id": "dev_support_center",
+      "supportType": "inkind",
+      "status": "always",
       "name": "발달장애인지원센터 (상담·권리구제)",
       "categories": [
         "가족지원",

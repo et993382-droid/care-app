@@ -27,6 +27,8 @@
   var POLICIES =   [
     {
       "id": "infertility",
+      "supportType": "cash",
+      "status": "open",
       "name": "난임부부 시술비 지원",
       "icon": "seedling",
       "tone": "butter",
@@ -141,6 +143,8 @@
     },
     {
       "id": "maternity_voucher",
+      "supportType": "voucher",
+      "status": "open",
       "name": "임신·출산 진료비 바우처",
       "icon": "voucher",
       "tone": "mint",
@@ -251,6 +255,8 @@
     },
     {
       "id": "preg_supplement",
+      "supportType": "cash",
+      "status": "always",
       "name": "엽산제·철분제 & 보건소 임산부 등록",
       "icon": "medical",
       "tone": "mint",
@@ -324,6 +330,8 @@
     },
     {
       "id": "high_risk",
+      "supportType": "inkind",
+      "status": "open",
       "name": "고위험 임산부 의료비 지원",
       "icon": "receipt",
       "tone": "peach",
@@ -454,6 +462,8 @@
     },
     {
       "id": "preg_work",
+      "supportType": "inkind",
+      "status": "open",
       "name": "임신·난임기 근로자 보호 (단축근무·난임휴가)",
       "icon": "briefcase",
       "tone": "lavender",
@@ -576,6 +586,8 @@
     },
     {
       "id": "seoul_preg_postpartum",
+      "supportType": "voucher",
+      "status": "open",
       "name": "서울 임산부 교통비 & 산후조리경비",
       "icon": "house",
       "tone": "sky",
@@ -697,6 +709,8 @@
     },
     {
       "id": "first_meeting",
+      "supportType": "inkind",
+      "status": "open",
       "name": "첫만남이용권",
       "icon": "baby",
       "tone": "butter",
@@ -797,6 +811,8 @@
     },
     {
       "id": "parent_benefit",
+      "supportType": "cash",
+      "status": "open",
       "name": "부모급여",
       "icon": "cash",
       "tone": "peach",
@@ -907,6 +923,8 @@
     },
     {
       "id": "child_allowance",
+      "supportType": "cash",
+      "status": "open",
       "name": "아동수당",
       "icon": "cash",
       "tone": "butter",
@@ -1022,6 +1040,8 @@
     },
     {
       "id": "postpartum_care",
+      "supportType": "inkind",
+      "status": "open",
       "name": "산모·신생아 건강관리 (산후도우미)",
       "icon": "care",
       "tone": "peach",
@@ -1140,6 +1160,8 @@
     },
     {
       "id": "premature",
+      "supportType": "inkind",
+      "status": "open",
       "name": "미숙아·선천성이상아 의료비",
       "icon": "baby",
       "tone": "mint",
@@ -1252,6 +1274,8 @@
     },
     {
       "id": "diaper_formula",
+      "supportType": "voucher",
+      "status": "open",
       "name": "저소득층 기저귀·조제분유",
       "icon": "voucher",
       "tone": "mint",
@@ -1362,6 +1386,8 @@
     },
     {
       "id": "birth_leave",
+      "supportType": "inkind",
+      "status": "always",
       "name": "출산전후휴가 & 배우자 출산휴가",
       "icon": "briefcase",
       "tone": "lavender",
@@ -1482,6 +1508,8 @@
     },
     {
       "id": "parental_leave",
+      "supportType": "inkind",
+      "status": "open",
       "name": "육아휴직 급여 & 6+6 부모육아휴직제",
       "icon": "briefcase",
       "tone": "sky",
@@ -1618,6 +1646,8 @@
     },
     {
       "id": "work_reduction",
+      "supportType": "inkind",
+      "status": "open",
       "name": "육아기 근로시간 단축 & 10시 출근제",
       "icon": "briefcase",
       "tone": "lavender",
@@ -1729,6 +1759,8 @@
     },
     {
       "id": "childcare_fee",
+      "supportType": "cash",
+      "status": "always",
       "name": "영유아보육료·유아학비·가정양육수당",
       "icon": "blocks",
       "tone": "butter",
@@ -1854,6 +1886,8 @@
     },
     {
       "id": "multi_child",
+      "supportType": "voucher",
+      "status": "always",
       "name": "다자녀 혜택 총정리",
       "icon": "family",
       "tone": "mint",
@@ -1992,6 +2026,8 @@
     },
     {
       "id": "idolbom",
+      "supportType": "voucher",
+      "status": "always",
       "name": "아이돌봄서비스 (시간제·영아종일제)",
       "icon": "two_people",
       "tone": "mint",

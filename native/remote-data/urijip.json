@@ -14,7 +14,7 @@
   "reviewedAt": "2026-12-15",
   "nextReviewAt": "2027-03-15",
   "reviewCycleMonths": 3,
-  "generatedAt": "2026-12-16T02:29:29.784Z",
+  "generatedAt": "2026-12-16T03:03:12.177Z",
   "counts": {
     "policies": 18,
     "checklistItems": 48,
@@ -677,6 +677,8 @@
   "policies": [
     {
       "id": "prevent-checkup",
+      "supportType": "inkind",
+      "status": "open",
       "name": "계약 전 3종 확인 · 안심전세앱 위험진단",
       "stages": [
         "prep"
@@ -774,6 +776,8 @@
     },
     {
       "id": "move-in-fixed-date",
+      "supportType": "inkind",
+      "status": "open",
       "name": "전입신고 · 확정일자 · 임대차신고",
       "stages": [
         "prep",
@@ -862,6 +866,8 @@
     },
     {
       "id": "deposit-guarantee",
+      "supportType": "loan",
+      "status": "open",
       "name": "전세보증금 반환보증 (HUG·HF·SGI)",
       "stages": [
         "prep",
@@ -968,6 +974,8 @@
     },
     {
       "id": "guarantee-fee-support",
+      "supportType": "voucher",
+      "status": "always",
       "name": "전세보증금 반환보증 보증료 지원",
       "stages": [
         "prep",
@@ -1070,6 +1078,8 @@
     },
     {
       "id": "beotimmok",
+      "supportType": "loan",
+      "status": "always",
       "name": "버팀목 전세자금대출 (일반·청년·신혼)",
       "stages": [
         "prep"
@@ -1166,6 +1176,8 @@
     },
     {
       "id": "seoul-youth-interest",
+      "supportType": "loan",
+      "status": "always",
       "name": "서울시 청년 임차보증금 이자지원",
       "stages": [
         "prep",
@@ -1231,6 +1243,8 @@
     },
     {
       "id": "small-tenant-priority",
+      "supportType": "inkind",
+      "status": "open",
       "name": "소액임차인 최우선변제권",
       "stages": [
         "prep",
@@ -1330,6 +1344,8 @@
     },
     {
       "id": "contract-renewal",
+      "supportType": "inkind",
+      "status": "open",
       "name": "계약갱신요구 · 해지통지",
       "stages": [
         "living"
@@ -1389,6 +1405,8 @@
     },
     {
       "id": "lease-dispute",
+      "supportType": "inkind",
+      "status": "always",
       "name": "주택임대차분쟁조정위원회",
       "stages": [
         "living",
@@ -1457,6 +1475,8 @@
     },
     {
       "id": "housing-benefit",
+      "supportType": "voucher",
+      "status": "always",
       "name": "주거급여 (임차급여)",
       "stages": [
         "living",
@@ -1553,6 +1573,8 @@
     },
     {
       "id": "youth-monthly-rent",
+      "supportType": "cash",
+      "status": "open",
       "name": "청년월세 지원 (계속사업)",
       "stages": [
         "living",
@@ -1649,6 +1671,8 @@
     },
     {
       "id": "youth-housing-lh",
+      "supportType": "cash",
+      "status": "always",
       "name": "LH 청년 매입임대 · 행복주택",
       "stages": [
         "living",
@@ -1747,6 +1771,8 @@
     },
     {
       "id": "single-household-seoul",
+      "supportType": "inkind",
+      "status": "always",
       "name": "서울 1인가구 동행 · 안심서비스",
       "stages": [
         "living",
@@ -1808,6 +1834,8 @@
     },
     {
       "id": "fraud-victim-decision",
+      "supportType": "cash",
+      "status": "open",
       "name": "전세사기피해자 결정 신청 · 경공매 유예",
       "stages": [
         "victim"
@@ -1909,6 +1937,8 @@
     },
     {
       "id": "lh-buyback",
+      "supportType": "cash",
+      "status": "open",
       "name": "LH 피해주택 매입 · 경매차익 지원",
       "stages": [
         "victim"
@@ -1970,6 +2000,8 @@
     },
     {
       "id": "emergency-housing",
+      "supportType": "cash",
+      "status": "open",
       "name": "긴급주거지원 · 긴급복지 주거비",
       "stages": [
         "victim",
@@ -2034,6 +2066,8 @@
     },
     {
       "id": "victim-finance",
+      "supportType": "loan",
+      "status": "always",
       "name": "전세피해 금융지원 (대환·무이자·디딤돌)",
       "stages": [
         "victim"
@@ -2126,6 +2160,8 @@
     },
     {
       "id": "lease-registration",
+      "supportType": "inkind",
+      "status": "open",
       "name": "임차권등기명령 · 내용증명 · 배당요구",
       "stages": [
         "victim",
@@ -3036,5 +3072,5 @@
       ]
     }
   ],
-  "hash": "fnv1a32x2:724ff0145bb9f1ce:35940"
+  "hash": "fnv1a32x2:051cadbe8ee49f34:36642"
 }

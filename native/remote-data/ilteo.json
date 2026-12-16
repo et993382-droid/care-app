@@ -14,7 +14,7 @@
   "reviewedAt": "2026-12-15",
   "nextReviewAt": "2027-03-15",
   "reviewCycleMonths": 3,
-  "generatedAt": "2026-12-16T02:29:29.784Z",
+  "generatedAt": "2026-12-16T03:03:12.177Z",
   "counts": {
     "policies": 18,
     "checklistItems": 38,
@@ -566,6 +566,8 @@
   "policies": [
     {
       "id": "unemployment_benefit",
+      "supportType": "cash",
+      "status": "open",
       "name": "실업급여(구직급여)",
       "categories": [
         "현금지원",
@@ -675,6 +677,8 @@
     },
     {
       "id": "early_reemployment",
+      "supportType": "cash",
+      "status": "always",
       "name": "조기재취업수당",
       "categories": [
         "현금지원",
@@ -740,6 +744,8 @@
     },
     {
       "id": "kukchwi_1",
+      "supportType": "cash",
+      "status": "always",
       "name": "국민취업지원제도 Ⅰ유형 (구직촉진수당)",
       "categories": [
         "현금지원",
@@ -817,6 +823,8 @@
     },
     {
       "id": "kukchwi_2",
+      "supportType": "cash",
+      "status": "always",
       "name": "국민취업지원제도 Ⅱ유형 (취업활동비용)",
       "categories": [
         "현금지원",
@@ -889,6 +897,8 @@
     },
     {
       "id": "naeil_card",
+      "supportType": "voucher",
+      "status": "always",
       "name": "국민내일배움카드 (직업훈련비·훈련장려금)",
       "categories": [
         "훈련",
@@ -959,6 +969,8 @@
     },
     {
       "id": "injury_medical",
+      "supportType": "inkind",
+      "status": "open",
       "name": "산재 요양급여 (진료비 전액)",
       "categories": [
         "의료지원",
@@ -1029,6 +1041,8 @@
     },
     {
       "id": "injury_leave",
+      "supportType": "inkind",
+      "status": "open",
       "name": "산재 휴업급여 (평균임금 70%)",
       "categories": [
         "현금지원",
@@ -1097,6 +1111,8 @@
     },
     {
       "id": "injury_disability",
+      "supportType": "inkind",
+      "status": "open",
       "name": "산재 장해급여 (연금·일시금)",
       "categories": [
         "현금지원",
@@ -1206,6 +1222,8 @@
     },
     {
       "id": "injury_nursing",
+      "supportType": "inkind",
+      "status": "always",
       "name": "산재 간병급여",
       "categories": [
         "현금지원",
@@ -1276,6 +1294,8 @@
     },
     {
       "id": "injury_rehab",
+      "supportType": "inkind",
+      "status": "always",
       "name": "산재 직장복귀·재활지원",
       "categories": [
         "재활",
@@ -1345,6 +1365,8 @@
     },
     {
       "id": "living_loan",
+      "supportType": "loan",
+      "status": "always",
       "name": "근로자 생활안정자금 융자",
       "categories": [
         "융자",
@@ -1418,6 +1440,8 @@
     },
     {
       "id": "unpaid_loan",
+      "supportType": "loan",
+      "status": "open",
       "name": "체불근로자 생계비 융자",
       "categories": [
         "융자",
@@ -1491,6 +1515,8 @@
     },
     {
       "id": "unpaid_guarantee",
+      "supportType": "cash",
+      "status": "open",
       "name": "임금체불 대지급금 (간이·도산)",
       "categories": [
         "현금지원",
@@ -1587,6 +1613,8 @@
     },
     {
       "id": "emergency_welfare",
+      "supportType": "discount",
+      "status": "open",
       "name": "긴급복지 생계·의료·주거지원",
       "categories": [
         "현금지원",
@@ -1715,6 +1743,8 @@
     },
     {
       "id": "nhis_continue",
+      "supportType": "inkind",
+      "status": "open",
       "name": "건강보험 임의계속가입",
       "categories": [
         "보험료",
@@ -1780,6 +1810,8 @@
     },
     {
       "id": "pension_credit",
+      "supportType": "inkind",
+      "status": "open",
       "name": "국민연금 실업크레딧",
       "categories": [
         "연금",
@@ -1841,6 +1873,8 @@
     },
     {
       "id": "legal_aid",
+      "supportType": "inkind",
+      "status": "always",
       "name": "무료법률구조 (체불임금 소송)",
       "categories": [
         "법률지원",
@@ -1912,6 +1946,8 @@
     },
     {
       "id": "unfair_dismissal",
+      "supportType": "inkind",
+      "status": "open",
       "name": "부당해고 구제신청 (노동위원회)",
       "categories": [
         "법률지원",
@@ -2575,5 +2611,5 @@
       ]
     }
   ],
-  "hash": "fnv1a32x2:4237ff5e7a4cd4e0:38594"
+  "hash": "fnv1a32x2:3bd1b459b3c7173f:39301"
 }

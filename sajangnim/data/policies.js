@@ -28,6 +28,9 @@
   var POLICIES =   [
     {
       "id": "startup_support",
+      "supportType": "cash",
+      "status": "open",
+      "estimateAmount": true,
       "name": "혁신 소상공인 창업지원",
       "stages": [
         "pre"
@@ -132,6 +135,8 @@
     },
     {
       "id": "policy_loan_general",
+      "supportType": "loan",
+      "status": "upcoming",
       "name": "일반경영안정자금",
       "stages": [
         "run",
@@ -245,6 +250,8 @@
     },
     {
       "id": "policy_loan_growth",
+      "supportType": "loan",
+      "status": "upcoming",
       "name": "혁신성장촉진자금",
       "stages": [
         "run"
@@ -323,6 +330,8 @@
     },
     {
       "id": "policy_loan_urgent",
+      "supportType": "loan",
+      "status": "always",
       "name": "긴급경영안정자금(일시적 경영애로)",
       "stages": [
         "run",
@@ -422,6 +431,8 @@
     },
     {
       "id": "refinance",
+      "supportType": "loan",
+      "status": "always",
       "name": "소상공인 대환대출",
       "stages": [
         "crisis"
@@ -524,6 +535,8 @@
     },
     {
       "id": "credit_guarantee",
+      "supportType": "inkind",
+      "status": "always",
       "name": "신용보증재단 보증서 대출",
       "stages": [
         "pre",
@@ -635,6 +648,8 @@
     },
     {
       "id": "voucher",
+      "supportType": "voucher",
+      "status": "open",
       "name": "소상공인 경영안정 바우처",
       "stages": [
         "run",
@@ -721,6 +736,8 @@
     },
     {
       "id": "digital_store",
+      "supportType": "voucher",
+      "status": "upcoming",
       "name": "스마트상점 기술보급",
       "stages": [
         "run"
@@ -829,6 +846,8 @@
     },
     {
       "id": "consulting",
+      "supportType": "inkind",
+      "status": "always",
       "name": "찾아가는 1:1 경영컨설팅",
       "stages": [
         "run",
@@ -904,6 +923,8 @@
     },
     {
       "id": "yellow_umbrella",
+      "supportType": "inkind",
+      "status": "always",
       "name": "노란우산공제",
       "stages": [
         "run"
@@ -997,6 +1018,8 @@
     },
     {
       "id": "employment_insurance",
+      "supportType": "discount",
+      "status": "always",
       "name": "자영업자 고용보험 + 보험료 지원",
       "stages": [
         "run",
@@ -1125,6 +1148,8 @@
     },
     {
       "id": "durunuri",
+      "supportType": "discount",
+      "status": "always",
       "name": "두루누리 사회보험료 지원",
       "stages": [
         "run"
@@ -1191,6 +1216,8 @@
     },
     {
       "id": "eitc",
+      "supportType": "cash",
+      "status": "open",
       "name": "근로·자녀장려금",
       "stages": [
         "run",
@@ -1293,6 +1320,8 @@
     },
     {
       "id": "newstart",
+      "supportType": "loan",
+      "status": "open",
       "name": "새출발기금",
       "stages": [
         "crisis",
@@ -1394,6 +1423,8 @@
     },
     {
       "id": "oneshot_close",
+      "supportType": "inkind",
+      "status": "upcoming",
       "name": "희망리턴패키지 원스톱폐업지원",
       "stages": [
         "close"
@@ -1507,6 +1538,8 @@
     },
     {
       "id": "hope_job",
+      "supportType": "cash",
+      "status": "upcoming",
       "name": "희망리턴패키지 특화취업지원(전직장려수당)",
       "stages": [
         "close"
@@ -1604,6 +1637,8 @@
     },
     {
       "id": "rechallenge",
+      "supportType": "loan",
+      "status": "upcoming",
       "name": "재도전특별자금",
       "stages": [
         "crisis",
@@ -1683,6 +1718,8 @@
     },
     {
       "id": "hope_rebiz",
+      "supportType": "inkind",
+      "status": "always",
       "name": "희망리턴패키지 재기사업화",
       "stages": [
         "close"

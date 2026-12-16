@@ -40,6 +40,8 @@
   var POLICIES = [
     {
       id: 'unemployment_benefit',
+      supportType: 'cash',
+      status: 'open',
       name: '실업급여(구직급여)',
       categories: ['현금지원', '실직', '고용보험'],
       situations: ['unemployed'],
@@ -92,6 +94,8 @@
 
     {
       id: 'early_reemployment',
+      supportType: 'cash',
+      status: 'always',
       name: '조기재취업수당',
       categories: ['현금지원', '실직', '재취업'],
       situations: ['unemployed'],
@@ -132,6 +136,8 @@
 
     {
       id: 'kukchwi_1',
+      supportType: 'cash',
+      status: 'always',
       name: '국민취업지원제도 Ⅰ유형 (구직촉진수당)',
       categories: ['현금지원', '실직', '구직지원'],
       situations: ['unemployed', 'emergency'],
@@ -173,6 +179,8 @@
 
     {
       id: 'kukchwi_2',
+      supportType: 'cash',
+      status: 'always',
       name: '국민취업지원제도 Ⅱ유형 (취업활동비용)',
       categories: ['현금지원', '실직', '구직지원'],
       situations: ['unemployed'],
@@ -214,6 +222,8 @@
 
     {
       id: 'naeil_card',
+      supportType: 'voucher',
+      status: 'always',
       name: '국민내일배움카드 (직업훈련비·훈련장려금)',
       categories: ['훈련', '실직', '재취업'],
       situations: ['unemployed', 'injury', 'unpaid'],
@@ -254,6 +264,8 @@
 
     {
       id: 'injury_medical',
+      supportType: 'inkind',
+      status: 'open',
       name: '산재 요양급여 (진료비 전액)',
       categories: ['의료지원', '산재'],
       situations: ['injury'],
@@ -295,6 +307,8 @@
 
     {
       id: 'injury_leave',
+      supportType: 'inkind',
+      status: 'open',
       name: '산재 휴업급여 (평균임금 70%)',
       categories: ['현금지원', '산재'],
       situations: ['injury'],
@@ -336,6 +350,8 @@
 
     {
       id: 'injury_disability',
+      supportType: 'inkind',
+      status: 'open',
       name: '산재 장해급여 (연금·일시금)',
       categories: ['현금지원', '산재', '장해'],
       situations: ['injury'],
@@ -389,6 +405,8 @@
 
     {
       id: 'injury_nursing',
+      supportType: 'inkind',
+      status: 'always',
       name: '산재 간병급여',
       categories: ['현금지원', '산재', '돌봄'],
       situations: ['injury'],
@@ -430,6 +448,8 @@
 
     {
       id: 'injury_rehab',
+      supportType: 'inkind',
+      status: 'always',
       name: '산재 직장복귀·재활지원',
       categories: ['재활', '산재', '고용유지'],
       situations: ['injury'],
@@ -471,6 +491,8 @@
 
     {
       id: 'living_loan',
+      supportType: 'loan',
+      status: 'always',
       name: '근로자 생활안정자금 융자',
       categories: ['융자', '생활안정'],
       situations: ['unpaid', 'emergency', 'injury'],
@@ -512,6 +534,8 @@
 
     {
       id: 'unpaid_loan',
+      supportType: 'loan',
+      status: 'open',
       name: '체불근로자 생계비 융자',
       categories: ['융자', '임금체불'],
       situations: ['unpaid', 'emergency'],
@@ -553,6 +577,8 @@
 
     {
       id: 'unpaid_guarantee',
+      supportType: 'cash',
+      status: 'open',
       name: '임금체불 대지급금 (간이·도산)',
       categories: ['현금지원', '임금체불'],
       situations: ['unpaid'],
@@ -603,6 +629,8 @@
 
     {
       id: 'emergency_welfare',
+      supportType: 'discount',
+      status: 'open',
       name: '긴급복지 생계·의료·주거지원',
       categories: ['현금지원', '생계위기', '복지'],
       situations: ['emergency', 'unemployed', 'injury', 'unpaid'],
@@ -657,6 +685,8 @@
 
     {
       id: 'nhis_continue',
+      supportType: 'inkind',
+      status: 'open',
       name: '건강보험 임의계속가입',
       categories: ['보험료', '실직'],
       situations: ['unemployed'],
@@ -697,6 +727,8 @@
 
     {
       id: 'pension_credit',
+      supportType: 'inkind',
+      status: 'open',
       name: '국민연금 실업크레딧',
       categories: ['연금', '실직'],
       situations: ['unemployed'],
@@ -736,6 +768,8 @@
 
     {
       id: 'legal_aid',
+      supportType: 'inkind',
+      status: 'always',
       name: '무료법률구조 (체불임금 소송)',
       categories: ['법률지원', '임금체불'],
       situations: ['unpaid', 'unemployed'],
@@ -777,6 +811,8 @@
 
     {
       id: 'unfair_dismissal',
+      supportType: 'inkind',
+      status: 'open',
       name: '부당해고 구제신청 (노동위원회)',
       categories: ['법률지원', '분쟁'],
       situations: ['unpaid'],

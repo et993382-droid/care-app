@@ -28,6 +28,8 @@
   var POLICIES =   [
     {
       "id": "self_reliance_allowance",
+      "supportType": "cash",
+      "status": "always",
       "name": "자립수당",
       "track": "youth",
       "categories": [
@@ -147,6 +149,8 @@
     },
     {
       "id": "settlement_fund",
+      "supportType": "loan",
+      "status": "always",
       "name": "자립정착금",
       "track": "youth",
       "categories": [
@@ -255,6 +259,8 @@
     },
     {
       "id": "didim_seed",
+      "supportType": "voucher",
+      "status": "open",
       "name": "디딤씨앗통장(CDA)",
       "track": "youth",
       "categories": [
@@ -363,6 +369,8 @@
     },
     {
       "id": "lh_housing",
+      "supportType": "inkind",
+      "status": "always",
       "name": "LH 자립준비청년 주거(유스타트)",
       "track": "youth",
       "categories": [
@@ -474,6 +482,8 @@
     },
     {
       "id": "medical_support",
+      "supportType": "cash",
+      "status": "always",
       "name": "자립준비청년 의료비 지원",
       "track": "youth",
       "categories": [
@@ -572,6 +582,8 @@
     },
     {
       "id": "college_fund",
+      "supportType": "loan",
+      "status": "always",
       "name": "대학 등록금·학자금",
       "track": "youth",
       "categories": [
@@ -681,6 +693,8 @@
     },
     {
       "id": "youth_future_savings",
+      "supportType": "cash",
+      "status": "closed",
       "name": "청년미래적금",
       "track": "youth",
       "categories": [
@@ -795,6 +809,8 @@
     },
     {
       "id": "tomorrow_card",
+      "supportType": "voucher",
+      "status": "always",
       "name": "국민내일배움카드",
       "track": "both",
       "categories": [
@@ -898,6 +914,8 @@
     },
     {
       "id": "kukchwi",
+      "supportType": "cash",
+      "status": "always",
       "name": "국민취업지원제도",
       "track": "both",
       "categories": [
@@ -1008,6 +1026,8 @@
     },
     {
       "id": "unemployment",
+      "supportType": "cash",
+      "status": "open",
       "name": "실업급여(구직급여)",
       "track": "senior",
       "categories": [
@@ -1128,6 +1148,8 @@
     },
     {
       "id": "nhis_continue",
+      "supportType": "cash",
+      "status": "open",
       "name": "건강보험 임의계속가입",
       "track": "senior",
       "categories": [
@@ -1230,6 +1252,8 @@
     },
     {
       "id": "nps_voluntary",
+      "supportType": "cash",
+      "status": "always",
       "name": "국민연금 임의계속가입",
       "track": "senior",
       "categories": [
@@ -1332,6 +1356,8 @@
     },
     {
       "id": "nps_timing",
+      "supportType": "inkind",
+      "status": "always",
       "name": "조기노령연금 vs 연기연금",
       "track": "senior",
       "categories": [
@@ -1439,6 +1465,8 @@
     },
     {
       "id": "senior_center",
+      "supportType": "inkind",
+      "status": "always",
       "name": "중장년내일센터",
       "track": "senior",
       "categories": [
@@ -1537,6 +1565,8 @@
     },
     {
       "id": "seoul_50plus",
+      "supportType": "inkind",
+      "status": "open",
       "name": "서울 50플러스 가치동행일자리",
       "track": "senior",
       "categories": [
@@ -1638,6 +1668,8 @@
     },
     {
       "id": "irp_tax",
+      "supportType": "discount",
+      "status": "open",
       "name": "IRP 과세이연·연금수령",
       "track": "senior",
       "categories": [
@@ -1744,6 +1776,8 @@
     },
     {
       "id": "housing_pension",
+      "supportType": "inkind",
+      "status": "always",
       "name": "주택연금",
       "track": "senior",
       "categories": [
@@ -1860,6 +1894,8 @@
     },
     {
       "id": "basic_pension",
+      "supportType": "cash",
+      "status": "always",
       "name": "기초연금 사전 점검",
       "track": "senior",
       "categories": [

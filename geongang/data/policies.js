@@ -27,6 +27,8 @@
   var POLICIES =   [
     {
       "id": "special_copay",
+      "supportType": "discount",
+      "status": "open",
       "name": "건강보험 산정특례",
       "icon": "shield",
       "tone": "mint",
@@ -159,6 +161,8 @@
     },
     {
       "id": "catastrophic_med",
+      "supportType": "inkind",
+      "status": "open",
       "name": "재난적 의료비 지원사업",
       "icon": "receipt",
       "tone": "peach",
@@ -314,6 +318,8 @@
     },
     {
       "id": "rare_med_support",
+      "supportType": "cash",
+      "status": "always",
       "name": "희귀질환자 의료비 지원사업",
       "icon": "sparkle",
       "tone": "lavender",
@@ -446,6 +452,8 @@
     },
     {
       "id": "cancer_med_support",
+      "supportType": "cash",
+      "status": "always",
       "name": "성인 암환자 의료비 지원",
       "icon": "care",
       "tone": "peach",
@@ -564,6 +572,8 @@
     },
     {
       "id": "child_cancer_support",
+      "supportType": "cash",
+      "status": "always",
       "name": "소아·청소년 암환자 의료비 지원",
       "icon": "baby",
       "tone": "peach",
@@ -657,6 +667,8 @@
     },
     {
       "id": "copay_ceiling",
+      "supportType": "discount",
+      "status": "always",
       "name": "본인부담상한제",
       "icon": "receipt",
       "tone": "butter",
@@ -790,6 +802,8 @@
     },
     {
       "id": "medical_aid",
+      "supportType": "discount",
+      "status": "always",
       "name": "의료급여 (1·2종)",
       "icon": "voucher",
       "tone": "mint",
@@ -906,6 +920,8 @@
     },
     {
       "id": "cha_sangwi",
+      "supportType": "discount",
+      "status": "always",
       "name": "차상위 본인부담경감",
       "icon": "shield",
       "tone": "sky",
@@ -1003,6 +1019,8 @@
     },
     {
       "id": "emergency_welfare",
+      "supportType": "inkind",
+      "status": "open",
       "name": "긴급복지 의료비·생계지원",
       "icon": "living",
       "tone": "butter",
@@ -1115,6 +1133,8 @@
     },
     {
       "id": "hospice",
+      "supportType": "inkind",
+      "status": "always",
       "name": "호스피스·완화의료 (소아 포함)",
       "icon": "care",
       "tone": "lavender",
@@ -1236,6 +1256,8 @@
     },
     {
       "id": "integrated_nursing",
+      "supportType": "inkind",
+      "status": "always",
       "name": "간호·간병통합서비스",
       "icon": "two_people",
       "tone": "sky",
@@ -1356,6 +1378,9 @@
     },
     {
       "id": "caregiver_support",
+      "supportType": "inkind",
+      "status": "check",
+      "estimateAmount": true,
       "name": "간병비 지원 (요양병원·가사간병)",
       "icon": "two_people",
       "tone": "butter",
@@ -1447,6 +1472,8 @@
     },
     {
       "id": "family_care_leave",
+      "supportType": "inkind",
+      "status": "always",
       "name": "가족돌봄휴가·휴직",
       "icon": "briefcase",
       "tone": "lavender",
@@ -1558,6 +1585,8 @@
     },
     {
       "id": "tax_relief",
+      "supportType": "discount",
+      "status": "always",
       "name": "연말정산 의료비·장애인 공제",
       "icon": "document",
       "tone": "lavender",
@@ -1679,6 +1708,8 @@
     },
     {
       "id": "indemnity_insurance",
+      "supportType": "discount",
+      "status": "always",
       "name": "실손보험 청구 (실손24)",
       "icon": "document",
       "tone": "sky",
@@ -1770,6 +1801,8 @@
     },
     {
       "id": "medical_transport",
+      "supportType": "voucher",
+      "status": "always",
       "name": "병원 이동·동행 지원",
       "icon": "transition",
       "tone": "sky",
@@ -1861,6 +1894,8 @@
     },
     {
       "id": "disability_register",
+      "supportType": "inkind",
+      "status": "always",
       "name": "장애인 등록·활동지원 연계",
       "icon": "device",
       "tone": "sky",
@@ -1952,6 +1987,8 @@
     },
     {
       "id": "pediatric_homecare",
+      "supportType": "inkind",
+      "status": "always",
       "name": "중증소아 재택의료",
       "icon": "house",
       "tone": "mint",

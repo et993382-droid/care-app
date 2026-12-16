@@ -27,6 +27,8 @@
   var POLICIES =   [
     {
       "id": "childcare_fee",
+      "supportType": "discount",
+      "status": "always",
       "name": "영유아보육료·유아학비·가정양육수당",
       "icon": "blocks",
       "tone": "butter",
@@ -151,6 +153,8 @@
     },
     {
       "id": "child_allowance",
+      "supportType": "cash",
+      "status": "open",
       "name": "아동수당",
       "icon": "cash",
       "tone": "peach",
@@ -266,6 +270,8 @@
     },
     {
       "id": "idolbom",
+      "supportType": "inkind",
+      "status": "always",
       "name": "아이돌봄서비스 (시간제·영아종일제)",
       "icon": "care",
       "tone": "peach",
@@ -392,6 +398,8 @@
     },
     {
       "id": "neulbom",
+      "supportType": "inkind",
+      "status": "always",
       "name": "온동네 초등돌봄·교육 (구 늘봄학교)",
       "categories": [
         "교육",
@@ -501,6 +509,9 @@
     },
     {
       "id": "education_cost",
+      "supportType": "voucher",
+      "status": "always",
+      "estimateAmount": true,
       "name": "교육급여·교육비 (자유수강권·급식비·입학준비금)",
       "icon": "education",
       "tone": "mint",
@@ -594,6 +605,8 @@
     },
     {
       "id": "single_parent_allowance",
+      "supportType": "inkind",
+      "status": "always",
       "name": "한부모·조손가족 아동양육비",
       "icon": "two_people",
       "tone": "peach",
@@ -727,6 +740,8 @@
     },
     {
       "id": "single_parent_teen",
+      "supportType": "cash",
+      "status": "always",
       "name": "청소년한부모 아동양육비·자립지원",
       "icon": "transition",
       "tone": "sky",
@@ -818,6 +833,8 @@
     },
     {
       "id": "child_support_advance",
+      "supportType": "cash",
+      "status": "always",
       "name": "양육비 선지급·이행확보 지원",
       "icon": "shield",
       "tone": "lavender",
@@ -913,6 +930,8 @@
     },
     {
       "id": "single_parent_housing",
+      "supportType": "loan",
+      "status": "always",
       "name": "한부모 주거지원 (매입·전세임대·전세자금)",
       "icon": "house",
       "tone": "sky",
@@ -1005,6 +1024,8 @@
     },
     {
       "id": "single_parent_facility",
+      "supportType": "inkind",
+      "status": "always",
       "name": "한부모가족복지시설 입소·생활보조금",
       "icon": "house",
       "tone": "butter",
@@ -1096,6 +1117,8 @@
     },
     {
       "id": "multicultural_visit_edu",
+      "supportType": "inkind",
+      "status": "always",
       "name": "다문화가족 방문교육 (한국어·부모교육·자녀생활)",
       "icon": "counsel",
       "tone": "mint",
@@ -1181,6 +1204,8 @@
     },
     {
       "id": "multicultural_language",
+      "supportType": "inkind",
+      "status": "always",
       "name": "다문화가족 자녀 언어발달지원",
       "icon": "counsel",
       "tone": "sky",
@@ -1267,6 +1292,8 @@
     },
     {
       "id": "multicultural_translate",
+      "supportType": "inkind",
+      "status": "always",
       "name": "다문화가족 통번역·이중언어 환경조성",
       "icon": "two_people",
       "tone": "mint",
@@ -1347,6 +1374,8 @@
     },
     {
       "id": "multicultural_child_edu",
+      "supportType": "inkind",
+      "status": "always",
       "name": "다문화가족 자녀 교육활동비·방문학습",
       "icon": "education",
       "tone": "lavender",
@@ -1437,6 +1466,8 @@
     },
     {
       "id": "multi_car_tax",
+      "supportType": "discount",
+      "status": "open",
       "name": "다자녀 자동차 취득세 감면",
       "icon": "document",
       "tone": "lavender",
@@ -1523,6 +1554,8 @@
     },
     {
       "id": "multi_utility",
+      "supportType": "discount",
+      "status": "always",
       "name": "다자녀 공공요금 감면 (전기·가스·지역난방·하수도)",
       "icon": "living",
       "tone": "butter",
@@ -1614,6 +1647,8 @@
     },
     {
       "id": "multi_transit",
+      "supportType": "discount",
+      "status": "always",
       "name": "다자녀 KTX·SRT·K-패스·고속도로 할인",
       "icon": "transition",
       "tone": "sky",
@@ -1705,6 +1740,8 @@
     },
     {
       "id": "multi_housing",
+      "supportType": "inkind",
+      "status": "always",
       "name": "다자녀 주거 특별공급·전세자금 우대",
       "icon": "house",
       "tone": "mint",
@@ -1799,6 +1836,8 @@
     },
     {
       "id": "multi_scholarship_tax",
+      "supportType": "discount",
+      "status": "always",
       "name": "다자녀 국가장학금·자녀세액공제",
       "icon": "education",
       "tone": "butter",
@@ -1891,6 +1930,8 @@
     },
     {
       "id": "culture_energy",
+      "supportType": "voucher",
+      "status": "open",
       "name": "문화누리카드·에너지바우처",
       "icon": "sparkle",
       "tone": "peach",

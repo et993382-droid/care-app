@@ -23,6 +23,8 @@
   var POLICIES = [
     {
       id: 'disability_pension',
+      supportType: 'cash',
+      status: 'always',
       name: '장애인연금',
       categories: ['소득', '수당'],
       stages: ['income'],
@@ -74,6 +76,8 @@
 
     {
       id: 'disability_allowance',
+      supportType: 'cash',
+      status: 'always',
       name: '장애수당',
       icon: 'cash',
       tone: 'peach',
@@ -109,6 +113,8 @@
 
     {
       id: 'activity_support',
+      supportType: 'discount',
+      status: 'always',
       name: '장애인 활동지원서비스',
       categories: ['활동지원', '돌봄'],
       stages: ['care'],
@@ -160,6 +166,8 @@
 
     {
       id: 'total_care',
+      supportType: 'inkind',
+      status: 'always',
       name: '최중증 발달장애인 통합돌봄',
       icon: 'home',
       tone: 'peach',
@@ -203,6 +211,8 @@
 
     {
       id: 'daytime_activity',
+      supportType: 'inkind',
+      status: 'always',
       name: '성인 발달장애인 주간활동서비스',
       icon: 'sun',
       tone: 'peach',
@@ -246,6 +256,8 @@
 
     {
       id: 'developmental_emergency',
+      supportType: 'inkind',
+      status: 'always',
       name: '발달장애인 긴급돌봄',
       categories: ['긴급돌봄', '돌봄'],
       stages: ['care'],
@@ -283,6 +295,8 @@
 
     {
       id: 'emergency_care_service',
+      supportType: 'inkind',
+      status: 'always',
       name: '긴급돌봄 지원사업 (사회서비스원)',
       categories: ['긴급돌봄', '돌봄'],
       stages: ['care'],
@@ -316,6 +330,8 @@
 
     {
       id: 'device_allowance',
+      supportType: 'voucher',
+      status: 'always',
       name: '장애인 보조기기 교부',
       categories: ['보조기기', '건강'],
       stages: ['health'],
@@ -353,6 +369,8 @@
 
     {
       id: 'device_insurance',
+      supportType: 'voucher',
+      status: 'always',
       name: '건강보험 보조기기 급여',
       categories: ['보조기기', '건강'],
       stages: ['health'],
@@ -397,6 +415,8 @@
 
     {
       id: 'vehicle_excise',
+      supportType: 'discount',
+      status: 'always',
       name: '장애인 차량 개별소비세 면제',
       categories: ['차량', '감면'],
       stages: ['relief'],
@@ -430,6 +450,8 @@
 
     {
       id: 'vehicle_local_tax',
+      supportType: 'discount',
+      status: 'open',
       name: '장애인 차량 취득세·자동차세 감면',
       categories: ['차량', '감면'],
       stages: ['relief'],
@@ -466,6 +488,8 @@
 
     {
       id: 'telecom_discount',
+      supportType: 'discount',
+      status: 'always',
       name: '통신요금 감면',
       categories: ['감면'],
       stages: ['relief'],
@@ -499,6 +523,8 @@
 
     {
       id: 'utility_discount',
+      supportType: 'discount',
+      status: 'always',
       name: '전기·도시가스 요금 감면',
       categories: ['감면'],
       stages: ['relief'],
@@ -532,6 +558,8 @@
 
     {
       id: 'highway_discount',
+      supportType: 'discount',
+      status: 'always',
       name: '고속도로 통행료 감면',
       categories: ['교통', '감면'],
       stages: ['relief'],
@@ -565,6 +593,8 @@
 
     {
       id: 'rail_discount',
+      supportType: 'discount',
+      status: 'always',
       name: '철도·도시철도 운임 감면',
       categories: ['교통', '감면'],
       stages: ['relief'],
@@ -598,6 +628,8 @@
 
     {
       id: 'family_care_leave',
+      supportType: 'inkind',
+      status: 'always',
       name: '가족돌봄휴가·휴직',
       categories: ['가족'],
       stages: ['family'],
@@ -634,6 +666,8 @@
 
     {
       id: 'family_youth_selfcare',
+      supportType: 'inkind',
+      status: 'always',
       name: '가족돌봄청년 자기돌봄비',
       categories: ['가족', '지원금'],
       stages: ['family'],
@@ -675,6 +709,8 @@
 
     {
       id: 'self_reliance_fund',
+      supportType: 'loan',
+      status: 'always',
       name: '장애인 자립자금 대여',
       categories: ['자립', '소득'],
       stages: ['family'],
@@ -713,6 +749,8 @@
 
     {
       id: 'employment_incentive',
+      supportType: 'cash',
+      status: 'always',
       name: '장애인 고용장려금',
       categories: ['고용', '일자리'],
       stages: ['job'],
@@ -746,6 +784,8 @@
 
     {
       id: 'health_doctor',
+      supportType: 'inkind',
+      status: 'always',
       name: '장애인 건강주치의',
       icon: 'medical',
       tone: 'sky',
@@ -781,6 +821,8 @@
 
     {
       id: 'housing_renovation',
+      supportType: 'inkind',
+      status: 'always',
       name: '장애인 주택개조사업',
       categories: ['주거', '자립'],
       stages: ['family'],
@@ -818,6 +860,8 @@
 
     {
       id: 'emergency_safety',
+      supportType: 'inkind',
+      status: 'always',
       name: '응급안전안심서비스',
       categories: ['안전', '돌봄'],
       stages: ['care'],
@@ -858,6 +902,8 @@
 
     {
       id: 'women_childbirth',
+      supportType: 'cash',
+      status: 'always',
       name: '여성장애인 출산비용 지원',
       categories: ['출산', '지원금'],
       stages: ['family'],
@@ -892,6 +938,8 @@
 
     {
       id: 'disability_lifelong',
+      supportType: 'inkind',
+      status: 'open',
       name: '장애인 평생교육이용권',
       icon: 'graduation',
       tone: 'mint',

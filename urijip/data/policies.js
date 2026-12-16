@@ -26,6 +26,8 @@
   var POLICIES = [
     {
       id: 'prevent-checkup',
+      supportType: 'inkind',
+      status: 'open',
       name: '계약 전 3종 확인 · 안심전세앱 위험진단',
       stages: ['prep'],
       categories: ['예방', '권리확인'],
@@ -70,6 +72,8 @@
 
     {
       id: 'move-in-fixed-date',
+      supportType: 'inkind',
+      status: 'open',
       name: '전입신고 · 확정일자 · 임대차신고',
       stages: ['prep', 'living', 'single'],
       categories: ['권리확보', '신고'],
@@ -112,6 +116,8 @@
 
     {
       id: 'deposit-guarantee',
+      supportType: 'loan',
+      status: 'open',
       name: '전세보증금 반환보증 (HUG·HF·SGI)',
       stages: ['prep', 'living'],
       categories: ['보증', '예방'],
@@ -160,6 +166,8 @@
 
     {
       id: 'guarantee-fee-support',
+      supportType: 'voucher',
+      status: 'always',
       name: '전세보증금 반환보증 보증료 지원',
       stages: ['prep', 'living'],
       categories: ['현금지원', '보증'],
@@ -206,6 +214,8 @@
 
     {
       id: 'beotimmok',
+      supportType: 'loan',
+      status: 'always',
       name: '버팀목 전세자금대출 (일반·청년·신혼)',
       stages: ['prep'],
       categories: ['대출', '주거비'],
@@ -251,6 +261,8 @@
 
     {
       id: 'seoul-youth-interest',
+      supportType: 'loan',
+      status: 'always',
       name: '서울시 청년 임차보증금 이자지원',
       stages: ['prep', 'living'],
       categories: ['대출', '지자체'],
@@ -287,6 +299,8 @@
 
     {
       id: 'small-tenant-priority',
+      supportType: 'inkind',
+      status: 'open',
       name: '소액임차인 최우선변제권',
       stages: ['prep', 'living', 'victim', 'single'],
       categories: ['권리', '경매'],
@@ -331,6 +345,8 @@
 
     {
       id: 'contract-renewal',
+      supportType: 'inkind',
+      status: 'open',
       name: '계약갱신요구 · 해지통지',
       stages: ['living'],
       categories: ['계약', '기한'],
@@ -364,6 +380,8 @@
 
     {
       id: 'lease-dispute',
+      supportType: 'inkind',
+      status: 'always',
       name: '주택임대차분쟁조정위원회',
       stages: ['living', 'victim', 'single'],
       categories: ['분쟁', '법률'],
@@ -399,6 +417,8 @@
 
     {
       id: 'housing-benefit',
+      supportType: 'voucher',
+      status: 'always',
       name: '주거급여 (임차급여)',
       stages: ['living', 'single', 'victim'],
       categories: ['현금지원', '주거비'],
@@ -443,6 +463,8 @@
 
     {
       id: 'youth-monthly-rent',
+      supportType: 'cash',
+      status: 'open',
       name: '청년월세 지원 (계속사업)',
       stages: ['living', 'single'],
       categories: ['현금지원', '청년'],
@@ -489,6 +511,8 @@
 
     {
       id: 'youth-housing-lh',
+      supportType: 'cash',
+      status: 'always',
       name: 'LH 청년 매입임대 · 행복주택',
       stages: ['living', 'single'],
       categories: ['공공임대', '청년'],
@@ -533,6 +557,8 @@
 
     {
       id: 'single-household-seoul',
+      supportType: 'inkind',
+      status: 'always',
       name: '서울 1인가구 동행 · 안심서비스',
       stages: ['living', 'single'],
       categories: ['지자체', '생활지원'],
@@ -567,6 +593,8 @@
 
     {
       id: 'fraud-victim-decision',
+      supportType: 'cash',
+      status: 'open',
       name: '전세사기피해자 결정 신청 · 경공매 유예',
       stages: ['victim'],
       categories: ['피해지원', '법률'],
@@ -614,6 +642,8 @@
 
     {
       id: 'lh-buyback',
+      supportType: 'cash',
+      status: 'open',
       name: 'LH 피해주택 매입 · 경매차익 지원',
       stages: ['victim'],
       categories: ['피해지원', '공공임대'],
@@ -648,6 +678,8 @@
 
     {
       id: 'emergency-housing',
+      supportType: 'cash',
+      status: 'open',
       name: '긴급주거지원 · 긴급복지 주거비',
       stages: ['victim', 'living'],
       categories: ['주거지원', '복지'],
@@ -682,6 +714,8 @@
 
     {
       id: 'victim-finance',
+      supportType: 'loan',
+      status: 'always',
       name: '전세피해 금융지원 (대환·무이자·디딤돌)',
       stages: ['victim'],
       categories: ['대출', '피해지원'],
@@ -726,6 +760,8 @@
 
     {
       id: 'lease-registration',
+      supportType: 'inkind',
+      status: 'open',
       name: '임차권등기명령 · 내용증명 · 배당요구',
       stages: ['victim', 'living'],
       categories: ['법률', '권리'],
