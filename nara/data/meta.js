@@ -240,7 +240,7 @@
         if (p.group === 'merit') {
           return '관할 보훈청 ' + region.office + ' · 보훈 의료 ' + region.hospital + '. ' + region.note;
         }
-        return '제대군인지원센터 ' + region.center + ' · 관할 보훈청 ' + region.office + '. ' + region.note;
+        return region.center + ' · 관할 보훈청 ' + region.office + '. ' + region.note;
       },
       listTitle: function (label) {
         return label + ' 단계 혜택';
