@@ -824,9 +824,11 @@
           '<p class="savedrow__amount">' +
           esc(p.amount || p.lead || '') +
           '</p></div>' +
-          '<button type="button" class="savedrow__remove" data-unsave="' +
+          '<span class="savedrow__tools"><button type="button" class="savedrow__share" data-share="' +
           esc(id) +
-          '">빼기</button></div>' +
+          '">공유</button><button type="button" class="savedrow__remove" data-unsave="' +
+          esc(id) +
+          '">빼기</button></span></div>' +
           '<div class="statuses">' +
           STATUS_LIST.map(function (status) {
             var on = (entry.status || STATUS_LIST[0]) === status;
@@ -852,6 +854,84 @@
         );
       })
       .join('');
+  }
+
+  /* ── 공유 ─────────────────────────────── */
+  function shareUrlFor(id) {
+    var base = location.href.split('#')[0];
+    return /^https?:/.test(base) ? base + '#p=' + encodeURIComponent(id) : '';
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return copyTextLegacy(text);
+      });
+    }
+    return copyTextLegacy(text);
+  }
+
+  function copyTextLegacy(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      if (ok) resolve();
+      else reject(new Error('copy'));
+    });
+  }
+
+  // 공유 내용: 정책 이름·한 줄 요약·링크만. 나이·소득·지역 같은 입력 정보는 담지 않습니다.
+  function sharePolicy(id) {
+    var p = findPolicy(id);
+    if (!p) return;
+    var url = shareUrlFor(id) || p.officialUrl || '';
+    var line = (p.highlights && p.highlights[0]) || p.summary || '';
+    var text = p.name + (line ? ' · ' + line : '');
+    var data = { title: (META.appName || '') + ' · ' + p.name, text: text };
+    if (url) data.url = url;
+    var fallback = function () {
+      copyText(text + (url ? '\n' + url : '')).then(
+        function () {
+          toast('복사했어요. 붙여넣어 공유하세요');
+        },
+        function () {
+          toast('이 환경에서는 공유할 수 없어요');
+        }
+      );
+    };
+    if (navigator.share) {
+      navigator.share(data).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        fallback();
+      });
+      return;
+    }
+    fallback();
+  }
+
+  // 공유 링크(#p=정책id)로 들어오면 그 혜택 상세를 바로 엽니다.
+  function openFromHash() {
+    var m = /[#&]p=([^&]+)/.exec(location.hash || '');
+    if (!m) return;
+    var id;
+    try {
+      id = decodeURIComponent(m[1]);
+    } catch (e) {
+      return;
+    }
+    if (findPolicy(id)) openDetail(id);
   }
 
   function toggleSave(id) {
@@ -1228,6 +1308,18 @@
       return;
     }
 
+    var shareBtn = target.closest('[data-share]');
+    if (shareBtn) {
+      sharePolicy(shareBtn.getAttribute('data-share'));
+      return;
+    }
+
+    if (target.closest('#detailShare')) {
+      var shareId = $('#detailTitle').dataset.id;
+      if (shareId) sharePolicy(shareId);
+      return;
+    }
+
     if (target.closest('#detailSave')) {
       var currentId = $('#detailTitle').dataset.id;
       if (currentId) toggleSave(currentId);
@@ -1326,6 +1418,7 @@
     renderDday();
     renderAll();
     switchTab('home');
+    openFromHash();
   }
 
   if (document.readyState === 'loading') {
