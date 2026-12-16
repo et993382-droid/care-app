@@ -1037,7 +1037,8 @@ body {
   flex-direction: column;
   width: 100%;
   max-width: 430px;
-  max-height: 90vh;
+  max-height: 86vh;
+  max-height: 86dvh;
   border-radius: 20px 20px 0 0;
   background: var(--bg);
   box-shadow: 0 -12px 36px -24px rgba(25, 31, 40, 0.28);
@@ -1128,6 +1129,7 @@ body {
 
 .sheet__body {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
@@ -1983,6 +1985,20 @@ summary:focus-visible {
 
   .prow {
     gap: 0;
+  }
+}
+
+/* ── 모바일 하단 안전 영역: 안드로이드 3버튼 내비게이션 바 대응 ──────────────
+   화면 아래 48 CSS px 를 내비바가 덮는데 env(safe-area-inset-bottom) 가 0 으로
+   보고되는 브라우저(WebView·전체화면)가 있어, 고정 최소 여백 56px(내비바 48 + 8)을
+   잡아 담기·공식 페이지 버튼과 탭바가 내비바 위에 오도록 합니다. */
+@media (max-width: 767px) {
+  .sheet__foot {
+    padding-bottom: max(56px, calc(16px + env(safe-area-inset-bottom)));
+  }
+
+  .tabbar {
+    padding-bottom: max(56px, env(safe-area-inset-bottom));
   }
 }
 
