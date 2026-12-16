@@ -76,7 +76,7 @@
       reviewedAt: '2026-09-14',
       title: '여름 제도 개편 — 주택연금·내일배움카드·청년미래적금 2차',
       updates: [
-        { text: '주택연금 2026년 개선방안 반영 — 6월 1일 신청분부터 월지급금 일람표·실거주 예외 적용', policyIds: ['housing_pension'] },
+        { text: '주택연금 2026년 개선방안 반영 — 3월 1일 신규신청분부터 월지급금 일람표·초기보증료 1.0%, 6월 1일부터 실거주 예외 적용', policyIds: ['housing_pension'] },
         { text: '국민내일배움카드 운영규정 개정(2026.5.11) — 45세 이상 대기업 재직자 발급 기준 정리', policyIds: ['tomorrow_card'] },
         { text: '청년미래적금 2차 모집 일정 확정(10월 7~16일 신청, 11월 16~27일 계좌개설)', policyIds: ['youth_future_savings'] },
         { text: '기초연금 고시 개정(2026.7.30 시행) — 2026년 선정기준액·기준연금액 재확인', policyIds: ['basic_pension'] }

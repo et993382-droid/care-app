@@ -29,7 +29,7 @@
       },
       {
         id: 'm1_loan_open',
-        text: '소상공인 정책자금 접수 개시(대리 1/5·직접 1/12) — 서류 미리 발급',
+        text: '소상공인 정책자금 접수 개시(2026년은 대리 1/5·직접 1/12, 2027년 일정은 공고 확인) — 서류 미리 발급',
         type: '신청',
         stages: ['run', 'crisis'],
         policyIds: ['policy_loan_general', 'policy_loan_growth', 'rechallenge']
@@ -180,7 +180,7 @@
   CHECKLISTS[5] = [
     {
       id: 'm5_eitc',
-      text: '근로·자녀장려금 정기신청(5월 1일~6월 1일) — 사업소득자는 정기신청만',
+      text: '근로·자녀장려금 정기신청(5월 1일~5월 31일, 말일이 휴일이면 다음 평일) — 사업소득자는 정기신청만',
       type: '신청',
       stages: ['run', 'crisis', 'close'],
       policyIds: ['eitc']
@@ -218,7 +218,7 @@
     },
     {
       id: 'm6_income_due',
-      text: '종합소득세 신고·납부 마감(6월 1일) — 성실신고 대상은 6월 30일',
+      text: '종합소득세 성실신고확인 대상 신고·납부 마감 — 6월 30일(일반 신고는 5월 31일, 말일이 휴일이면 다음 평일)',
       type: '신청',
       stages: ['run', 'crisis', 'close'],
       policyIds: []
@@ -453,7 +453,7 @@
     },
     {
       id: 'm12_next_year_docs',
-      text: '내년 정책자금 접수(1/5·1/12) 대비 서류 발급·사업계획서 준비',
+      text: '내년 정책자금 접수(2026년은 1/5·1/12, 2027년 일정은 공고 확인) 대비 서류 발급·사업계획서 준비',
       type: '서류',
       stages: ['run', 'crisis'],
       policyIds: ['policy_loan_general', 'policy_loan_growth']

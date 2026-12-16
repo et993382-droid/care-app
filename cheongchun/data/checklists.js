@@ -37,7 +37,7 @@
     4: [
       { id: 'c4-1', text: '청년월세 신청 완료하고 접수번호 저장 (5.29. 마감)', type: '신청', policyIds: ['youth_rent'] },
       { id: 'c4-2', text: '국민취업지원제도 신청·상담 (Ⅰ유형 구직촉진수당 월 60만 원)', type: '신청', policyIds: ['kua_1'] },
-      { id: 'c4-3', text: 'K-패스 출퇴근 시차 환급(4.1.~9.30.) 적용 여부 확인', type: '점검', policyIds: ['kpass'] },
+      { id: 'c4-3', text: 'K-패스 출퇴근 시차 환급(4.1.~12월) 적용 여부 확인', type: '점검', policyIds: ['kpass'] },
       { id: 'c4-4', text: '전세자금대출 금리·만기 확인하고 갈아타기 검토', type: '점검', policyIds: ['jeonse_loan'] }
     ],
     5: [
@@ -67,7 +67,7 @@
     9: [
       { id: 'c9-1', text: '청년미래적금 2차 모집(10.7.~10.16.) 준비 — 소득·가구 서류', type: '서류', policyIds: ['youth_future_saving'] },
       { id: 'c9-2', text: '청년마음건강지원 4차 모집 확인 (서울 9월)', type: '신청', policyIds: ['youth_mind'] },
-      { id: 'c9-3', text: 'K-패스 시차 환급 종료(9.30.) 전 이용 내역 확인', type: '점검', policyIds: ['kpass'] },
+      { id: 'c9-3', text: 'K-패스 시차 환급(12월까지 연장) 적용 시간대·이용 내역 확인', type: '점검', policyIds: ['kpass'] },
       { id: 'c9-4', text: '비수도권 취업자라면 청년일자리도약장려금 근속 인센티브 신청 확인', type: '점검', policyIds: ['youth_hiring_incentive'] }
     ],
     10: [

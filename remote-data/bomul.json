@@ -14,9 +14,9 @@
   "reviewedAt": "2026-12-15",
   "nextReviewAt": "2027-03-15",
   "reviewCycleMonths": 3,
-  "generatedAt": "2026-12-15T22:54:51.057Z",
+  "generatedAt": "2026-12-16T00:08:14.436Z",
   "counts": {
-    "policies": 20,
+    "policies": 25,
     "checklistItems": 40,
     "checklistMonths": 12
   },
@@ -431,9 +431,9 @@
       "timing": "연중 · 지자체 1~2월 집중모집",
       "timingType": "urgent",
       "summary": "언어·감각·운동·놀이 재활치료비를 매달 바우처로 지원하는 대표 아동 바우처.",
-      "benefit": "2026년 총 구매력 월 26만 원(2025년 25만 원). 바우처 26·24·22·20·18만 원, 본인부담 면제·2·4·6·8만 원. 기준단가 회당 32,500원(50분) × 월 8회.",
+      "benefit": "2026년 총 구매력은 소득 구간별 월 26·24·22·20·18만 원이고 본인부담은 면제·2·4·6·8만 원입니다. 정부 바우처 지원액은 총 구매력에서 본인부담을 뺀 금액입니다(보건복지부 안내 기준). 기준단가 회당 32,500원(50분) × 월 8회.",
       "highlights": [
-        "월 18~26만 원 바우처"
+        "월 18~26만 원 총 구매력"
       ],
       "channel": "동 주민센터 · 복지로",
       "officialUrl": "https://www.mohw.go.kr/menu.es?mid=a10710060600",
@@ -2075,6 +2075,327 @@
         "gyeonggi_suwon": "수원시: 동 행정복지센터 접수, 수원시청 조사 후 경기도발달장애인지원센터가 절차를 지원.",
         "default": "전국 공통: 주소지 읍·면·동에 신청하고 지역발달장애인지원센터가 심판청구를 돕습니다."
       }
+    },
+    {
+      "id": "special_edu_tax",
+      "name": "장애인 특수교육비 세액공제",
+      "categories": [
+        "세제",
+        "재활치료"
+      ],
+      "stages": [
+        "stage1",
+        "stage2",
+        "stage3",
+        "stage4"
+      ],
+      "stageLabel": "기본공제대상자 장애인 자녀를 둔 근로자·사업자",
+      "ageMin": 0,
+      "ageMax": 99,
+      "regTypes": [
+        "registered",
+        "unregistered"
+      ],
+      "incomeTypes": [
+        "none",
+        "basic",
+        "median120",
+        "median180"
+      ],
+      "regionType": "national",
+      "timing": "연말정산 (매년 1~2월)",
+      "timingType": "deadline",
+      "summary": "지정 기관에 낸 발달재활·언어치료비 등 특수교육비를 한도 없이 세액공제로 돌려받습니다.",
+      "benefit": "장애인 특수교육비로 낸 금액의 15%를 세액공제하고, 공제 대상 금액에 한도가 없습니다. 소득 제한도 없습니다. 지원금(바우처 등)으로 낸 금액은 제외됩니다.",
+      "highlights": [
+        "납입액 15% 공제 · 한도 없음"
+      ],
+      "channel": "근로자는 연말정산(회사 제출·간소화 서비스), 그 외는 종합소득세 신고(홈택스)",
+      "officialUrl": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=40633&cntntsId=239024",
+      "urlLabel": "국세청 연말정산 맞춤형 안내 · 교육비 세액공제",
+      "docs": [
+        {
+          "label": "교육비납입증명서 (간소화 서비스 조회 또는 기관 발급)",
+          "type": "required"
+        },
+        {
+          "label": "장애인증명서 또는 발달재활서비스 이용 증명",
+          "type": "conditional",
+          "note": "장애인 등록이 없는 18세 미만 자녀"
+        }
+      ],
+      "overlapTags": [
+        "발달재활·언어치료비는 의료비가 아니라 교육비 공제 대상으로 안내됨",
+        "국가·지자체 지원금 해당액은 공제 제외"
+      ],
+      "ageRules": [
+        "공제 대상 기관: 사회복지시설, 복지부가 인정한 비영리법인, 지자체가 지정한 발달재활서비스 제공기관",
+        "발달재활서비스 제공기관 지출은 과세기간 종료일 현재 18세 미만 기본공제대상자 기준"
+      ],
+      "caution": "기관이 위 범위에 들어가야 공제됩니다. 일반 학원비·사설 센터 비용은 대상이 아닐 수 있으니 납입증명서 발급 여부를 먼저 확인하세요. 종합소득세 신고자의 세부 절차는 확인 필요.",
+      "verifiedQuarter": "2026 Q4",
+      "localOverrides": {
+        "default": "전국 공통: 연말정산 간소화 서비스에 안 잡히는 기관은 교육비납입증명서를 직접 받아 회사에 제출하세요."
+      }
+    },
+    {
+      "id": "dev_diagnosis_cost",
+      "name": "장애 진단·판정 비용 지원",
+      "categories": [
+        "행정",
+        "현금지원"
+      ],
+      "stages": [
+        "stage1",
+        "stage2",
+        "stage3",
+        "stage4"
+      ],
+      "stageLabel": "수급 가구 장애 등록·재판정",
+      "ageMin": 0,
+      "ageMax": 99,
+      "regTypes": [
+        "registered",
+        "unregistered"
+      ],
+      "incomeTypes": [
+        "basic"
+      ],
+      "regionType": "national",
+      "timing": "진단서 발급 후 (영수증 보관)",
+      "timingType": "always",
+      "summary": "장애 등록·재판정에 드는 진단서 발급비와 검사비를 저소득 가구에 지원합니다.",
+      "benefit": "진단서 발급비는 지적·자폐성·정신장애 4만 원, 그 밖의 장애 1만 5천 원을 기준으로 하고 실제 낸 금액이 더 적으면 그 금액만 줍니다. 검사비는 10만 원 이내 실비입니다.",
+      "highlights": [
+        "진단서 4만·검사비 10만 이내"
+      ],
+      "channel": "거주지 읍·면·동 주민센터",
+      "officialUrl": "https://www.gov.kr/portal/service/serviceInfo/SPE000000030",
+      "urlLabel": "정부24 · 저소득장애인 장애심사용 진단서 발급비 및 검사비 지원",
+      "docs": [
+        {
+          "label": "장애인 등록 및 서비스 신청서",
+          "type": "required"
+        },
+        {
+          "label": "진단비·검사비 영수증",
+          "type": "required"
+        },
+        {
+          "label": "통장 사본",
+          "type": "conditional",
+          "note": "행복이음으로 계좌 확인이 안 될 때"
+        }
+      ],
+      "overlapTags": [
+        "장애정도 조정·이의신청은 지원 대상 아님"
+      ],
+      "ageRules": [
+        "신규 등록은 기초생활수급자, 재판정은 수급자·차상위 대상",
+        "진단서 발급일·장애정도 결정일 당시 수급자·차상위여야 하며, 심사가 끝난 뒤 선정되면 지원되지 않음"
+      ],
+      "caution": "실제 낸 금액만 돌려받으므로 영수증을 꼭 보관하세요. 수급자 범위와 차상위의 진단서 발급비 포함 여부는 지자체 안내를 확인하세요.",
+      "verifiedQuarter": "2026 Q4",
+      "localOverrides": {
+        "default": "전국 공통: 읍·면·동 주민센터에 신청합니다. 의료기관이 시·군·구에 직접 청구하는 경로도 있으니 병원에 문의하세요. 문의는 보건복지상담센터 129."
+      }
+    },
+    {
+      "id": "dental_center",
+      "name": "장애인구강진료센터 이용",
+      "categories": [
+        "의료",
+        "지자체"
+      ],
+      "stages": [
+        "stage1",
+        "stage2",
+        "stage3",
+        "stage4"
+      ],
+      "stageLabel": "등록장애인 (센터별 진료 범위 확인)",
+      "ageMin": 0,
+      "ageMax": 99,
+      "regTypes": [
+        "registered"
+      ],
+      "incomeTypes": [
+        "none",
+        "basic",
+        "median120",
+        "median180"
+      ],
+      "regionType": "national",
+      "timing": "상시 (사전 예약)",
+      "timingType": "always",
+      "summary": "일반 치과에서 진료가 어려운 장애인이 전담 센터에서 치료받고 비급여 진료비를 일부 지원받습니다.",
+      "benefit": "센터 진료 시 비급여 진료비의 일부를 예산 범위에서 지원합니다. 기초생활수급자 50%, 치과영역 중증 장애인 30%, 기타 장애인 10%입니다. 뇌병변·지적·정신·자폐성 장애인은 건강보험으로 전신마취 치료를 받을 수 있습니다(비급여만 진료하는 경우 마취료 제외).",
+      "highlights": [
+        "비급여 진료비 10~50% 지원"
+      ],
+      "channel": "권역별 장애인구강진료센터 (진료 문의·예약)",
+      "officialUrl": "https://www.mohw.go.kr/menu.es?mid=a10706030200",
+      "urlLabel": "보건복지부 · 장애인구강진료센터",
+      "docs": [
+        {
+          "label": "장애인 복지카드",
+          "type": "required"
+        },
+        {
+          "label": "기초생활수급자 증명서",
+          "type": "conditional",
+          "note": "수급자 지원 대상일 때"
+        }
+      ],
+      "overlapTags": [
+        "비급여 진료비 지원은 센터 진료 시에만 해당하는 것으로 안내됨"
+      ],
+      "ageRules": [
+        "연령 제한은 공식 안내에 명시되지 않음",
+        "치과영역 중증: 뇌병변 1~6급, 뇌전증 1~5급, 지체·정신·지적·자폐성 1~3급"
+      ],
+      "caution": "센터마다 예약 절차, 대기 기간, 소아 진료 범위와 전신마취 가능 여부가 다릅니다. 방문 전에 센터에 꼭 문의하세요. 전신마취 본인부담 금액의 현재 기준은 확인 필요.",
+      "verifiedQuarter": "2026 Q4",
+      "localOverrides": {
+        "default": "전국 공통: 중앙센터(서울대치과병원)와 권역센터 목록은 보건복지부 안내 페이지에서 확인하고 센터별로 예약하세요."
+      }
+    },
+    {
+      "id": "disability_trust",
+      "name": "장애인 신탁 증여세 특례",
+      "categories": [
+        "세제",
+        "권리보장"
+      ],
+      "stages": [
+        "stage1",
+        "stage2",
+        "stage3",
+        "stage4"
+      ],
+      "stageLabel": "자녀에게 재산을 증여·신탁하려는 가족",
+      "ageMin": 0,
+      "ageMax": 99,
+      "regTypes": [
+        "registered"
+      ],
+      "incomeTypes": [
+        "none",
+        "basic",
+        "median120",
+        "median180"
+      ],
+      "regionType": "national",
+      "timing": "증여 전 신탁 계약, 증여세 신고 때 서류 제출",
+      "timingType": "transition",
+      "summary": "장애인 자녀가 증여받은 재산을 신탁하면 일정 한도까지 증여세 과세가액에 넣지 않습니다.",
+      "benefit": "장애인이 생존기간 동안 증여받은 재산 합계 5억 원까지 증여세 과세가액에 넣지 않습니다. 한도를 10억 원으로 올리는 개정안이 입법예고됐지만 확정·시행일은 공식 확인이 안 됐습니다(확인 필요).",
+      "highlights": [
+        "현행 5억 원 한도"
+      ],
+      "channel": "신탁업자(은행·증권사 등) 신탁 계약 후 관할 세무서에 증여세 신고",
+      "officialUrl": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7960",
+      "urlLabel": "국세청 · 증여재산가액 (과세가액 불산입 재산)",
+      "docs": [
+        {
+          "label": "증여세 과세표준신고서",
+          "type": "required"
+        },
+        {
+          "label": "증여재산명세서·증여계약서 사본",
+          "type": "required"
+        },
+        {
+          "label": "신탁계약서",
+          "type": "required"
+        },
+        {
+          "label": "장애인 자격 증명서류",
+          "type": "required"
+        }
+      ],
+      "overlapTags": [
+        "신탁 해지·수익자 변경·원본 인출 시 해당 시점에 증여세 과세"
+      ],
+      "ageRules": [
+        "증여받은 재산 전부를 신탁하고 그 장애인이 신탁이익 전부를 받는 수익자여야 함",
+        "신탁 기간은 장애인 사망 시까지",
+        "대상 재산은 금전·유가증권·부동산"
+      ],
+      "caution": "신탁 설계에 따라 세금이 달라집니다. 계약 전 세무서 또는 세무 전문가와 상담하세요. 인출은 본인 의료비·간병비·특수교육비·월 150만 원 이하 생활비 등으로 제한됩니다.",
+      "verifiedQuarter": "2026 Q4",
+      "localOverrides": {
+        "default": "전국 공통: 증여세 신고기한 안에 신탁 요건을 갖추고 서류를 제출해야 합니다. 신고기한 세부는 세무서에 확인하세요."
+      }
+    },
+    {
+      "id": "dev_support_center",
+      "name": "발달장애인지원센터 (상담·권리구제)",
+      "categories": [
+        "가족지원",
+        "권리보장"
+      ],
+      "stages": [
+        "stage1",
+        "stage2",
+        "stage3",
+        "stage4"
+      ],
+      "stageLabel": "발달장애인과 가족",
+      "ageMin": 0,
+      "ageMax": 99,
+      "regTypes": [
+        "registered",
+        "unregistered"
+      ],
+      "incomeTypes": [
+        "none",
+        "basic",
+        "median120",
+        "median180"
+      ],
+      "regionType": "national",
+      "timing": "연중",
+      "timingType": "always",
+      "summary": "개인별지원계획 수립, 서비스 연계, 부모교육·상담, 권리구제를 한 곳에서 안내하는 센터입니다.",
+      "benefit": "개인별지원계획을 세우고 주간활동·방과후활동·긴급돌봄 등 서비스를 연계하며, 부모교육·상담과 권리구제를 지원합니다. 센터 이용료는 공식 페이지에 명시된 곳이 없어 무료라고 단정할 수 없습니다(확인 필요).",
+      "highlights": [
+        "계획 수립·서비스 연계·권리구제"
+      ],
+      "channel": "중앙센터 대표전화 1800-5921, 권리구제 상담 1522-2882(평일 09~18시), 거주 시·도 지역센터",
+      "officialUrl": "https://www.broso.or.kr/contents.do?menuId=0406000000",
+      "urlLabel": "중앙장애아동·발달장애인지원센터 · 지역센터 안내",
+      "docs": [
+        {
+          "label": "개인별지원계획 수립 신청서",
+          "type": "required"
+        },
+        {
+          "label": "신분증 사본 (주민등록증·운전면허증·장애인등록증·여권 중 하나)",
+          "type": "required"
+        },
+        {
+          "label": "개인정보 수집·이용 동의서",
+          "type": "required"
+        },
+        {
+          "label": "발달장애 의심 의사소견서(진단서)",
+          "type": "conditional",
+          "note": "장애 미등록일 때"
+        }
+      ],
+      "overlapTags": [
+        "부모상담 바우처는 별도 사업(발달장애인 부모상담지원)"
+      ],
+      "ageRules": [
+        "연령 제한은 공식 안내에 명시되지 않음",
+        "본인 신청은 만 18세 이상, 미성년자는 보호자가 신청"
+      ],
+      "caution": "지역센터마다 서비스와 이용료가 다를 수 있습니다. 방문 전에 거주 시·도 센터에 문의하세요.",
+      "verifiedQuarter": "2026 Q4",
+      "localOverrides": {
+        "default": "전국 공통: 중앙센터 지역센터 안내 페이지에서 거주 시·도 센터 번호를 확인할 수 있습니다."
+      }
     }
   ],
   "checklists": {
@@ -2657,5 +2978,5 @@
       ]
     }
   ],
-  "hash": "fnv1a32x2:6454ce9045b5c1fe:36948"
+  "hash": "fnv1a32x2:a367fc5d6d545747:43298"
 }

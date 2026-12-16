@@ -173,7 +173,7 @@
       },
       {
         id: 'm03-06',
-        text: '입영 D-30, 나라사랑카드 사전신청과 수령 방법 확인',
+        text: '나라사랑카드 사전신청(병역판정검사 30일 전부터)과 수령 방법 확인',
         type: '신청',
         stages: ['enlist'],
         policyIds: ['nara_card']
@@ -268,7 +268,7 @@
       },
       {
         id: 'm05-03',
-        text: '병역명문가 요건(2대 3명 이상 현역) 확인',
+        text: '병역명문가 요건(3대 직계비속 남성 모두 현역 복무) 확인',
         type: '점검',
         stages: ['discharged'],
         policyIds: ['myeongmun']
@@ -514,7 +514,7 @@
       },
       {
         id: 'm09-05',
-        text: '입영 D-30, 나라사랑카드 사전신청 기간 확인',
+        text: '나라사랑카드 사전신청 기간 확인(병역판정검사 30일 전부터)',
         type: '신청',
         stages: ['enlist'],
         policyIds: ['pre_enlist']

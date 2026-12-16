@@ -106,7 +106,7 @@
       reviewedAt: '2026-12-15',
       updates: [
         { text: '2027년도 국가유공자 등 주택 우선 공급 계획이 12월 1일 공고 — 신청 기간을 보훈청에서 확인.', policyIds: ['merit_housing'] },
-        { text: '2027년 보훈 예산 6조 6,870억 원 확정 — 국가유공자 보상금 5% 인상 기조 유지.', policyIds: ['merit_register'] },
+        { text: '2027년도 국가보훈부 예산 7조 2,941억 원 확정(12.3) — 국가유공자 보상금은 정부안 기준 5.0% 인상.', policyIds: ['merit_register'] },
         { text: '2026 Q4 검수(12.15): 정책 18개·수당 단가·한도 재확인, 장병내일준비적금 한도 월 55만 유지.', policyIds: ['soldier_savings'] },
         { text: '연말 국가유공자 신상변동(주소·계좌) 신고, 예비군 1년차 준비 안내.', policyIds: ['merit_register', 'veteran_reserve'] },
         { text: '2027년 병 봉급은 1월 초 공무원보수규정 개정으로 확정 — 1월에 재확인 필요.', policyIds: ['soldier_pay'] }
@@ -136,7 +136,7 @@
       title: '2027년 기준 반영 예정',
       reviewedAt: null,
       updates: [
-        { text: '2027년 보훈급여금 인상분을 1월 15일 지급분부터 반영해 단가를 갱신합니다.', policyIds: ['merit_register', 'merit_allowance'] },
+        { text: '2027년 보훈급여금 인상분을 1월 15일 지급분부터 반영해 단가를 갱신합니다(정부안은 참전명예수당 월 54만 원·무공영예수당 60만~62만 원, 국회 확정액 확인 필요).', policyIds: ['merit_register', 'merit_allowance'] },
         { text: '2027년 병 봉급 확정치(공무원보수규정 개정)와 장병내일준비적금 한도를 반영합니다.', policyIds: ['soldier_pay', 'soldier_savings'] },
         { text: '2027년 예비군 훈련 계획·참가비 단가를 확인합니다.', policyIds: ['veteran_reserve'] },
         { text: '2027년 맞춤형 e북·군 자기개발 사업 기간과 한도를 확인합니다.', policyIds: ['soldier_selfdev'] },

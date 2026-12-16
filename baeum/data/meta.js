@@ -62,13 +62,13 @@
       households: { 1: 2564238, 2: 4199292, 3: 5359036, 4: 6494738, 5: 7556719, 6: 8555952 }
     },
     deadlines: [
-      { monthDay: '12-26', label: '2027학년도 1학기 국가장학금 1차 신청 마감', policyId: 'scholarship1' },
+      { monthDay: '01-07', label: '2027학년도 1학기 국가장학금 1차 신청 마감', policyId: 'scholarship1' },
       { monthDay: '02-13', label: '올해 1회 검정고시 원서접수 마감', policyId: 'ged' },
       { monthDay: '03-17', label: '국가장학금 1학기 2차 신청 마감', policyId: 'scholarship1' }
     ],
     contacts: [
       { name: '고용노동부 고객상담센터', phone: '1350', note: '내일배움카드·훈련·일학습병행' },
-      { name: '한국장학재단', phone: '1599-2290', note: '국가장학금·학자금대출' },
+      { name: '한국장학재단', phone: '1599-2000', note: '국가장학금·학자금대출' },
       { name: '평생교육이용권 상담센터', phone: '1600-3005', note: '이용권 신청·사용기관' },
       { name: '국가평생교육진흥원', phone: '1600-0400', note: '학점은행제·독학학위제' },
       { name: '서울런 학습지원센터', phone: '1533-0909', note: '가입 자격·멘토링' },

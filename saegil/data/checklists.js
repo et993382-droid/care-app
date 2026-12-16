@@ -69,7 +69,7 @@
       { id: 'm7-5', text: '기초연금 우대형 주택연금 대상(기초연금 수급+1주택 2.5억 미만)인지 확인', type: '점검', track: 'senior', policyIds: ['housing_pension', 'basic_pension'] }
     ],
     8: [
-      { id: 'm8-1', text: '2학기 국가장학금 2차 신청(8월 중순~9월 중순)', type: '신청', track: 'youth', policyIds: ['college_fund'] },
+      { id: 'm8-1', text: '2학기 국가장학금 2차 신청(8월 중순~9월 초)', type: '신청', track: 'youth', policyIds: ['college_fund'] },
       { id: 'm8-2', text: '2학기 등록금 납부 전 장학금 반영 확인', type: '서류', track: 'youth', policyIds: ['college_fund'] },
       { id: 'm8-3', text: '60세 전이라면 60세 이후 임의계속가입·조기수령 순서 미리 정하기', type: '점검', track: 'senior', policyIds: ['nps_voluntary', 'nps_timing'] },
       { id: 'm8-4', text: '서울 50플러스 하반기 일자리·교육 공고 확인', type: '신청', track: 'senior', policyIds: ['seoul_50plus'] },
@@ -90,7 +90,7 @@
       { id: 'm10-5', text: '실업급여 12개월 창이 끝나기 전 남은 일수 확인', type: '점검', track: 'senior', policyIds: ['unemployment'] }
     ],
     11: [
-      { id: 'm11-1', text: '국가장학금 1학기 1차 신청(11월 말~12월 말) — 재학생은 이때가 원칙', type: '신청', track: 'youth', policyIds: ['college_fund'] },
+      { id: 'm11-1', text: '국가장학금 1학기 1차 신청(11월 말~1월 초) — 재학생은 이때가 원칙', type: '신청', track: 'youth', policyIds: ['college_fund'] },
       { id: 'm11-2', text: '자립수당 60회차·의료비 60개월 종료 시점 확인', type: '점검', track: 'youth', policyIds: ['self_reliance_allowance', 'medical_support'] },
       { id: 'm11-3', text: '건강보험 임의계속가입 36개월 만료 시 지역보험료 예상액 확인', type: '점검', track: 'senior', policyIds: ['nhis_continue'] },
       { id: 'm11-4', text: '주택연금·기초연금 신청 서류 미리 준비(등기부·가족관계증명서)', type: '서류', track: 'senior', policyIds: ['housing_pension', 'basic_pension'] },

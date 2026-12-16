@@ -36,14 +36,14 @@
       label: '2026년 3분기',
       status: 'past',
       reviewedAt: '2026-09-14',
-      title: '건강주치의 방문재활과 보조기기 확대',
+      title: '건강주치의와 보조기기 확대',
       updates: [
-        { text: '장애인 건강주치의 방문재활 신설(2026.7.1.) 반영', policyIds: ['health_doctor'] },
+        { text: '장애인 건강주치의 방문재활 시행일을 2026.12.1.(시범사업, 지체·뇌병변 중증장애인 대상)으로 정정', policyIds: ['health_doctor'] },
         { text: '건강보험 보조기기 아동용 전동휠체어 등 3종 신설(2026.3.25.) 반영', policyIds: ['device_insurance'] },
         { text: '발달장애인 긴급돌봄 이용료·연 30일 기준 재확인', policyIds: ['developmental_emergency'] }
       ],
       pushes: [
-        { target: '당사자', title: '방문재활, 건강주치의로 집에서 받을 수 있어요', body: '참여 의료기관에 등록하면 방문 진료·재활까지 이용할 수 있어요.' }
+        { target: '당사자', title: '건강주치의로 집에서 진료받을 수 있어요', body: '참여 의료기관에 등록하면 방문 진료·간호를 이용할 수 있어요. 방문재활은 12월 1일부터 지체·뇌병변 중증장애인 대상 시범사업으로 추가돼요.' }
       ]
     },
     {

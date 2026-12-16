@@ -40,12 +40,12 @@
       reviewedAt: '2026-09-14',
       title: '2학기 장학금·학자금 실행과 하반기 훈련',
       updates: [
-        { text: '2학기 국가장학금 1차(8.12.~9.9.)·학자금대출 실행 일정 반영', policyIds: ['scholarship1', 'icl'] },
+        { text: '2학기 국가장학금 2차(8.12.~9.9.)·학자금대출 실행 일정 반영', policyIds: ['scholarship1', 'icl'] },
         { text: '서울런 2026년 7월 대상 확대(중위 80% 이하·다자녀·지역아동센터) 반영', policyIds: ['seoulrun'] },
         { text: 'K-디지털 트레이닝 훈련장려금 월 20만 원, AI 캠퍼스 수당 반영', policyIds: ['kdt'] }
       ],
       pushes: [
-        { target: '대학생', title: '2학기 국가장학금 1차 신청 중이에요', body: '가구원 동의까지 마쳐야 심사가 시작돼요.' }
+        { target: '대학생', title: '2학기 국가장학금 2차 신청 중이에요', body: '가구원 동의까지 마쳐야 심사가 시작돼요.' }
       ]
     },
     {
@@ -55,13 +55,13 @@
       reviewedAt: '2026-12-15',
       title: '2027학년도 장학금 1차 신청과 연말 정리',
       updates: [
-        { text: '2027학년도 1학기 국가장학금 1차 신청(11.20.~12.26.) 안내', policyIds: ['scholarship1'] },
+        { text: '2027학년도 1학기 국가장학금 1차 신청(11.24.~1.7.) 안내', policyIds: ['scholarship1'] },
         { text: '2027년 1학기부터 학자금 지원구간 10구간 → 5구간(가~마) 개편 예고', policyIds: ['scholarship1', 'multi_child'] },
         { text: '2026년 국가장학금 단가 유지(기초·차상위 전액, 1~3구간 600만 원) 확인', policyIds: ['scholarship1', 'scholarship2'] },
         { text: '청년 국가기술자격 응시료 지원 2026년 예산 소진 현황 안내', policyIds: ['cert_fee'] }
       ],
       pushes: [
-        { target: '대학생', title: '국가장학금 1차 신청, 12월 26일 마감이에요', body: '1차를 놓치면 2차로 밀려 등록금을 먼저 내야 할 수 있어요.' },
+        { target: '대학생', title: '국가장학금 1차 신청, 1월 7일 마감이에요', body: '1차를 놓치면 2차로 밀려 등록금을 먼저 내야 할 수 있어요.' },
         { target: '훈련 중', title: '올해 남은 훈련 크레딧, 12월 안에 쓰세요', body: '카드 유효기간과 K-디지털 크레딧(1년)은 지나면 사라져요.' }
       ]
     },

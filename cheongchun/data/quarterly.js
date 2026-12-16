@@ -40,7 +40,7 @@
       title: '여름 문화패스 추가발급과 2학기 준비',
       updates: [
         { text: '청년문화예술패스 추가 발급(8.10.)과 사용처 확대 반영', policyIds: ['culture_pass'] },
-        { text: 'K-패스 출퇴근 시차 환급(4.1.~9.30.) 종료 안내', policyIds: ['kpass'] },
+        { text: 'K-패스 출퇴근 시차 환급(당초 4.1.~9.30.) 12월까지 연장 안내', policyIds: ['kpass'] },
         { text: '미래내일 일경험 2026년 사업 종료 일정(2027.2.28.) 반영', policyIds: ['work_experience'] }
       ],
       pushes: [

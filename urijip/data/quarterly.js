@@ -62,7 +62,7 @@
         },
         { text: '서울시 청년 임차보증금 이자지원 소득 기준 6월 5일부터 연 4천만→5천만 원(기혼 6천만 원)', policyIds: ['seoul-youth-interest'] },
         { text: '청년월세 2026년 접수 5월 29일 마감 — 9월 14일 선정자 발표, 5월분 소급', policyIds: ['youth-monthly-rent'] },
-        { text: '6월 1일 이후 체결한 주택임대차 계약부터 미신고 과태료 부과(2만~30만 원)', policyIds: ['move-in-fixed-date'] }
+        { text: '2025년 6월 1일 이후 체결한 주택임대차 계약부터 미신고 과태료 부과 중(2만~30만 원) — 계도기간은 2025년 5월 31일 종료', policyIds: ['move-in-fixed-date'] }
       ],
       pushes: [
         {

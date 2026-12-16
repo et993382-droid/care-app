@@ -58,7 +58,7 @@
       { id: 'm7-3', text: '서울런 생성형 AI 지원 이용 (고등학생 이상, 2027.2.까지)', type: '점검', policyIds: ['seoulrun'] }
     ],
     8: [
-      { id: 'm8-1', text: '2학기 국가장학금 1차 신청 (8.12.~9.9.)', type: '신청', policyIds: ['scholarship1'] },
+      { id: 'm8-1', text: '2학기 국가장학금 2차 신청 (8.12.~9.9.) — 1차(5.22.~6.22.)를 놓친 재학생', type: '신청', policyIds: ['scholarship1'] },
       { id: 'm8-2', text: '등록금 고지서에서 Ⅰ·Ⅱ유형·다자녀 장학금 감면 내역 대조', type: '점검', policyIds: ['scholarship2', 'multi_child'] },
       { id: 'm8-3', text: '디지털배움터 하반기 과정 신청 (6.8.~12.11. 운영)', type: '신청', policyIds: ['digital_baeumteo'] }
     ],
@@ -73,12 +73,12 @@
       { id: 'm10-3', text: '내년 평생교육이용권·평생학습관 강좌 계획 미리 세우기', type: '업데이트', policyIds: ['lifelong_voucher'] }
     ],
     11: [
-      { id: 'm11-1', text: '2027학년도 1학기 국가장학금 1차 신청 (11.20.~12.26.)', type: '신청', policyIds: ['scholarship1'] },
-      { id: 'm11-2', text: '2학기 학자금대출 실행 마감(11.17.) 전 등록금 납부 확인', type: '점검', policyIds: ['general_loan'] },
+      { id: 'm11-1', text: '2027학년도 1학기 국가장학금 1차 신청 (11.24.~1.7.)', type: '신청', policyIds: ['scholarship1'] },
+      { id: 'm11-2', text: '2학기 학자금대출 신청 마감(11.17.)·실행 마감(11.18.) 전 등록금 납부 확인', type: '점검', policyIds: ['general_loan'] },
       { id: 'm11-3', text: '연말정산 대비 교육비·교재비·자격응시료 영수증 모으기', type: '서류', policyIds: ['cert_fee', 'credit_bank'] }
     ],
     12: [
-      { id: 'm12-1', text: '국가장학금 1차 신청 마감(12.26.) 전 가구원 동의까지 완료', type: '신청', policyIds: ['scholarship1'] },
+      { id: 'm12-1', text: '국가장학금 1차 신청 마감(1.7.) 전 가구원 동의(1.14. 마감)까지 완료', type: '신청', policyIds: ['scholarship1'] },
       { id: 'm12-2', text: '올해 안에 평생교육이용권·훈련 크레딧 잔액 모두 사용', type: '점검', policyIds: ['lifelong_voucher', 'kdc'] },
       { id: 'm12-3', text: '국민내일배움카드 유효기간·잔액 확인하고 내년 훈련 계획 정리', type: '점검', policyIds: ['naeil_card'] },
       { id: 'm12-4', text: '분기 검수 제보 정리 — 2027년 1분기 바뀌는 제도 확인', type: '업데이트', policyIds: [] }

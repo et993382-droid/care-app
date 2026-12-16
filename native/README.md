@@ -96,14 +96,14 @@ npx serve dist-web          # 또는 python3 -m http.server -d dist-web 8080
 
 ### 3.1 데이터 원본
 
-원본은 웹 버전 `work/care-app-neulpum/{app}/data/*.js` (13종 249개 정책 · 636개 체크 항목)입니다.
+원본은 웹 버전 `work/care-app-neulpum/{app}/data/*.js` (13종 254개 정책 · 636개 체크 항목)입니다.
 `scripts/export-json.mjs` 가 이를 앱 하나가 통째로 받는 JSON 으로 묶습니다.
 
 ```bash
 npm run export:json
 # bomul        20개 정책 ·  40개 체크 · 늘품보물
 # ...
-# 총 13개 앱 · 249개 정책 · 636개 체크리스트 항목
+# 총 13개 앱 · 254개 정책 · 636개 체크리스트 항목
 ```
 
 생성물:
@@ -168,7 +168,7 @@ NEULPUM_REMOTE_DATA_URL=https://et993382-droid.github.io/care-app/remote-data np
 3. 앱 기본본도 갱신: `cp remote-data/bomul.json apps/bomul/assets/fallback.json` (aga·geongang 동일)
 4. `remote-data/` 를 `et993382-droid/care-app` 저장소 루트의 `remote-data/` 로 복사하고 `main` 에 push
    → https://et993382-droid.github.io/care-app/remote-data/ 가 갱신된다
-5. `npm test` — 13개 JSON 무결성·해시·정책 수(249)·체크 수(636) 검사
+5. `npm test` — 13개 JSON 무결성·해시·정책 수(254)·체크 수(636) 검사
 6. 앱은 다음 실행 때 새 버전을 자동으로 받는다(스토어 재심사 불필요)
    - 문구·구조가 바뀌어 스키마를 올릴 때만 앱 업데이트가 필요하다
 
@@ -176,7 +176,7 @@ NEULPUM_REMOTE_DATA_URL=https://et993382-droid.github.io/care-app/remote-data np
 
 ## 4. 저장소(SQLite) 설계
 
-데이터 자체(249건·636항목)는 SQLite 에 넣지 않고 JSON 한 덩어리로 다룹니다.
+데이터 자체(254건·636항목)는 SQLite 에 넣지 않고 JSON 한 덩어리로 다룹니다.
 분기마다 통째로 바뀌는 데이터라 행 단위 마이그레이션보다 "버전+해시가 같은 JSON" 이 단순하고 안전합니다.
 SQLite 에는 **사용자만 만드는 것**을 넣습니다.
 
@@ -287,7 +287,7 @@ eas submit --platform ios --profile production       # App Store Connect
 테스트가 전수 검사하는 것:
 
 - 13개 JSON 스키마 검증(정책 필수 필드·URL·문서 타입·표 모양·id 중복·체크리스트 참조)
-- 정책 **249건** · 체크리스트 **636항목** · manifest 해시/건수 일치
+- 정책 **254건** · 체크리스트 **636항목** · manifest 해시/건수 일치
 - 조건 필터(나이 경계·소득 상한·match·시기), 검색, 히어로 합계(monthly/limit), D-day 계산
 - SQLite 스키마 생성·재실행 안전성, 조건/담기/상태/메모/서류/월별 체크 CRUD, 캐시 업서트
 - 캐시 해석 순서(캐시 → 번들, 깨진 캐시·다른 앱·오래된 버전은 번들)

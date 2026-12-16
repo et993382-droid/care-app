@@ -60,13 +60,13 @@
     },
     deadlines: [
       { monthDay: '12-31', label: '올해 보조기기 한도(200만 원) 소진 전 신청', policyId: 'device_allowance' },
-      { monthDay: '01-31', label: '4분기 장애인 고용장려금 신청 마감(사업주)', policyId: 'employment_incentive' }
+      { monthDay: '01-31', label: '4분기분 장애인 고용장려금 신청 점검(사업주, 별도 마감 없음·3년 안에 신청)', policyId: 'employment_incentive' }
     ],
     contacts: [
       { name: '보건복지상담센터', phone: '129', note: '장애인연금·수당·활동지원·긴급돌봄' },
       { name: '한국장애인고용공단', phone: '1588-1519', note: '고용장려금·취업지원' },
       { name: '중앙보조기기센터', phone: '1670-5529', note: '보조기기 교부·상담' },
-      { name: '장애인 건강주치의 상담센터', phone: '1577-1000', note: '주치의 등록·이용' },
+      { name: '국민건강보험공단', phone: '1577-1000', note: '주치의 등록·이용' },
       { name: '코레일 고객센터', phone: '1544-7788', note: '철도 운임 감면' },
       { name: '한국도로공사', phone: '1588-2504', note: '고속도로 통행료 감면' },
       { name: '사회서비스원 긴급돌봄', phone: '1522-0365', note: '일시 긴급돌봄' },
