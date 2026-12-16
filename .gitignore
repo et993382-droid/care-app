@@ -9,3 +9,6 @@ Thumbs.db
 browser/
 tool-results/
 node_modules/
+
+# 검증 스크린샷 (tools/)
+tools/*.png

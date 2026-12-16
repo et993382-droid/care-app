@@ -686,10 +686,31 @@
     return state.checks[month] || state.checks[String(month)] || [];
   }
 
+  // 서울 전용 사업만 연결된 체크 항목은 다른 지역에서 숨깁니다(목록과 같은 기준).
+  function itemAllowed(item) {
+    var ids = item.policyIds || [];
+    if (!ids.length) return true;
+    var scope = regionOf(state.profile.region).scope;
+    if (scope === 'seoul' || scope === 'national') return true;
+    return ids.some(function (id) {
+      var p = findPolicy(id);
+      return !p || !isSeoulOnly(p);
+    });
+  }
+
+  function visibleDone(month, items) {
+    var ids = items.map(function (item) {
+      return item.id;
+    });
+    return checkedIds(month).filter(function (id) {
+      return ids.indexOf(id) !== -1;
+    });
+  }
+
   function renderChecklist() {
-    var items = monthItems(state.month);
-    var done = checkedIds(state.month);
-    var percent = items.length ? Math.round((done.length / items.length) * 100) : 0;
+    var items = monthItems(state.month).filter(itemAllowed);
+    var done = visibleDone(state.month, items);
+    var percent = items.length ? Math.min(100, Math.round((done.length / items.length) * 100)) : 0;
 
     $('#monthProgressText').textContent = percent + '%';
     $('#monthProgressBar').style.width = percent + '%';
@@ -700,8 +721,8 @@
 
     var months = [];
     for (var m = 1; m <= 12; m += 1) {
-      var all = monthItems(m);
-      var ok = checkedIds(m);
+      var all = monthItems(m).filter(itemAllowed);
+      var ok = visibleDone(m, all);
       var cls = 'month';
       if (m === state.month) cls += ' is-on';
       if (all.length && ok.length === all.length) cls += ' is-done';
