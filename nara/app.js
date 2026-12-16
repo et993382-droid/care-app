@@ -285,6 +285,8 @@
     var amounts = CFG.heroAmounts || {};
     var vals = [];
     list.forEach(function (p) {
+      // 대출 한도는 받는 돈이 아니라 합계에서 뺍니다(QA-001).
+      if (kindOf(p) === 'loan') return;
       var amount = amounts[p.id] || 0;
       if (amount) vals.push(amount);
     });
@@ -297,8 +299,201 @@
     return Math.max.apply(null, vals);
   }
 
+  /* ── QA 공통: 지원 형태·모집 상태·출처 표시 (QA-001 · QA-003) ───────── */
+  var KIND_LABEL = {
+    cash: '현금 지원',
+    loan: '대출 한도',
+    voucher: '바우처',
+    discount: '요금 감면',
+    inkind: '현물·서비스'
+  };
+  var KIND_SHORT = { cash: '현금', loan: '대출', voucher: '바우처', discount: '감면', inkind: '서비스' };
+  var KIND_NOTE = {
+    cash: '신청하면 계좌로 받는 지원금이에요.',
+    loan: '갚아야 하는 빌린 돈이에요. 받는 지원금이 아니라 빌릴 수 있는 한도예요.',
+    voucher: '정해진 곳에서만 쓸 수 있는 이용권·카드예요. 현금으로 받는 것이 아니에요.',
+    discount: '내는 돈을 깎아 주는 방식이라 통장에 들어오지 않아요.',
+    inkind: '물건이나 서비스로 제공돼요. 현금으로 받는 것이 아니에요.'
+  };
+  var RECRUIT_LABEL = {
+    always: '상시 모집',
+    open: '모집 중',
+    upcoming: '모집 예정',
+    closed: '모집 종료',
+    check: '확인 필요'
+  };
+
+  function kindOf(p) {
+    return KIND_LABEL[p.supportType] ? p.supportType : 'cash';
+  }
+
+  function kindBadge(p, short) {
+    var t = kindOf(p);
+    var label = short ? KIND_SHORT[t] : KIND_LABEL[t];
+    return '<span class="kind" data-kind="' + t + '">' + esc(label) + '</span>';
+  }
+
+  function recruitOf(p) {
+    return RECRUIT_LABEL[p.status] ? p.status : 'check';
+  }
+
+  function regionBadge(p) {
+    if (p.regionOnly === 'seoul' || p.regionScope === 'seoul') {
+      return '<span class="kind kind--region">서울 전용</span>';
+    }
+    if (p.regionScope && p.regionScope !== 'all') return '<span class="kind kind--region">지역 한정</span>';
+    return '';
+  }
+
+  function recruitBadge(p) {
+    var s = recruitOf(p);
+    return '<span class="rstat" data-rstat="' + s + '">' + esc(RECRUIT_LABEL[s]) + '</span>';
+  }
+
+  function sourceHost(p) {
+    var m = /^https?:\/\/([^\/?#]+)/.exec((p.links && p.links[0] && p.links[0].url) || p.officialUrl || '');
+    return m ? m[1].replace(/^www\./, '') : '';
+  }
+
+  // 금액·조건이 확정되지 않았다고 데이터에 표시한 정책만 '추정 포함'으로 보여 줍니다.
+  function isEstimated(p) {
+    return p.estimateAmount === true;
+  }
+
+  function metaLine(p) {
+    var bits = [];
+    var host = sourceHost(p);
+    if (host) bits.push('출처 ' + host);
+    bits.push('최종 검증 ' + fmtDate(META.lastReviewedAt));
+    if (p.verifiedQuarter) bits.push(p.verifiedQuarter + ' 기준');
+    return bits.join(' · ');
+  }
+
+  function policyMetaHTML(p) {
+    return (
+      '<div class="dblock dblock--meta">' +
+      '<div class="kindrow">' +
+      kindBadge(p) +
+      recruitBadge(p) +
+      (isEstimated(p)
+        ? '<span class="kind kind--estimate">추정 포함</span>'
+        : '<span class="kind kind--confirmed">확인된 금액</span>') +
+      '</div>' +
+      '<p class="kindnote">' +
+      esc(KIND_NOTE[kindOf(p)]) +
+      '</p>' +
+      '<p class="metaline">' +
+      esc(metaLine(p)) +
+      '</p></div>'
+    );
+  }
+
+  function usableUrl(url) {
+    return typeof url === 'string' && /^https?:\/\/[^\s]+$/i.test(url);
+  }
+
+  function contactHTML(p) {
+    return (
+      '<div class="contactbox"><p class="contactbox__title">온라인 신청 페이지가 없어요</p>' +
+      '<p class="contactbox__text">' +
+      esc(p.channel || '') +
+      '</p>' +
+      (p.timing ? '<p class="contactbox__text">' + esc(p.timing) + '</p>' : '') +
+      '<p class="contactbox__hint">전화·방문 접수만 받는 경우가 있어요. 위 창구에 먼저 문의해 주세요.</p></div>'
+    );
+  }
+
+  function linkRowHTML(p) {
+    var links = p.links && p.links.length ? p.links : p.officialUrl ? [{ label: p.urlLabel || '공식 안내 보기', url: p.officialUrl }] : [];
+    var usable = links.filter(function (link) {
+      return link && usableUrl(link.url);
+    });
+    if (!usable.length) return contactHTML(p);
+    return usable
+      .map(function (link) {
+        return (
+          '<a class="linkrow" href="' +
+          esc(link.url) +
+          '" target="_blank" rel="noopener"><span>' +
+          esc(link.label || '공식 안내 보기') +
+          '</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.4 16.6 16.6 7.4M9.4 7.2h7.4v7.4" /></svg></a>'
+        );
+      })
+      .join('');
+  }
+
+  function heroKindSummary(list) {
+    var order = ['cash', 'voucher', 'discount', 'inkind', 'loan'];
+    var counts = {};
+    list.forEach(function (p) {
+      counts[kindOf(p)] = (counts[kindOf(p)] || 0) + 1;
+    });
+    var parts = [];
+    order.forEach(function (t) {
+      if (counts[t]) parts.push(KIND_SHORT[t] + ' ' + counts[t]);
+    });
+    if (!parts.length) return '';
+    return parts.join(' · ') + (counts.loan ? ' · 대출 한도 제외' : '');
+  }
+
+  function renderHeroKinds(list) {
+    var hero = $('#hero');
+    if (!hero) return;
+    var box = $('#heroKinds');
+    if (!box) {
+      box = document.createElement('p');
+      box.id = 'heroKinds';
+      box.className = 'hero__kinds';
+      var note = $('#heroNote');
+      if (note && note.parentNode) note.parentNode.insertBefore(box, note.nextSibling);
+      else hero.appendChild(box);
+    }
+    var total = POLICIES.length;
+    var scope = list.length === total ? '전체 ' + total + '건' : '전체 ' + total + '건 중 조건에 맞는 ' + list.length + '건';
+    var kinds = heroKindSummary(list);
+    box.textContent = scope + (kinds ? ' · ' + kinds : '');
+  }
+
+  function syncCta(p) {
+    var cta = $('#detailCta');
+    if (!cta) return;
+    var first = (p.links && p.links[0]) || {};
+    var url = usableUrl(first.url) ? first.url : p.officialUrl;
+    if (usableUrl(url)) {
+      cta.hidden = false;
+      cta.removeAttribute('aria-disabled');
+      cta.setAttribute('href', url);
+      cta.setAttribute('target', '_blank');
+      cta.setAttribute('rel', 'noopener');
+      cta.textContent = (first.label && p.links && p.links.length ? first.label : '') || META.ctaLabel || '공식 페이지에서 확인하기';
+    } else {
+      cta.hidden = true;
+      cta.removeAttribute('href');
+      cta.setAttribute('aria-disabled', 'true');
+    }
+  }
+
+  function resetCta() {
+    var cta = $('#detailCta');
+    if (!cta) return;
+    cta.hidden = true;
+    cta.removeAttribute('href');
+    cta.setAttribute('aria-disabled', 'true');
+  }
+
+  // 화면 확인용(읽기 전용) 손잡이 — QA 자동 테스트가 정책을 열어 볼 때 씁니다.
+  window.NEULPUM_DEBUG = {
+    openDetail: function (id) {
+      openDetail(id);
+    },
+    findPolicy: findPolicy,
+    policies: POLICIES,
+    meta: META
+  };
+
   function renderHero() {
     var list = matched(false);
+    renderHeroKinds(list);
     var money = heroValue(list);
 
     $('#heroCondition').textContent = conditionText();
@@ -447,6 +642,11 @@
       '<span class="prow__title">' +
       esc(p.name) +
       '</span>' +
+      '<span class="prow__tags">' +
+      kindBadge(p, true) +
+      recruitBadge(p) +
+      regionBadge(p) +
+      '</span>' +
       '<span class="prow__amount">' +
       flag +
       esc(amountText(p)) +
@@ -495,7 +695,8 @@
     var parts = [];
 
     parts.push(
-      '<div class="dblock"><p class="dblock__label">받는 혜택</p>' +
+      policyMetaHTML(p) +
+        '<div class="dblock"><p class="dblock__label">받는 혜택</p>' +
         '<p class="dlead">' +
         esc((p.highlights || [])[0] || '') +
         '</p>' +
@@ -593,12 +794,8 @@
         esc(p.channel) +
         '</p>' +
         (p.timing ? '<p class="dtext">' + esc(p.timing) + '</p>' : '') +
-        '<a class="linkrow" href="' +
-        esc(p.officialUrl) +
-        '" target="_blank" rel="noopener"><span>' +
-        esc(p.urlLabel || '공식 안내 보기') +
-        '</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.4 16.6 16.6 7.4M9.4 7.2h7.4v7.4" /></svg></a>' +
-        '<p class="dtext" style="font-size:11px;color:#8B95A1;margin-top:10px">' +
+        linkRowHTML(p) +
+        '<p class="dtext dtext--fine">' +
         esc(p.verifiedQuarter) +
         ' 기준 검수</p></div>'
     );
@@ -662,8 +859,7 @@
     $('#detailBody').innerHTML = detailHTML(p);
     $('#detailBody').scrollTop = 0;
 
-    var cta = $('#detailCta');
-    cta.href = p.officialUrl;
+    syncCta(p);
     syncDetailSave(p);
 
     openSheet('detail');
@@ -1038,6 +1234,8 @@
     if (!sheet) return;
     lastFocus = document.activeElement;
     sheet.hidden = false;
+    // 넓은 화면에서는 상세를 오른쪽 패널로 붙입니다(QA-007).
+    if (name === 'detail') document.body.classList.add('has-detail');
     document.body.style.overflow = 'hidden';
     window.requestAnimationFrame(function () {
       sheet.classList.add('is-open');
@@ -1050,6 +1248,7 @@
     var sheet = name === 'detail' ? $('#detailSheet') : $('#profileSheet');
     if (!sheet) return;
     sheet.classList.remove('is-open');
+    if (name === 'detail') document.body.classList.remove('has-detail');
     document.body.style.overflow = '';
     setTimeout(function () {
       sheet.hidden = true;
@@ -1339,6 +1538,40 @@
   }
 
   function onDocumentKeydown(event) {
+    // 시트가 열려 있으면 Tab 이 시트 안에서만 돌게 합니다(QA-005).
+    if (event.key === 'Tab') {
+      var opened = document.querySelector('.sheet.is-open');
+      if (opened) {
+        var focusable = Array.prototype.filter.call(
+          opened.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'),
+          function (el) {
+            return el.offsetParent !== null || el === document.activeElement;
+          }
+        );
+        if (focusable.length) {
+          var firstEl = focusable[0];
+          var lastEl = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === firstEl) {
+            event.preventDefault();
+            lastEl.focus();
+          } else if (!event.shiftKey && document.activeElement === lastEl) {
+            event.preventDefault();
+            firstEl.focus();
+          }
+        }
+      }
+    }
+    // 탭 막대는 좌우 화살표로도 옮길 수 있게 합니다(QA-005).
+    if ((event.key === 'ArrowRight' || event.key === 'ArrowLeft') && event.target.closest && event.target.closest('.tab')) {
+      var tabs = $$('.tab');
+      var at = tabs.indexOf(event.target.closest('.tab'));
+      if (at !== -1) {
+        event.preventDefault();
+        var next = event.key === 'ArrowRight' ? (at + 1) % tabs.length : (at - 1 + tabs.length) % tabs.length;
+        tabs[next].focus();
+        switchTab(tabs[next].dataset.tab);
+      }
+    }
     if (event.key === 'Escape') {
       if ($('#detailSheet').classList.contains('is-open')) {
         closeSheet('detail');
@@ -1370,6 +1603,7 @@
   }
 
   function bind() {
+    resetCta();
     document.addEventListener('click', onDocumentClick);
     document.addEventListener('keydown', onDocumentKeydown);
 

@@ -1686,3 +1686,383 @@ body {
   font-size: 12px;
   cursor: pointer;
 }
+
+/* ── 1차 QA 반영 (2026-12-16) ─────────────────────────────────────────────
+   QA-001 지원 형태·모집 상태 배지   QA-004 터치 영역 44px
+   QA-005 명암 대비·글자 크기·포커스   QA-007 넓은 화면 2단(목록 + 상세)
+   이 블록은 13개 앱이 같은 규칙을 쓰도록 각 앱 styles.css 끝에 그대로 붙습니다. */
+
+:root {
+  /* 기존 #8B95A1(3.0:1)·#B0B8C1(2.0:1)은 WCAG AA 미달이라 보조 문구 색을 올렸습니다.
+     #5F6B76 = 흰 바탕 5.45:1 / 회색 띠(#F2F4F6) 4.95:1, #6B7684 = 4.6:1 */
+  --muted: #5f6b76;
+  --faint: #6b7684;
+  --amber: #8a5a00; /* 금액 숫자 5.93:1 */
+  --focus: #191f28;
+}
+
+/* ── QA-001 · QA-003 배지 ─────────────────────────────── */
+.kind,
+.rstat {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.kind[data-kind='cash'] {
+  background: #e3f6ef;
+  color: #0f6b50;
+}
+.kind[data-kind='loan'] {
+  background: #fdeaea;
+  color: #a02323;
+}
+.kind[data-kind='voucher'] {
+  background: #fff4d0;
+  color: #7a5200;
+}
+.kind[data-kind='discount'] {
+  background: #e8f1fe;
+  color: #1d4f9c;
+}
+.kind[data-kind='inkind'] {
+  background: #f0ebfe;
+  color: #4b2fa0;
+}
+.kind--estimate {
+  background: #ffffff;
+  color: #8a5a00;
+  box-shadow: inset 0 0 0 1px #e7cf9a;
+}
+.kind--region {
+  background: #eef1f4;
+  color: #3d4853;
+}
+
+.kind--confirmed {
+  background: #f2f4f6;
+  color: #3d4853;
+}
+
+.rstat {
+  background: #f2f4f6;
+  color: #3d4853;
+}
+.rstat[data-rstat='always'] {
+  background: #e6f4ea;
+  color: #17603a;
+}
+.rstat[data-rstat='open'] {
+  background: #e8f1fe;
+  color: #1d4f9c;
+}
+.rstat[data-rstat='upcoming'] {
+  background: #fff4d0;
+  color: #7a5200;
+}
+.rstat[data-rstat='closed'] {
+  background: #f2f4f6;
+  color: #5f6b76;
+}
+.rstat[data-rstat='check'] {
+  background: #fdeaea;
+  color: #a02323;
+}
+
+.prow__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.prow__tags .kind,
+.prow__tags .rstat {
+  font-size: 11.5px;
+  padding: 2px 8px;
+}
+
+.kindrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.kindnote {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.metaline {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.dtext--fine {
+  margin-top: 10px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.hero__kinds {
+  margin: 7px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+}
+
+.contactbox {
+  margin-top: 10px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: var(--butter-soft);
+}
+
+.contactbox__title {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.contactbox__text {
+  margin: 0 0 2px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.contactbox__hint {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.dblock--meta {
+  padding: 14px 16px;
+  margin-bottom: 4px;
+  border-radius: 16px;
+  background: #fafbfc;
+}
+
+/* ── QA-004 터치 영역 44px ────────────────────────────── */
+.brand,
+.region,
+.hero__cond,
+.tab {
+  min-height: 44px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+}
+
+.region {
+  min-width: 44px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.prow__save,
+.close,
+.savedrow__share,
+.savedrow__remove,
+.cta__share,
+.sect__btn,
+.btn,
+.seg__btn,
+.status,
+.month,
+.pill {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pill,
+.month,
+.status,
+.seg__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.linkrow {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.cta__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+}
+
+.doc,
+.ckitem {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* ── QA-005 포커스·글자 크기 ──────────────────────────── */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.sheet__panel:focus,
+.sheet__panel:focus-visible {
+  outline: none;
+}
+
+.hero__note {
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.tab {
+  font-size: 12px;
+}
+
+.prow__target,
+.prow__amount {
+  line-height: 1.5;
+}
+
+/* 이름·금액·대상이 겹치지 않게 줄 간격을 조금 넉넉히 */
+.prow__body {
+  row-gap: 2px;
+}
+
+@media (max-width: 360px) {
+  body {
+    font-size: 14.5px;
+  }
+
+  .hero__amount strong {
+    font-size: 28px;
+  }
+
+  .sheet__head,
+  .sheet__body,
+  .sheet__foot {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .prow {
+    gap: 0;
+  }
+}
+
+/* ── QA-007 넓은 화면: 목록(좌) + 상세(우) 2단 ─────────── */
+@media (min-width: 1024px) {
+  .app {
+    max-width: 1120px;
+    padding-bottom: 40px;
+  }
+
+  .topbar {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  main#main {
+    padding-bottom: 24px;
+  }
+
+  .hero,
+  .filters,
+  .listhead,
+  #ddayStrip {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  /* 상세가 열리면 오른쪽에 패널 자리를 비워 두고, 목록은 왼쪽에 남깁니다. */
+  body.has-detail .app {
+    padding-right: 452px;
+  }
+
+  body.has-detail {
+    overflow-y: auto !important;
+  }
+
+  #detailSheet.is-open {
+    display: block;
+  }
+
+  #detailSheet .sheet__scrim {
+    display: none;
+  }
+
+  #detailSheet .sheet__panel {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    bottom: 24px;
+    width: 420px;
+    max-width: none;
+    max-height: none;
+    border-radius: 22px;
+    box-shadow: 0 18px 48px -20px rgba(25, 31, 40, 0.28);
+    transform: none;
+  }
+
+  #detailSheet.is-open .sheet__panel {
+    transform: none;
+  }
+
+  #detailSheet .grabber {
+    display: none;
+  }
+
+  .tabbar {
+    max-width: 1120px;
+  }
+
+  body.has-detail .tabbar {
+    padding-right: 452px;
+  }
+
+  .prow__main {
+    min-height: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet__panel {
+    transition: none;
+  }
+}

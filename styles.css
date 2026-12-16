@@ -326,3 +326,105 @@ body {
     animation: none !important;
   }
 }
+
+/* ── 1차 QA 반영 (2026-12-16) ─────────────────────────────────────────────
+   QA-004 터치 영역 44px · QA-005 대비/포커스 · QA-007 PC 카드형 그리드 */
+:root {
+  --muted: #5f6b76; /* 기존 #8B95A1(3.0:1) → 5.45:1 */
+  --faint: #6b7684;
+  --amber: #8a5a00;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #191f28;
+  outline-offset: 2px;
+  border-radius: 14px;
+}
+
+.open {
+  min-height: 44px;
+}
+
+.row {
+  min-height: 66px;
+}
+
+@media (min-width: 900px) {
+  .page {
+    max-width: 1080px;
+    padding-bottom: 48px;
+  }
+
+  .top {
+    padding: 56px 32px 28px;
+  }
+
+  .top__title {
+    font-size: 36px;
+  }
+
+  .open {
+    margin: 0 32px;
+    padding: 18px 20px;
+  }
+
+  .band {
+    margin-top: 32px;
+  }
+
+  .series {
+    padding: 28px 0 12px;
+  }
+
+  .series__head {
+    padding: 0 32px 10px;
+    font-size: 18px;
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 12px;
+    margin: 6px 0 0;
+    padding: 0 32px;
+  }
+
+  .list li {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  .list li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .row {
+    height: 100%;
+    padding: 18px 20px;
+    border-radius: 18px;
+  }
+
+  .row:hover,
+  .row:focus-visible {
+    background: #fafbfc;
+  }
+
+  .note,
+  .foot {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .note__body {
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 360px) {
+  .top__title {
+    font-size: 24px;
+  }
+}
