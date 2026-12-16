@@ -687,7 +687,7 @@
     if (!list.length) {
       box.innerHTML = '<li class="empty">조건에 맞는 지원이 없어요.<br />검색어를 지우거나 시기를 바꿔 보세요.</li>';
     } else {
-      box.innerHTML = list.map(rowHTML);
+      box.innerHTML = list.map(rowHTML).join('');
     }
     $('#listCount').textContent = list.length + '건';
     $('#listTitle').textContent =
