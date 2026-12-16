@@ -18,7 +18,6 @@
   'use strict';
 
   var CHECKLISTS = {
-<<<<<<< Updated upstream:aga/data/checklists.js
     '1': [
       {
         id: 'm01a',
@@ -26,10 +25,6 @@
         type: '점검',
         policyIds: ['parental_leave', 'birth_leave']
       },
-=======
-    1: [
-      { id: 'm01a', text: '새해 급여·바우처 금액(육아휴직 250만, 출산휴가 월 220만으로 인상) 확인', type: '점검', policyIds: ['parental_leave', 'birth_leave'] },
->>>>>>> Stashed changes:ibomcare/data/checklists.js
       { id: 'm01b', text: '3월 입소·입학 앞두고 보육료·유아학비 신청서 미리 내기', type: '신청', policyIds: ['childcare_fee'] },
       { id: 'm01c', text: '회사에 육아기 단축·10시 출근제 신청서 제출(개시 30일 전)', type: '신청', policyIds: ['work_reduction'] },
       { id: 'm01d', text: '아동수당 지급 연령·지역 추가지급 금액 확인', type: '점검', policyIds: ['child_allowance'] }
