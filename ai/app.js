@@ -692,6 +692,7 @@
 
     syncDetailSave(p);
     openSheet('detail');
+    track('view_policy', { policy_id: id });
   }
 
   function syncDetailSave(p) {
@@ -856,6 +857,11 @@
       .join('');
   }
 
+  /* ── 이용 통계 (window.neulpumTrack 은 ../analytics.js 가 만듭니다) ── */
+  function track(name, params) {
+    if (typeof window.neulpumTrack === 'function') window.neulpumTrack(name, params);
+  }
+
   /* ── 공유 ─────────────────────────────── */
   function shareUrlFor(id) {
     var base = location.href.split('#')[0];
@@ -897,6 +903,7 @@
     var p = findPolicy(id);
     if (!p) return;
     var url = shareUrlFor(id) || p.officialUrl || '';
+    track('share_policy', { policy_id: id, method: navigator.share ? 'native' : 'copy' });
     var line = (p.highlights && p.highlights[0]) || p.summary || '';
     var text = p.name + (line ? ' · ' + line : '');
     var data = { title: (META.appName || '') + ' · ' + p.name, text: text };
@@ -935,6 +942,7 @@
   }
 
   function toggleSave(id) {
+    track(state.saved[id] ? 'unsave_policy' : 'save_policy', { policy_id: id });
     if (state.saved[id]) {
       delete state.saved[id];
       toast('관심에서 뺐어요');
@@ -994,6 +1002,7 @@
 
   /* ── 탭 ──────────────────────────────── */
   function switchTab(tab) {
+    track('view_tab', { tab: tab });
     state.tab = tab;
     $$('.tab').forEach(function (btn) {
       var on = btn.dataset.tab === tab;
