@@ -5,9 +5,9 @@
 빌드 도구도, 외부 CDN도 쓰지 않습니다. `file://`로 열어도 그대로 동작합니다.
 
 - 포털: `index.html` — 13종 전체가 열려 있고, 각 행이 해당 앱으로 이동합니다.
-- 배포: GitHub Pages (`gh-pages` 브랜치 루트, `main`과 같은 내용 유지) → <https://et993382-droid.github.io/care-app/>
+- 배포: **S3 + CloudFront** (운영) · GitHub Pages(`gh-pages`, 보조 · 네이티브 앱의 원격 JSON 기본 주소) — 방법은 아래 「배포」
   - 원본 JSON: <https://et993382-droid.github.io/care-app/remote-data/> · 네이티브 모노레포: `native/`
-  - 갱신: `main`에 push 한 뒤 `git push origin main:gh-pages` (Pages가 `gh-pages`에서 서빙)
+  - GitHub Pages: <https://et993382-droid.github.io/care-app/> · 갱신은 `main`에 push 한 뒤 `git push origin main:gh-pages`
 - 기준 분기: **2026 Q4** (마지막 검수 2026-12-15 · 다음 검수 2027-03-15 · 3개월 주기)
 
 ## 13종 전체 목록
@@ -59,6 +59,31 @@ care-app/
 - 파일 탐색기에서 `index.html`을 더블클릭 (`file://`에서도 동작, 외부 요청 없음)
 - 또는 `python3 -m http.server 8787` 후 `http://localhost:8787/`
 - 배포본: <https://et993382-droid.github.io/care-app/>
+
+## 배포
+
+### 운영: S3 + CloudFront
+정적 파일을 S3 버킷에 올리고 CloudFront가 서빙합니다. 올리기 전에 **`main`에 반영하고 로컬 폴더를 `main`과 같게** 맞춥니다(미커밋 변경이 그대로 올라갑니다).
+
+```powershell
+# 1) 올라갈 목록만 먼저 확인 (실제로는 올리지 않음)
+aws s3 sync <저장소 폴더> s3://<버킷이름> --dryrun --exclude ".git" --exclude ".git/*" --exclude "native/*" --exclude "docs/*" --exclude "qa/*" --exclude "tools/*" --exclude ".gitignore" --exclude ".nojekyll" --exclude "cloudfront-config.json" --exclude "*.md"
+
+# 2) 목록이 맞으면 --dryrun 을 빼고 같은 명령 실행
+# 3) CloudFront 캐시 무효화 (하지 않으면 예전 파일이 한동안 보입니다)
+aws cloudfront create-invalidation --distribution-id <배포ID> --paths "/*"
+```
+
+- **제외 항목의 이유**: `cloudfront-config.json`(배포 설정), `.git`(작업 폴더에서는 파일이라 `.git/*`로 안 걸립니다), `qa/`·`tools/`(점검 도구), `native/`·`docs/`·`*.md`(사이트에 불필요)는 공개 버킷에 올리지 않습니다.
+- `--delete`를 쓰지 않으므로 저장소에서 지운 파일은 버킷에 남습니다. 지워야 하면 버킷에서 직접 확인 후 삭제하세요.
+- 버킷 이름·배포 ID는 이 문서에 적지 않았습니다. 담당자에게 확인하세요(확인 필요).
+- 배포 후 `https://<서비스 주소>/aga/` 등을 강력 새로고침(Ctrl+Shift+R)해 반영을 확인합니다.
+
+### 보조: GitHub Pages
+`main`에 push 한 뒤 `git push origin main:gh-pages`. 네이티브 앱의 원격 JSON 기본 주소(`remote-data/`)가 이쪽입니다. 앱이 S3 쪽 `remote-data`를 읽어야 하는지는 확인이 필요합니다.
+
+### 이용 통계 (GA4)
+`analytics.js`의 `MEASUREMENT_ID` 한 곳에서 설정하며 수집 항목·확인 방법은 `docs/analytics.md`를 봅니다. 배포 주소가 달라지면 GA4 웹 스트림 주소도 맞춰 두세요.
 
 ## 앱 하나의 구성
 
