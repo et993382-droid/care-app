@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { View } from 'react-native';
-import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import type { AppData } from '../types';
 import { useNeulpumStore } from '../data/store';
 import { findPolicy } from '../engine/filter';
@@ -25,9 +25,11 @@ export interface NeulpumAppProps {
   /** 원격 JSON 위치 (없으면 번들 데이터만으로 동작) */
   remoteDataUrl?: string;
   autoSync?: boolean;
+  /** 포털로 돌아가는 콜백 (통합 앱에서만 사용) */
+  onBack?: () => void;
 }
 
-/** 세 앱이 공유하는 껍데기 — 늘품 네이티브 앱의 유일한 진입 컴포넌트입니다. */
+/** 늘품 네이티브 앱의 유일한 진입 컴포넌트입니다. */
 export function NeulpumApp(props: NeulpumAppProps) {
   return (
     <SafeAreaProvider>
@@ -36,10 +38,9 @@ export function NeulpumApp(props: NeulpumAppProps) {
   );
 }
 
-function NeulpumShell({ bundled, remoteDataUrl, autoSync }: NeulpumAppProps) {
+function NeulpumShell({ bundled, remoteDataUrl, autoSync, onBack }: NeulpumAppProps) {
   const fonts = useNeulpumFonts();
   const store = useNeulpumStore({ bundled, remoteDataUrl, autoSync });
-  const insets = useSafeAreaInsets();
   const [tab, setTab] = useState<TabKey>('home');
   const [detailId, setDetailId] = useState<string | null>(null);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -59,12 +60,13 @@ function NeulpumShell({ bundled, remoteDataUrl, autoSync }: NeulpumAppProps) {
   const detailPolicy = detailId ? findPolicy(data, detailId) || null : null;
 
   return (
-    <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.bg }}>
+    <SafeAreaView edges={['top', 'bottom']} style={{ flex: 1, backgroundColor: colors.bg }}>
       <StatusBar style="dark" />
       <Header
         data={data}
         regionText={regionShortText(data, profile)}
         onPressRegion={() => setProfileOpen(true)}
+        onBack={onBack}
       />
 
       <View style={{ flex: 1 }}>
@@ -76,7 +78,7 @@ function NeulpumShell({ bundled, remoteDataUrl, autoSync }: NeulpumAppProps) {
         {tab === 'info' ? <InfoTab store={store} onOpenProfile={() => setProfileOpen(true)} /> : null}
       </View>
 
-      <View style={{ paddingBottom: Math.max(insets.bottom - 2, 0) }}>
+      <View>
         <TabBar active={tab} onChange={setTab} />
       </View>
 

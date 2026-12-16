@@ -9,11 +9,13 @@ import { colors, layout } from './theme';
 export function Header({
   data,
   regionText,
-  onPressRegion
+  onPressRegion,
+  onBack,
 }: {
   data: AppData;
   regionText: string;
   onPressRegion: () => void;
+  onBack?: () => void;
 }) {
   const brand = data.brand || (data.wordmark || '').split('·').pop()?.trim() || '';
   return (
@@ -28,6 +30,12 @@ export function Header({
       }}
     >
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        {onBack ? (
+          <Pressable onPress={onBack} hitSlop={8} accessibilityRole="button" accessibilityLabel="포털로 돌아가기"
+            style={({ pressed }) => ({ opacity: pressed ? 0.55 : 1, marginRight: 8 })}>
+            <Glyph name="chevronDown" size={16} color={colors.sub} />
+          </Pressable>
+        ) : null}
         <AppText size={17} weight="bold" style={{ letterSpacing: -0.03 * 17 }}>
           늘품
         </AppText>
