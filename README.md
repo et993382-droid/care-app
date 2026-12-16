@@ -106,6 +106,17 @@ aws cloudfront create-invalidation --distribution-id <배포ID> --paths "/*"
 3. `data/quarterly.js`에 바뀐 항목과 사용자 알림 문구를 남깁니다.
 4. 금액·일정은 2026년 사업안내·공식 공고 기준이며, 신청 전 공식 페이지에서 지역 기준을 다시 확인하도록 안내합니다.
 
+## 검색 최적화 (SEO)
+
+13개 앱은 자바스크립트로 정책 목록을 그리기 때문에, JS를 실행하지 않는 검색로봇(네이버 서치어드바이저 Yeti 등)은 혜택명·금액을 읽지 못했습니다. 그래서 `data/policies.js`의 모든 정책을 정적 HTML로 미리 심어 둡니다.
+
+- `node scripts/prerender-seo.mjs` — 각 `{app}/index.html`의 `<head>`(title·description·canonical·OG·twitter)와 `#policyList` 안쪽 정적 목록, `styles.css` 끝의 전용 스타일, 루트 `sitemap.xml`·`robots.txt`를 다시 만듭니다. 분기 데이터를 고친 뒤 이 명령만 돌리면 됩니다.
+- `node scripts/prerender-seo.mjs --check` — 파일을 고치지 않고 생성 결과만 검증합니다(정책명·금액 키워드 누락, canonical·OG·사이트맵 URL 수).
+- 정적 목록은 화면에 두 번 나오지 않습니다. `app.js`는 본문 끝에서 동기로 실행되어 첫 화면이 그려지기 전에 `renderList()`가 `#policyList.innerHTML`을 통째로 교체합니다. 그래서 JS를 끈 브라우저·검색로봇만 정적 목록을 봅니다.
+- 배포 주소는 스크립트 상단 `BASE`(`https://d172syiy7pnzc5.cloudfront.net`)와 `LAST_MOD`로 관리합니다.
+- 사이트맵은 포털 + 13종 = 14개 URL입니다. 앱을 더하거나 빼면 `scripts/prerender-seo.mjs`의 `APPS` 목록을 고쳐 다시 생성하세요.
+- 점검: `python3 qa/tools/check_seo.py` (JS 끈 상태의 정적 노출, 중복 렌더링, 콘솔 에러, 모바일·PC 가로 스크롤, 메타 태그, 사이트맵·robots)
+
 ## 디자인 시스템 (v0.4)
 
 토스·당근식 초심플 플랫 UI. 순백 바탕 · 쿨뉴트럴 8px 구분띠 · 테두리 없는 행.
@@ -139,6 +150,19 @@ aws cloudfront create-invalidation --distribution-id <배포ID> --paths "/*"
 - 공식 링크 185개 실시간 확인: 404/410 0건, 봇 차단·시간 초과 13건은 공식 사이트 정책상 확인 필요(QA-002).
 
 자세한 실행 방법은 `qa/README.md`.
+
+## 검증 (2026-12-16 SEO 정적 프리렌더링 · 헤드리스 Chromium)
+
+`node scripts/prerender-seo.mjs --check` — 13개 앱 **정책 254개 전부**가 정적 HTML에 들어갔고(앱마다 18~25개 항목), 금액 키워드 누락 0건.
+
+`python3 qa/tools/check_seo.py` — **240개 점검 전부 통과**.
+
+- JS를 끈 상태(=검색로봇이 보는 원시 HTML)에서 13개 앱 모두 정책명·금액이 본문에 노출
+- JS를 켠 390×844·1440×900에서 정적 블록 0개·`.prow` 목록은 앱이 표시한 건수와 일치, 콘솔 에러 0건, 가로 스크롤 0px
+- 13개 앱 전부 title·description(60자 이상)·canonical·og:type/title/description/url/image·twitter:card, 태그 중복 없음
+- `sitemap.xml` 14개 URL(포털 + 13종, lastmod 2026-12-16), `robots.txt` Allow + Sitemap
+
+`python3 qa/e2e/run_e2e.py` — 11개 시나리오 **436개 점검 전부 통과**(정적 블록이 기존 UI·E2E를 깨지 않음).
 
 ### 이전 버전 기록
 

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://d172syiy7pnzc5.cloudfront.net/sitemap.xml
