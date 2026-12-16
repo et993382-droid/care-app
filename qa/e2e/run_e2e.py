@@ -511,6 +511,21 @@ def scenario_keyboard(s, target):
             page.keyboard.press('Tab')
             first = page.evaluate('document.activeElement.className')
             record('10. 키보드', f'{app}: Tab 첫 초점이 보임', bool(first), first)
+            aria = page.evaluate(
+                """() => {
+                    const tabs = [...document.querySelectorAll('.tab')];
+                    const sheet = document.querySelector('#detailSheet');
+                    const row = document.querySelector('.prow__main');
+                    return {
+                        tabs: tabs.length === 4 && tabs.every(t => t.getAttribute('role') === 'tab' && t.hasAttribute('aria-selected') && t.hasAttribute('aria-controls')),
+                        tablist: !!document.querySelector('[role="tablist"]'),
+                        dialog: sheet.getAttribute('role') === 'dialog' && sheet.getAttribute('aria-modal') === 'true',
+                        rowLabel: !!(row && row.getAttribute('aria-label')),
+                        skip: !!document.querySelector('.skip-link, main#main'),
+                    };
+                }"""
+            )
+            record('10. 키보드', f'{app}: 스크린리더용 role·aria-label', all(aria.values()), str(aria))
             outline = page.evaluate(
                 """() => {
                     const el = document.activeElement;
