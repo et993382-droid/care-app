@@ -89,21 +89,29 @@
       reviewedAt: '2026-12-15',
       title: '중증치매 산정특례 7% 시행, 연말정산·차년도 수가 준비',
       updates: [
+<<<<<<< Updated upstream:hyo/data/quarterly.js
         {
           text: '2026년 12월 1일 진료분부터 중증치매 산정특례 본인부담률 10%→7% 인하 반영(2028년 상반기 5% 예정)',
           policyIds: ['dementia_hospital']
         },
+=======
+        { text: '2026년 12월 1일 진료분부터 중증치매 산정특례 본인부담률 10%→7% 인하 반영(2028년 상반기 5% 예정)', policyIds: ['dementia_hospital'] },
+>>>>>>> Stashed changes:hyodocare/data/quarterly.js
         { text: '연말정산 장애인 추가공제 200만 원·65세 이상·장애인 의료비 한도 없음·장기요양 본인부담금 의료비 포함 정리', policyIds: ['tax_relief'] },
         { text: '치매안심센터 가족지원(가족교실 8회기·자조모임·돌봄부담분석 4종) 항목 보강', policyIds: ['dementia_family'] },
         { text: '2027년 기준중위소득(1인 2,736,042원)과 차년도 수가 개정 일정 예고', policyIds: ['ltc_home', 'dementia_med'] },
         { text: '노인장기요양 인정·갱신·이의신청 기한(90일·30일·180일) 표로 재정리', policyIds: ['ltc_renew'] }
       ],
       pushes: [
+<<<<<<< Updated upstream:hyo/data/quarterly.js
         {
           target: '치매 입원 가족',
           title: '중증치매 본인부담 7%로 내려갔어요',
           body: '12월 1일 진료분부터 적용돼요. 산정특례 등록이 안 됐다면 병원에 요청하세요.'
         },
+=======
+        { target: '치매 입원 가족', title: '중증치매 본인부담 7%로 내려갔어요', body: '12월 1일 진료분부터 적용돼요. 산정특례 등록이 안 됐다면 병원에 요청하세요.' },
+>>>>>>> Stashed changes:hyodocare/data/quarterly.js
         { target: '직장인 보호자', title: '장애인증명서 챙기셨나요?', body: '장애인 추가공제 200만 원은 증명서가 있어야 받을 수 있어요. 65세 이상 의료비는 증명서 없이도 한도가 없어요.' },
         { target: '등급 만료 예정', title: '내년 갱신 일정 미리 확인', body: '1등급은 갱신하면 5년, 2~4등급은 4년이에요. 만료일을 달력에 적어 두세요.' }
       ]

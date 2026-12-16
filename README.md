@@ -12,6 +12,7 @@
 
 ## 13종 전체 목록
 
+<<<<<<< Updated upstream
 | # | 이름 | 폴더 | 대상 | 정책 | 체크리스트 |
 |---|---|---|---|---|---|
 | 01 | 늘품보물 | `bomul/` | 장애아동 · 발달지원 | 25 | 48 |
@@ -28,6 +29,33 @@
 | 12 | 늘품청춘 | `cheongchun/` | 청년 취업 · 주거 · 금융 | 20 | 48 |
 | 13 | 늘품동행 | `donghaeng/` | 성인 장애인 · 보호자 · 돌봄가족 | 24 | 47 |
 | | **합계** | **13종** | | **254** | **657** |
+=======
+## 앱으로 출시하기
+
+각 앱 폴더는 설치형 웹앱(PWA)입니다(매니페스트·오프라인 캐시·아이콘·개인정보 처리방침 포함). 웹 배포, 홈 화면 설치, 스토어 등록 절차와 출시 전에 사람이 채워야 할 항목은 [`RELEASE.md`](RELEASE.md)에, 화면 디자인 기준은 [`DESIGN.md`](DESIGN.md)에 있습니다. 앱마다 `docs/VERIFICATION.md`에 2026-12-15 공식 자료 대조 결과(수정·‘확인 필요’ 항목)가 남아 있습니다.
+
+## 바로 열기
+
+이 저장소의 루트 `index.html`이 다섯 앱으로 들어가는 포털입니다.
+
+```bash
+# 저장소 루트에서
+python3 -m http.server 8080
+# → http://localhost:8080          (포털)
+# → http://localhost:8080/ibomcare/
+# → http://localhost:8080/dundeuncare/
+# → http://localhost:8080/hyodocare/
+# → http://localhost:8080/hopemedicare/
+# → http://localhost:8080/wooricare/
+```
+
+파일로 바로 열어도 됩니다: `ibomcare/index.html`, `dundeuncare/index.html`, `hyodocare/index.html`, `hopemedicare/index.html`, `wooricare/index.html`.
+
+### GitHub Pages
+
+Settings → Pages → Source: **Deploy from a branch** → Branch: `main` / `/ (root)` → Save.
+잠시 뒤 `https://<계정>.github.io/care-app/` 에서 포털이 열리고, 각 앱은 `/care-app/ibomcare/`, `/care-app/dundeuncare/`, `/care-app/hyodocare/`, `/care-app/hopemedicare/`, `/care-app/wooricare/` 로 접속됩니다.
+>>>>>>> Stashed changes
 
 ## 폴더 구조
 
@@ -56,9 +84,15 @@ care-app/
 
 ## 여는 방법
 
+<<<<<<< Updated upstream
 - 파일 탐색기에서 `index.html`을 더블클릭 (`file://`에서도 동작, 외부 요청 없음)
 - 또는 `python3 -m http.server 8787` 후 `http://localhost:8787/`
 - 배포본: <https://et993382-droid.github.io/care-app/>
+=======
+## 데이터·PWA 검증
+
+앱 폴더에서 `npm test`(= 데이터 검증 + PWA 검증). 개별 실행:
+>>>>>>> Stashed changes
 
 ## 배포
 

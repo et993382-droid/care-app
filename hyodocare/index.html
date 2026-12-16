@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fffdf9" />
+  <meta name="description" content="치매·장기요양 어르신을 돌보는 가족을 위한 시기별 정책 길잡이. 장기요양, 치매안심센터, 기초연금, 의료비·세제 혜택을 한 화면에서." />
+  <title>효도케어 — 치매·장기요양 시기별 정책 앱</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="효도케어" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <!-- 아이콘 스프라이트 (외부 CDN 없이 file://에서도 동작) -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3 4.6 13a4.9 4.9 0 0 1 7-6.9l.4.4.4-.4a4.9 4.9 0 0 1 7 6.9Z" /></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-6.1 6.5-11a6.5 6.5 0 1 0-13 0C5.5 14.9 12 21 12 21Z" /><circle cx="12" cy="10" r="2.4" /></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4Z" /><path d="M8 9h8M8 12.5h5" /></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h8M16 17h4" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="14" cy="17" r="2" /></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4Z" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4 10-10" /></symbol>
+    <symbol id="i-square-check" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="m8 12 3 3 5-6" /></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M7 10a5 5 0 0 1 10 0c0 4 1.5 5.5 2 6H5c.5-.5 2-2 2-6Z" /><path d="M10 19a2 2 0 0 0 4 0" /></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="m9 15 2.2-4.8L16 8l-2.2 4.8Z" /></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5" /><path d="M19 5 10 14" /><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" /></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3" /><path d="M8 3v4M16 3v4M4 10h16" /></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20c1.2-3.4 3.8-5 7-5s5.8 1.6 7 5" /></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7Z" /><path d="M14 3v4h4" /><path d="M10 12h5M10 16h5" /></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3.5 19h17Z" /><path d="M12 9.5v4M12 16.3v.4" /></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5.5M12 8.2v.4" /></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3.5h3l1.6 4-2 1.4a11 11 0 0 0 5.5 5.5l1.4-2 4 1.6v3A2.5 2.5 0 0 1 17 19.5C10.6 19.5 4.5 13.5 4.5 6A2.5 2.5 0 0 1 6 3.5Z" /></symbol>
+  </svg>
+
+  <div class="app">
+    <header class="appbar">
+      <div class="appbar__row">
+        <button type="button" class="brand" id="openConditionBtn" aria-label="어르신 상태와 지역 설정 열기">
+          <span class="brand__mark" aria-hidden="true">효</span>
+          <span class="brand__text">
+            <span class="brand__name">효도케어</span>
+            <span class="badge badge--quarter" id="quarterBadge">2026 Q4</span>
+          </span>
+        </button>
+        <div class="appbar__actions">
+          <button type="button" class="chip" id="openRegionBtn" aria-label="지역 선택">
+            <svg viewBox="0 0 24 24" class="icon icon--sm"><use href="#i-pin" /></svg>
+            <span id="headerRegion">동작구 · 서울공단</span>
+          </button>
+          <button type="button" class="iconbtn" id="openReportBtn" aria-label="지역 기준 제보하기" title="지역 기준 제보">
+            <svg viewBox="0 0 24 24" class="icon icon--sm"><use href="#i-message" /></svg>
+          </button>
+        </div>
+      </div>
+      <p class="appbar__meta">
+        <span id="reviewMeta">2026 Q4 검수 · 다음 검수 2027-03-15</span>
+        <button type="button" class="linkbtn" id="openReportListBtn">제보 내역</button>
+      </p>
+    </header>
+
+    <main class="main">
+      <!-- ① 로드맵 -->
+      <section class="view" id="view-roadmap" role="tabpanel" aria-labelledby="tab-roadmap">
+        <div class="profilecard" id="profileCard">
+          <div class="profilecard__head">
+            <div>
+              <p class="eyebrow">어르신 상태</p>
+              <p class="profilecard__value" id="profileSummary">만 나이를 입력하면 지금 챙길 것이 먼저 보여요</p>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm" id="editProfileBtn">설정</button>
+          </div>
+          <div class="banner" id="transitionBanner" aria-live="polite"></div>
+        </div>
+
+        <div class="summarybar" id="summaryBar" aria-live="polite"></div>
+
+        <div class="searchrow">
+          <div class="searchbox">
+            <svg viewBox="0 0 24 24" class="icon icon--sm" aria-hidden="true"><use href="#i-search" /></svg>
+            <input type="search" id="searchInput" placeholder="장기요양, 치매약제비, 복지용구…" aria-label="정책 검색" />
+          </div>
+          <button type="button" class="btn btn--outline btn--sm" id="openFilterBtn" aria-label="조건 필터 열기">
+            <svg viewBox="0 0 24 24" class="icon icon--sm"><use href="#i-filter" /></svg>
+            <span>조건</span>
+          </button>
+        </div>
+
+        <div class="pills" id="stagePills" role="tablist" aria-label="시기별 단계"></div>
+
+        <div class="countrow">
+          <p class="countrow__text">맞춤 정책 <strong id="policyCount">0</strong>건</p>
+          <button type="button" class="linkbtn" id="resetFiltersBtn">필터 초기화</button>
+        </div>
+
+        <div class="cards" id="policyGrid"></div>
+      </section>
+
+      <!-- ② 체크리스트 -->
+      <section class="view" id="view-checklist" role="tabpanel" aria-labelledby="tab-checklist" hidden>
+        <div class="panel">
+          <div class="panel__head">
+            <div>
+              <h2 class="panel__title">월별 돌봄 체크리스트</h2>
+              <p class="panel__sub" id="monthHint">이번 달에 놓치기 쉬운 갱신·서류 일정입니다.</p>
+            </div>
+            <div class="donut" id="monthDonut" aria-hidden="true">
+              <span id="monthProgressText">0%</span>
+            </div>
+          </div>
+          <div class="progress"><div class="progress__bar" id="monthProgressBar"></div></div>
+          <div class="monthgrid" id="monthTabs" role="tablist" aria-label="월 선택"></div>
+        </div>
+        <div class="stack" id="checklistList"></div>
+      </section>
+
+      <!-- ③ 분기 업데이트 -->
+      <section class="view" id="view-quarterly" role="tabpanel" aria-labelledby="tab-quarterly" hidden>
+        <div class="panel">
+          <div class="panel__head">
+            <div>
+              <h2 class="panel__title">3개월 주기 갱신 내역</h2>
+              <p class="panel__sub">분기마다 바뀐 수가·기준과 가족에게 보낼 알림 문구입니다.</p>
+            </div>
+          </div>
+          <div class="quartergrid" id="quarterTabs" role="tablist" aria-label="분기 선택"></div>
+          <p class="panel__foot" id="quarterMeta"></p>
+        </div>
+        <div class="stack" id="quarterDetail"></div>
+      </section>
+
+      <!-- ④ 관심정책 -->
+      <section class="view" id="view-saved" role="tabpanel" aria-labelledby="tab-saved" hidden>
+        <div class="panel panel--row">
+          <div>
+            <h2 class="panel__title">관심 정책</h2>
+            <p class="panel__sub" id="savedSub">진행 상태와 메모를 남겨 두면 다음 상담 때 그대로 쓸 수 있어요.</p>
+          </div>
+          <button type="button" class="linkbtn linkbtn--danger" id="clearSavedBtn">비우기</button>
+        </div>
+        <div class="stack" id="savedList"></div>
+      </section>
+      <footer class="appfoot">
+        <p>정보 제공용 길잡이이며 정부·공공기관이 운영하는 서비스가 아닙니다. 신청 자격과 금액은 관할 기관에서 확인하세요.</p>
+        <p><a href="privacy.html">개인정보 처리방침</a></p>
+      </footer>
+    </main>
+
+    <nav class="tabbar" role="tablist" aria-label="주요 메뉴">
+      <button type="button" class="tabbar__btn is-active" id="tab-roadmap" role="tab" aria-selected="true" data-tab="roadmap">
+        <svg viewBox="0 0 24 24" class="icon"><use href="#i-compass" /></svg>
+        <span>로드맵</span>
+      </button>
+      <button type="button" class="tabbar__btn" id="tab-checklist" role="tab" aria-selected="false" data-tab="checklist">
+        <svg viewBox="0 0 24 24" class="icon"><use href="#i-square-check" /></svg>
+        <span>체크리스트</span>
+        <span class="tabbar__badge" id="checklistBadge" hidden></span>
+      </button>
+      <button type="button" class="tabbar__btn" id="tab-quarterly" role="tab" aria-selected="false" data-tab="quarterly">
+        <svg viewBox="0 0 24 24" class="icon"><use href="#i-bell" /></svg>
+        <span>분기알림</span>
+      </button>
+      <button type="button" class="tabbar__btn" id="tab-saved" role="tab" aria-selected="false" data-tab="saved">
+        <svg viewBox="0 0 24 24" class="icon"><use href="#i-bookmark" /></svg>
+        <span>관심정책</span>
+        <span class="tabbar__badge" id="savedBadge" hidden>0</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 조건 설정 시트 -->
+  <div class="sheet" id="sheetCondition" role="dialog" aria-modal="true" aria-labelledby="sheetConditionTitle" hidden>
+    <div class="sheet__panel">
+      <div class="sheet__grip" aria-hidden="true"></div>
+      <div class="sheet__head">
+        <h2 class="sheet__title" id="sheetConditionTitle">어르신 상태 &amp; 지역</h2>
+        <button type="button" class="iconbtn" data-close="sheetCondition" aria-label="닫기">
+          <svg viewBox="0 0 24 24" class="icon icon--sm"><use href="#i-x" /></svg>
+        </button>
+      </div>
+      <div class="sheet__body">
+        <div class="field">
+          <label class="field__label" for="ageInput">어르신 만 나이</label>
+          <div class="field__row">
+            <input type="number" id="ageInput" min="0" max="120" inputmode="numeric" placeholder="예: 68" aria-describedby="ageHelp" />
+            <span class="field__unit">세</span>
+            <button type="button" class="btn btn--ghost btn--sm" id="clearAgeBtn">지우기</button>
+          </div>
+          <p class="field__help" id="ageHelp">입력하면 만 60세·만 65세 전환 포인트와 예상 한도를 알려 드려요.</p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="gradeSelect">장기요양등급</label>
+          <select id="gradeSelect"></select>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="incomeSelect">소득·감경 기준</label>
+          <select id="incomeSelect"></select>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="welfareSelect">치매안심센터·지자체</label>
+          <select id="welfareSelect"></select>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="nhisSelect">건강보험공단 권역</label>
+          <select id="nhisSelect"></select>
+        </div>
+
+        <p class="notice notice--muted" id="conditionHint"></p>
+      </div>
+      <div class="sheet__foot">
+        <button type="button" class="btn btn--ghost" data-close="sheetCondition">닫기</button>
+        <button type="button" class="btn btn--primary" id="applyConditionBtn">적용하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 정책 상세 시트 -->
+  <div class="sheet" id="sheetDetail" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+    <div class="sheet__panel sheet__panel--tall">
+      <div class="sheet__head sheet__head--sticky">
+        <div>
+          <p class="chip chip--static" id="detailTiming"></p>
+          <h2 class="sheet__title" id="detailTitle"></h2>
+        </div>
+        <button type="button" class="iconbtn" data-close="sheetDetail" aria-label="닫기">
+          <svg viewBox="0 0 24 24" class="icon icon--sm"><use href="#i-x" /></svg>
+        </button>
+      </div>
+      <div class="sheet__body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- 제보 시트 -->
+  <div class="sheet" id="sheetReport" role="dialog" aria-modal="true" aria-labelledby="sheetReportTitle" hidden>
+    <div class="sheet__panel">
+      <div class="sheet__head">
+        <h2 class="sheet__title" id="sheetReportTitle">지역 기준 제보</h2>
+        <button type="button" class="iconbtn" data-close="sheetReport" aria-label="닫기">
+          <svg viewBox="0 0 24 24" class="icon icon--sm"><use href="#i-x" /></svg>
+        </button>
+      </div>
+      <form class="sheet__body" id="reportForm">
+        <div class="field">
+          <label class="field__label" for="reportRegion">지역·센터명</label>
+          <input type="text" id="reportRegion" required maxlength="60" placeholder="예: 서울 동작구 치매안심센터" />
+        </div>
+        <div class="field">
+          <label class="field__label" for="reportPolicy">정책명</label>
+          <input type="text" id="reportPolicy" required maxlength="60" placeholder="예: 치매치료관리비" />
+        </div>
+        <div class="field">
+          <label class="field__label" for="reportBody">달라진 내용</label>
+          <textarea id="reportBody" required rows="3" maxlength="400" placeholder="예: 소득 기준이 140%로 바뀌었고, 2인 가구는 587만 원입니다."></textarea>
+        </div>
+        <p class="notice">제보는 이 기기에만 저장됩니다. 다음 분기 검수 때 목록을 확인해 반영합니다.</p>
+        <div class="sheet__footsheet">
+          <button type="button" class="btn btn--ghost" data-close="sheetReport">취소</button>
+          <button type="submit" class="btn btn--primary">제보 접수</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 제보 내역 시트 -->
+  <div class="sheet" id="sheetReportList" role="dialog" aria-modal="true" aria-labelledby="sheetReportListTitle" hidden>
+    <div class="sheet__panel">
+      <div class="sheet__head">
+        <h2 class="sheet__title" id="sheetReportListTitle">제보 내역</h2>
+        <button type="button" class="iconbtn" data-close="sheetReportList" aria-label="닫기">
+          <svg viewBox="0 0 24 24" class="icon icon--sm"><use href="#i-x" /></svg>
+        </button>
+      </div>
+      <div class="sheet__body">
+        <p class="notice" id="reportListHint"></p>
+        <div class="stack" id="reportList"></div>
+      </div>
+      <div class="sheet__foot">
+        <button type="button" class="btn btn--ghost" id="clearReportsBtn">내역 지우기</button>
+        <button type="button" class="btn btn--primary" data-close="sheetReportList">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/meta.js"></script>
+  <script src="data/policies.js"></script>
+  <script src="data/checklists.js"></script>
+  <script src="data/quarterly.js"></script>
+  <script src="src/app.js"></script>
+  <script src="src/pwa.js"></script>
+</body>
+</html>

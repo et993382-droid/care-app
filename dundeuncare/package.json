@@ -1,0 +1,19 @@
+{
+  "name": "dundeuncare",
+  "version": "2026.4.0",
+  "private": true,
+  "description": "발달장애 부모를 위한 시기별 정책·서류·일정 안내 웹앱 (정적 HTML, 빌드 없음)",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node tests/validate-data.mjs && node tests/validate-pwa.mjs",
+    "serve": "python3 -m http.server 8080"
+  },
+  "keywords": [
+    "발달장애",
+    "장애아동",
+    "복지정책",
+    "바우처",
+    "특수교육"
+  ],
+  "license": "UNLICENSED"
+}
