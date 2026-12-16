@@ -1987,6 +1987,60 @@ summary:focus-visible {
 }
 
 /* ── QA-007 넓은 화면: 목록(좌) + 상세(우) 2단 ─────────── */
+@media (min-width: 768px) {
+  .app {
+    max-width: 100%;
+    padding-bottom: 40px;
+  }
+
+  /* 태블릿(768~1023)에서도 상세를 옆 패널로 붙입니다. */
+  body.has-detail .app {
+    padding-right: min(360px, 46vw);
+  }
+
+  body.has-detail {
+    overflow-y: auto !important;
+  }
+
+  #detailSheet.is-open {
+    display: block;
+  }
+
+  #detailSheet .sheet__scrim {
+    display: none;
+  }
+
+  #detailSheet .sheet__panel {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    bottom: 16px;
+    width: min(340px, 44vw);
+    max-width: none;
+    max-height: none;
+    border-radius: 22px;
+    box-shadow: 0 18px 48px -20px rgba(25, 31, 40, 0.28);
+    transform: none;
+  }
+
+  #detailSheet.is-open .sheet__panel {
+    transform: none;
+  }
+
+  #detailSheet .grabber {
+    display: none;
+  }
+
+  /* 탭 막대가 상세 패널을 가리지 않게 목록 폭에 맞춥니다. */
+  .tabbar {
+    max-width: 100%;
+  }
+
+  body.has-detail .tabbar {
+    padding-right: min(360px, 46vw);
+  }
+}
+
 @media (min-width: 1024px) {
   .app {
     max-width: 1120px;

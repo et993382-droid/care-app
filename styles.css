@@ -351,7 +351,7 @@ button:focus-visible,
   min-height: 66px;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 700px) {
   .page {
     max-width: 1080px;
     padding-bottom: 48px;
