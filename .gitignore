@@ -12,3 +12,4 @@ node_modules/
 
 # 검증 스크린샷 (tools/)
 tools/*.png
+__pycache__/
