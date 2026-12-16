@@ -17,7 +17,7 @@
 
   var CHECKLISTS = {
     1: [
-      { id: 'd1-1', text: '장애인연금 소득·재산 변동 있으면 신고 (매월 20일 지급)', type: '신청' },
+      { id: 'd1-1', text: '장애인연금·장애수당 소득·재산 변동 있으면 신고 (매월 20일 지급)', type: '신청', policyIds: ['disability_pension', 'disability_allowance'] },
       { id: 'd1-2', text: '4분기분 장애인 고용장려금 신청 (사업주, 월·분기·연 단위 신청 가능)', type: '신청', policyIds: ['employment_incentive'] },
       { id: 'd1-3', text: '올해 활동지원 이용계획(시간·활동지원사) 확인하고 조정 요청', type: '점검', policyIds: ['activity_support'] },
       { id: 'd1-4', text: '통신·전기·도시가스 감면이 계속 적용되는지 고지서로 확인', type: '점검', policyIds: ['telecom_discount', 'utility_discount'] }
@@ -37,7 +37,7 @@
     4: [
       { id: 'd4-1', text: '활동지원 본인부담 상한(월 216,200원) 초과 청구 없는지 확인', type: '점검', policyIds: ['activity_support'] },
       { id: 'd4-2', text: '장애인 건강주치의 등록·방문진료 상담', type: '신청', policyIds: ['health_doctor'] },
-      { id: 'd4-3', text: '고속도로 통행료 감면 등록(하이패스 지문 인증)', type: '신청', policyIds: ['highway_discount'] },
+      { id: 'd4-3', text: '고속도로 통행료·철도 운임 감면 등록(하이패스 지문 인증, 코레일 감면 권종)', type: '신청', policyIds: ['highway_discount', 'rail_discount'] },
       { id: 'd4-4', text: '자립자금 대여 계획 세우기(차량 개조·창업·주거)', type: '점검', policyIds: ['self_reliance_fund'] }
     ],
     5: [
@@ -55,7 +55,7 @@
       { id: 'd7-1', text: '건강주치의 방문진료·방문재활 이용 상담 (방문재활은 12.1. 시범 도입, 지체·뇌병변 중증)', type: '신청', policyIds: ['health_doctor'] },
       { id: 'd7-2', text: '여름철 전기요금 감면 상향(6~8월 2만 원) 적용 확인', type: '점검', policyIds: ['utility_discount'] },
       { id: 'd7-3', text: '방학 기간 주간활동·돌봄 시간 조정', type: '점검', policyIds: ['daytime_activity'] },
-      { id: 'd7-4', text: '긴급 상황 대비 발달장애인 긴급돌봄 예약 절차 숙지', type: '점검', policyIds: ['developmental_emergency'] }
+      { id: 'd7-4', text: '긴급 상황 대비 발달장애인 긴급돌봄·사회서비스원 긴급돌봄 예약 절차 숙지', type: '점검', policyIds: ['developmental_emergency', 'emergency_care_service'] }
     ],
     8: [
       { id: 'd8-1', text: '하반기 활동지원 추가 신청·변경 신청', type: '신청', policyIds: ['activity_support'] },

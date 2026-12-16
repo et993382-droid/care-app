@@ -19,6 +19,22 @@
 
   var QUARTERS = [
     {
+      quarter: '2026 Q1',
+      label: '2026년 1분기',
+      status: 'past',
+      reviewedAt: '2026-03-16',
+      title: '1분기 — 새해 학자금·평생교육이용권 접수 시작',
+      updates: [
+        { text: '2026학년도 1학기 국가장학금 2차 신청(2.3.~3.17.)과 학자금 지원구간 확정 일정 반영', policyIds: ['scholarship1'] },
+        { text: '평생교육이용권 2026년 35만 원(일반 8.5만·장애인 1.2만·노인 0.8만·AI디지털 1만 명), 3.9. 접수 시작 반영', policyIds: ['lifelong_voucher'] },
+        { text: '2026년 국민내일배움카드 지원한도 300만 원(추가 200만 원, 상한 500만 원) 기준 확인', policyIds: ['naeil_card'] },
+        { text: '1분기 평생학습관·문해교실 모집 일정과 사용기관 검색 방법 안내', policyIds: ['local_lifelong', 'adult_literacy'] }
+      ],
+      pushes: [
+        { target: '전체', title: '2026년 배움 지원, 3월에 평생교육이용권부터 챙기세요', body: '35만 원 이용권은 3월 9일부터 접수해요. 국가장학금 1학기 2차는 3월 17일 마감이에요.' }
+      ]
+    },
+    {
       quarter: '2026 Q2',
       label: '2026년 2분기',
       status: 'past',

@@ -17,6 +17,22 @@
 
   var QUARTERS = [
     {
+      quarter: '2026 Q1',
+      label: '2026년 1분기',
+      status: 'past',
+      reviewedAt: '2026-03-16',
+      title: '1분기 — 구직촉진수당 인상과 청년월세·서울 청년수당 접수',
+      updates: [
+        { text: '국민취업지원제도 구직촉진수당이 월 50만 원에서 60만 원으로 인상(2026.1.1.)된 내용 반영', policyIds: ['kua_1'] },
+        { text: '청년월세 2026년 신청(3.30.~5.29.) 일정과 월 20만 원·24회 지급 기준 반영', policyIds: ['youth_rent'] },
+        { text: '서울 청년수당 1차 신청(3.6.~3.13.) 일정 반영', policyIds: ['seoul_allowance'] },
+        { text: '2026년 기준중위소득(1인 256만 4,238원) 적용으로 소득 요건 문구 갱신', policyIds: ['youth_tomorrow_account', 'youth_rent'] }
+      ],
+      pushes: [
+        { target: '서울 청년', title: '서울 청년수당 1차, 3월 6일부터예요', body: '3월 13일 마감이라 서류를 미리 준비하세요. 재학·휴학생은 대상이 아니에요.' }
+      ]
+    },
+    {
       quarter: '2026 Q2',
       label: '2026년 2분기',
       status: 'past',
@@ -57,7 +73,8 @@
         { text: '청년미래적금 2차 모집(10.7.~10.16.)·계좌개설(11.16.~11.27.) 반영', policyIds: ['youth_future_saving'] },
         { text: '청년 주택드림 청약통장 소득요건 완화(2026.11.30.부터 연 7,000만 원) 반영', policyIds: ['housing_dream_account'] },
         { text: '청년 전세임대 1순위 수시 접수 마감(12.31. 18시) 안내', policyIds: ['youth_jeonse_rental'] },
-        { text: '2027년 청년문화예술패스 19~34세 확대 추진(국회 논의 중, 확정 아님) 표시', policyIds: ['culture_pass'] }
+        { text: '2027년 청년문화예술패스 19~34세 확대 추진(국회 논의 중, 확정 아님) 표시', policyIds: ['culture_pass'] },
+        { text: '반값 모두의카드(정액형 기준금액 50% 인하)가 2026년 9월 이용분으로 종료되고 10월 이용분부터 기준금액이 원래대로 돌아간 점, 시차시간 30%p 혜택은 12월 31일 이용분까지인 점 반영', policyIds: ['kpass'] }
       ],
       pushes: [
         { target: '19~20세', title: '문화예술패스 잔액, 12월 31일에 사라져요', body: '공연·영화·도서 예매로 남은 금액을 쓰세요.' },

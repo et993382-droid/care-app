@@ -1,5 +1,5 @@
 /**
- * 늘품배움 — 월별 체크리스트 (40개)
+ * 늘품배움 — 월별 체크리스트 (41개)
  * 각 항목: { id, text, type: '신청'|'서류'|'점검'|'업데이트', policyIds: [] }
  * policyIds는 data/policies.js의 id와 일치해야 합니다(테스트로 검증).
  */
@@ -22,7 +22,7 @@
       { id: 'm1-1', text: '2026년 기준중위소득(4인 649만 4,738원)으로 내 학자금 지원구간이 바뀌었는지 확인', type: '점검', policyIds: ['scholarship1'] },
       { id: 'm1-2', text: '국민내일배움카드 발급·잔액 확인하고 올해 들을 훈련 과정 1~2개 정하기', type: '신청', policyIds: ['naeil_card'] },
       { id: 'm1-3', text: '연말정산 교육비 공제 자료(학원비·대학원비·교재비) 정리해 회사에 제출', type: '서류', policyIds: ['credit_bank'] },
-      { id: 'm1-4', text: '거주지 평생학습관 1분기 강좌 접수일 확인 (인기 강좌는 당일 마감)', type: '신청', policyIds: ['local_lifelong'] }
+      { id: 'm1-4', text: '거주지 평생학습관 1분기 강좌 접수일 확인 (인기 강좌는 당일 마감, 문해교실은 별도 모집)', type: '신청', policyIds: ['local_lifelong', 'adult_literacy'] }
     ],
     2: [
       { id: 'm2-1', text: '올해 1회 검정고시 원서접수 (2.9.~2.13. 예시) — 사진 2장·최종학력 증명서 준비', type: '서류', policyIds: ['ged'] },
@@ -33,7 +33,7 @@
     3: [
       { id: 'm3-1', text: '평생교육이용권 신청 (시·도별 3월 접수, 장애인 이용권은 정부24)', type: '신청', policyIds: ['lifelong_voucher'] },
       { id: 'm3-2', text: '국가근로장학금 학기 배정 확인 — 근로지·시간표 정하기', type: '점검', policyIds: ['work_scholarship'] },
-      { id: 'm3-3', text: 'K-디지털 트레이닝 상반기 과정 지원 (AI 캠퍼스 포함)', type: '신청', policyIds: ['kdt'] },
+      { id: 'm3-3', text: 'K-디지털 트레이닝·국가기간·전략산업직종훈련 상반기 과정 지원 (고용24에서 직종 확인)', type: '신청', policyIds: ['kdt', 'national_training'] },
       { id: 'm3-4', text: '새일센터 봄 직업교육훈련 접수 (과정마다 2주 안팎)', type: '신청', policyIds: ['saeil'] }
     ],
     4: [

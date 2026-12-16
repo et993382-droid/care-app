@@ -18,8 +18,17 @@
 })(typeof globalThis !== 'undefined' ? globalThis : typeof window !== 'undefined' ? window : null, function () {
   'use strict';
 
-  // 보훈병원 6곳·지방보훈청 권역 기준
+  // 보훈병원 6곳·지방보훈청 권역 기준 (2026.7.1. 전남광주통합특별시 출범 반영)
   var REGIONS = [
+    {
+      id: 'national',
+      label: '전국 공통',
+      short: '전국 공통',
+      office: '보훈상담센터 1577-0606',
+      hospital: '보훈병원 6곳(서울 중앙·부산·대구·광주·대전·인천)',
+      center: '전국 제대군인지원센터 1666-9279',
+      note: '권역을 고르면 관할 보훈청과 가장 가까운 보훈병원을 알려 드려요.'
+    },
     {
       id: 'seoul',
       label: '서울',
@@ -34,14 +43,14 @@
       label: '경기·인천',
       short: '경기·인천',
       office: '인천보훈지청·경기북부보훈지청·수원보훈지청',
-      hospital: '인천보훈병원',
+      hospital: '인천보훈병원 (경기 북부는 중앙보훈병원도 가까워요)',
       center: '인천·경기남부·경기북부 제대군인지원센터',
-      note: '경기 남부는 수원, 북부는 의정부 보훈지청 관할이에요.'
+      note: '경기 남부는 수원, 북부는 의정부 보훈지청 관할이에요. 의정부·고양·파주 등 경기 북부는 인천보훈병원보다 중앙보훈병원(서울 강동)이 가까운 경우가 많으니 진료 전에 거리를 확인하세요.'
     },
     {
       id: 'busan',
       label: '부산·울산·경남',
-      short: '부산·경남',
+      short: '부산·울산·경남',
       office: '부산지방보훈청·울산보훈지청·창원보훈지청',
       hospital: '부산보훈병원',
       center: '부산·경남 제대군인지원센터',
@@ -58,17 +67,17 @@
     },
     {
       id: 'gwangju',
-      label: '광주·전남·전북',
-      short: '광주·전라',
+      label: '전남광주·전북',
+      short: '전남광주·전북',
       office: '광주지방보훈청·전남동부보훈지청·전북동부보훈지청',
       hospital: '광주보훈병원',
       center: '광주제대군인지원센터',
-      note: '전북은 전북동부보훈지청(전주)에서 등록·대부 업무를 봐요.'
+      note: '광주·전남은 2026.7.1. 전남광주통합특별시로 통합됐어요. 보훈 사무는 광주지방보훈청과 전남동부보훈지청이 맡고, 전북은 전북동부보훈지청(전주)에서 등록·대부 업무를 봐요.'
     },
     {
       id: 'daejeon',
       label: '대전·세종·충청',
-      short: '대전·충청',
+      short: '대전·세종·충청',
       office: '대전지방보훈청·충북북부보훈지청·충남서부보훈지청',
       hospital: '대전보훈병원',
       center: '대전제대군인지원센터',
@@ -198,7 +207,7 @@
           key: 'region',
           type: 'select',
           label: '사는 곳 (권역)',
-          def: 'seoul',
+          def: 'national',
           metaKey: 'regions'
         }
       ],
@@ -227,6 +236,7 @@
       },
       local: function (p, prof) {
         var region = regionOf(prof.region);
+        if (region.id === 'national') return '전국 공통: ' + region.office + ' · ' + region.hospital + '. ' + region.note;
         if (p.group === 'merit') {
           return '관할 보훈청 ' + region.office + ' · 보훈 의료 ' + region.hospital + '. ' + region.note;
         }

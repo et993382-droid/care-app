@@ -690,7 +690,7 @@
         id: 'm12-05',
         text: '2027 Q1 검수(3월 15일) 반영 여부 확인 — 바뀐 기준은 제보로 알리기',
         type: '업데이트',
-        stages: ['all'],
+        stages: ['enlist', 'serving', 'discharged', 'merit'],
         policyIds: []
       },
       {

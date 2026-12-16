@@ -42,13 +42,46 @@
       { id: 'student', label: '학생' },
       { id: 'founder', label: '창업 준비' }
     ],
+    seriesNo: 12,
     regions: [
-      { id: 'seoul_dongjak', label: '서울 동작구', short: '동작구', scope: 'seoul' },
-      { id: 'seoul_gwanak', label: '서울 관악구', short: '관악구', scope: 'seoul' },
-      { id: 'seoul_seocho', label: '서울 서초구', short: '서초구', scope: 'seoul' },
-      { id: 'gyeonggi_suwon', label: '경기 수원시', short: '수원시', scope: 'gyeonggi' },
-      { id: 'other', label: '기타 시·군·구 (전국 공통)', short: '전국', scope: 'all' }
+      { id: 'national', label: '전국 공통', short: '전국 공통', scope: 'national' },
+      { id: 'seoul', label: '서울', short: '서울', scope: 'seoul' },
+      { id: 'busan', label: '부산', short: '부산', scope: 'all' },
+      { id: 'daegu', label: '대구', short: '대구', scope: 'all' },
+      { id: 'incheon', label: '인천', short: '인천', scope: 'all' },
+      { id: 'gwangju_jeonnam', label: '전남광주통합특별시', short: '전남광주', scope: 'all' },
+      { id: 'daejeon', label: '대전', short: '대전', scope: 'all' },
+      { id: 'ulsan', label: '울산', short: '울산', scope: 'all' },
+      { id: 'sejong', label: '세종', short: '세종', scope: 'all' },
+      { id: 'gyeonggi', label: '경기', short: '경기', scope: 'all' },
+      { id: 'gangwon', label: '강원', short: '강원', scope: 'all' },
+      { id: 'chungbuk', label: '충북', short: '충북', scope: 'all' },
+      { id: 'chungnam', label: '충남', short: '충남', scope: 'all' },
+      { id: 'jeonbuk', label: '전북', short: '전북', scope: 'all' },
+      { id: 'gyeongbuk', label: '경북', short: '경북', scope: 'all' },
+      { id: 'gyeongnam', label: '경남', short: '경남', scope: 'all' },
+      { id: 'jeju', label: '제주', short: '제주', scope: 'all' }
     ],
+    // 광역 청년센터·청년 플랫폼(중앙청년지원센터·온통청년 안내) — 사는 곳을 고르면 이 줄이 바뀝니다.
+    localCenters: {
+      seoul: ['서울광역청년센터', '02-6358-0607'],
+      busan: ['부산청년센터', '051-241-7865'],
+      daegu: ['대구광역시청년센터', '053-427-1934'],
+      incheon: ['인천광역시 청년지원센터 유유기지', '032-725-3062'],
+      daejeon: ['대전청년내일재단', '042-719-8470'],
+      ulsan: ['울산청년지원센터', '052-230-3435'],
+      sejong: ['세종청년센터', '1551-3242'],
+      gyeonggi: ['경기도미래세대재단', '031-247-4209']
+    },
+    regionGuides: {
+      national:
+        '전국 공통: 청년 사업은 온통청년(youthcenter.go.kr)에서 전국 정책과 17개 시·도 청년 플랫폼을 한 번에 볼 수 있어요. 청년월세·청년내일저축계좌·국민취업지원은 어느 지역에서나 같은 기준이에요.',
+      gwangju_jeonnam:
+        '전남광주: 2026.7.1. 통합특별시 출범으로 광주·전남 청년 사업이 전남광주 청년통합플랫폼에서 함께 안내돼요. 시·군 청년센터에서 지역 사업을 확인하세요.',
+      jeju: '제주: 제주 청년 플랫폼과 제주청년센터에서 지역 사업을 확인하세요. 청년월세·내일저축계좌 같은 국가 사업은 전국 공통이에요.'
+    },
+    regionOnlyNotice:
+      '서울 전용 사업(서울 청년수당·희망두배 청년통장)은 서울을 고르면 목록에 나오고, 지금 고른 지역에서는 빠져 있어요. 다른 지역은 거주 시·도의 청년수당·자산형성 사업(온통청년에서 확인)을 보세요.',
     incomeLevels: [
       { id: 'basic', label: '기초수급·차상위' },
       { id: 'median120', label: '기준중위 120% 이하' },
@@ -92,6 +125,23 @@
       storageHint: '제보는 이 기기에만 저장되며 분기 검수 때 반영됩니다.'
     }
   };
+
+  // 사는 곳을 고를 때마다 보여 줄 지역 대표 안내를 만듭니다.
+  META.regions.forEach(function (region) {
+    var fixed = META.regionGuides && META.regionGuides[region.id];
+    if (fixed) {
+      region.guide = fixed;
+      return;
+    }
+    var center = META.localCenters[region.id];
+    if (!center) {
+      region.guide =
+        region.short + ': 거주 시·도 청년 플랫폼(온통청년 youthcenter.go.kr에서 연결)과 시·군·구 청년센터에서 지역 청년 사업을 확인하세요.';
+      return;
+    }
+    region.guide =
+      region.short + ': ' + center[0] + '(' + center[1] + ')와 거주 시·군·구 청년센터에서 지역 청년 사업을 확인하세요. 청년월세·내일저축계좌 같은 국가 사업은 전국 공통이에요.';
+  });
 
   return { META: META };
 });

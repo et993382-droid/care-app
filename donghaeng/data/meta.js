@@ -31,6 +31,7 @@
     reviewCycleMonths: 3,
     ageRange: { min: 6, max: 79, hint: '당사자 나이로 넣어 주세요. 보호자라면 아래에서 보호자를 골라 주세요.' },
     stages: [
+      { id: 'job', label: '일자리' },
       { id: 'income', label: '소득·수당' },
       { id: 'care', label: '돌봄·활동' },
       { id: 'health', label: '건강·보조기기' },
@@ -41,13 +42,52 @@
       { id: 'self', label: '당사자' },
       { id: 'guardian', label: '보호자·가족' }
     ],
+    seriesNo: 13,
     regions: [
-      { id: 'seoul_dongjak', label: '서울 동작구', short: '동작구', scope: 'seoul' },
-      { id: 'seoul_gwanak', label: '서울 관악구', short: '관악구', scope: 'seoul' },
-      { id: 'seoul_seocho', label: '서울 서초구', short: '서초구', scope: 'seoul' },
-      { id: 'gyeonggi_suwon', label: '경기 수원시', short: '수원시', scope: 'gyeonggi' },
-      { id: 'other', label: '기타 시·군·구 (전국 공통)', short: '전국', scope: 'all' }
+      { id: 'national', label: '전국 공통', short: '전국 공통', scope: 'national' },
+      { id: 'seoul', label: '서울', short: '서울', scope: 'seoul' },
+      { id: 'busan', label: '부산', short: '부산', scope: 'all' },
+      { id: 'daegu', label: '대구', short: '대구', scope: 'all' },
+      { id: 'incheon', label: '인천', short: '인천', scope: 'all' },
+      { id: 'gwangju_jeonnam', label: '전남광주통합특별시', short: '전남광주', scope: 'all' },
+      { id: 'daejeon', label: '대전', short: '대전', scope: 'all' },
+      { id: 'ulsan', label: '울산', short: '울산', scope: 'all' },
+      { id: 'sejong', label: '세종', short: '세종', scope: 'all' },
+      { id: 'gyeonggi', label: '경기', short: '경기', scope: 'all' },
+      { id: 'gangwon', label: '강원', short: '강원', scope: 'all' },
+      { id: 'chungbuk', label: '충북', short: '충북', scope: 'all' },
+      { id: 'chungnam', label: '충남', short: '충남', scope: 'all' },
+      { id: 'jeonbuk', label: '전북', short: '전북', scope: 'all' },
+      { id: 'gyeongbuk', label: '경북', short: '경북', scope: 'all' },
+      { id: 'gyeongnam', label: '경남', short: '경남', scope: 'all' },
+      { id: 'jeju', label: '제주', short: '제주', scope: 'all' }
     ],
+    // 시·도 발달장애인지원센터(중앙장애아동·발달장애인지원센터 안내) — 사는 곳을 고르면 이 줄이 바뀝니다.
+    localCenters: {
+      seoul: ['서울특별시발달장애인지원센터', '02-2135-3635'],
+      busan: ['부산광역시발달장애인지원센터', '051-714-7360'],
+      daegu: ['대구광역시발달장애인지원센터', '053-719-0340'],
+      incheon: ['인천광역시발달장애인지원센터', '032-715-4363'],
+      daejeon: ['대전광역시발달장애인지원센터', '042-719-1085'],
+      ulsan: ['울산광역시발달장애인지원센터', '052-710-3154'],
+      sejong: ['세종특별자치시발달장애인지원센터', '044-414-9172'],
+      gyeonggi: ['경기도발달장애인지원센터', '031-548-1393'],
+      gangwon: ['강원특별자치도발달장애인지원센터', '033-817-2357'],
+      chungbuk: ['충청북도발달장애인지원센터', '043-716-2160'],
+      chungnam: ['충청남도발달장애인지원센터', '041-415-1215'],
+      jeonbuk: ['전북특별자치도발달장애인지원센터', '063-714-2610'],
+      gyeongbuk: ['경상북도발달장애인지원센터', '054-805-7310'],
+      gyeongnam: ['경상남도발달장애인지원센터', '055-716-2390'],
+      jeju: ['제주특별자치도발달장애인지원센터', '064-803-3714']
+    },
+    regionGuides: {
+      national:
+        '전국 공통: 중앙장애아동·발달장애인지원센터(1800-5921)와 권리구제 상담(1522-2882), 보건복지상담센터(129)에서 전국 서비스를 안내받을 수 있어요. 지역 서비스와 신청 창구는 사는 곳을 고르면 알려 드려요.',
+      gwangju_jeonnam:
+        '전남광주: 2026.7.1. 통합특별시 출범으로 광주 지역은 광주광역시발달장애인지원센터(062-714-3352), 전남 지역은 전라남도발달장애인지원센터(061-802-1062)가 맡아요. 통합 뒤 창구 변경은 시·도 안내를 확인하세요.'
+    },
+    regionOnlyNotice:
+      '서울 전용 사업(서울형 가족돌봄청년 자기돌봄비)은 서울을 고르면 목록에 나오고, 지금 고른 지역에서는 빠져 있어요. 다른 지역은 거주 시·도의 유사 사업과 발달장애인지원센터 안내를 확인하세요.',
     incomeLevels: [
       { id: 'basic', label: '기초수급·차상위' },
       { id: 'median120', label: '기준중위 120% 이하' },
@@ -97,6 +137,24 @@
       storageHint: '제보는 이 기기에만 저장되며 분기 검수 때 반영됩니다.'
     }
   };
+
+  // 사는 곳을 고를 때마다 보여 줄 지역 대표 안내를 만듭니다.
+  META.regions.forEach(function (region) {
+    var fixed = META.regionGuides && META.regionGuides[region.id];
+    if (fixed) {
+      region.guide = fixed;
+      return;
+    }
+    var center = META.localCenters[region.id];
+    if (!center) return;
+    region.guide =
+      region.short +
+      ': ' +
+      center[0] +
+      '(' +
+      center[1] +
+      ')에서 지역 서비스와 신청 창구를 확인하세요. 주민센터 신청 뒤 시·군·구 선정 절차는 전국 공통이에요.';
+  });
 
   return { META: META };
 });

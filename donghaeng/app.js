@@ -121,7 +121,7 @@
     for (var i = 0; i < list.length; i += 1) {
       if (list[i].id === id) return list[i];
     }
-    return { id: id, label: '전국', short: '전국', scope: 'all' };
+    return list.length ? list[0] : { id: 'national', label: '전국 공통', short: '전국 공통', scope: 'national' };
   }
 
   function regionShort() {
@@ -163,9 +163,17 @@
     return state.profile.age >= min && state.profile.age <= max;
   }
 
+  // 전국 공통을 고르면 지역 제한 없이 모두 보여 주고(서울 전용은 '서울 전용' 표시),
+  // 시·도를 고르면 그 지역 사업만 남깁니다.
   function regionFits(p) {
     if (!p.regionScope || p.regionScope === 'all') return true;
-    return p.regionScope === regionOf(state.profile.region).scope;
+    var scope = regionOf(state.profile.region).scope;
+    if (scope === 'national') return true;
+    return p.regionScope === scope;
+  }
+
+  function isSeoulOnly(p) {
+    return !!p.regionScope && p.regionScope !== 'all';
   }
 
   function matched(useQuery) {
@@ -391,6 +399,9 @@
     var l = look(p);
     var flagText = deadlineFlag(p);
     var flag = flagText ? '<span class="prow__flag">' + esc(flagText) + '</span>' : '';
+    if (isSeoulOnly(p) && regionOf(state.profile.region).scope !== 'seoul') {
+      flag += '<span class="prow__flag">서울 전용</span>';
+    }
     return (
       '<li class="prow">' +
       '<button type="button" class="prow__main" data-open="' +
@@ -917,6 +928,20 @@
   }
 
   /* ── 안내 ─────────────────────────────── */
+  // 사는 곳을 고를 때마다 그 지역 대표 창구와, 목록에서 빠지는 서울 전용 사업을 알려 줍니다.
+  function renderRegionGuide() {
+    var el = $('#regionGuideText');
+    if (!el) return;
+    var region = regionOf(state.profile.region);
+    var lines = [];
+    if (region.guide) lines.push(region.guide);
+    var hidden = POLICIES.filter(isSeoulOnly).length;
+    if (hidden && region.scope !== 'seoul' && region.scope !== 'national' && META.regionOnlyNotice) {
+      lines.push(META.regionOnlyNotice);
+    }
+    el.textContent = lines.join(' ');
+  }
+
   function renderGuide() {
     $('#lastReviewed').textContent = fmtDate(META.lastReviewedAt);
     $('#nextReview').textContent = fmtDate(META.nextReviewAt);
@@ -928,6 +953,8 @@
     text.push(state.profile.status === 'all' ? '상황 전체' : statusLabel(state.profile.status));
     text.push(regionShort());
     $('#profileSummaryText').textContent = text.join(' · ');
+
+    renderRegionGuide();
 
     $('#contactList').innerHTML = (META.contacts || [])
       .map(function (c) {
@@ -1282,8 +1309,11 @@
     Object.keys(state.saved).forEach(function (id) {
       if (!findPolicy(id)) delete state.saved[id];
     });
-    if (!regionOf(state.profile.region).id) {
-      state.profile.region = (META.regions && META.regions[0] && META.regions[0].id) || 'all';
+    var knownRegion = (META.regions || []).some(function (r) {
+      return r.id === state.profile.region;
+    });
+    if (!knownRegion) {
+      state.profile.region = (META.regions && META.regions[0] && META.regions[0].id) || 'national';
     }
 
     fillSelects();

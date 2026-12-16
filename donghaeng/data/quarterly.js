@@ -17,6 +17,22 @@
 
   var QUARTERS = [
     {
+      quarter: '2026 Q1',
+      label: '2026년 1분기',
+      status: 'past',
+      reviewedAt: '2026-03-16',
+      title: '1분기 — 2026년 장애인연금·활동지원 단가 적용',
+      updates: [
+        { text: '2026년 장애인연금 기초급여 349,700원, 부가급여 3만·8만·9만 원(최대 439,700원) 기준 반영', policyIds: ['disability_pension'] },
+        { text: '2026년 활동지원 시간당 단가 17,270원(야간·공휴일 25,900원), 본인부담 상한 216,200원 반영', policyIds: ['activity_support'] },
+        { text: '장애인 평생교육이용권(35만 원) 3월 접수와 장애인 고용장려금 2026년 단가 안내', policyIds: ['disability_lifelong', 'employment_incentive'] },
+        { text: '건강보험 보조기기 아동용 3종 급여 신설(2026.3.25. 시행) 안내', policyIds: ['device_insurance'] }
+      ],
+      pushes: [
+        { target: '당사자·보호자', title: '2026년 장애인연금·활동지원 금액이 바뀌었어요', body: '기초급여 34만 9,700원, 활동지원 시간당 17,270원이에요. 1월 급여명세서에서 확인하세요.' }
+      ]
+    },
+    {
       quarter: '2026 Q2',
       label: '2026년 2분기',
       status: 'past',

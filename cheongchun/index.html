@@ -21,7 +21,7 @@
           <span class="brand__name">늘품</span><span class="brand__sep">·</span><span class="brand__b">청춘</span>
         </a>
         <button type="button" class="region" id="regionBtn" aria-haspopup="dialog" aria-label="내 조건과 지역 설정">
-          <span id="regionBtnText">동작구</span>
+          <span id="regionBtnText">전국 공통</span>
           <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m6 9 6 6 6-6" />
           </svg>
@@ -64,7 +64,7 @@
 
           <div class="listhead">
             <h2 class="listhead__title" id="listTitle">지금 챙길 혜택</h2>
-            <p class="listhead__count" id="listCount">0건</p>
+            <p class="listhead__count" id="listCount">20건</p>
           </div>
 
           <ul class="list" id="policyList"></ul>
@@ -122,6 +122,11 @@
               정부 사업안내와 공식 공고가 바뀌면 금액·일정이 달라져요. 늘품청춘은 3개월마다 다시 확인해
               문구를 고칩니다.
             </p>
+          </div>
+
+          <div class="sect">
+            <p class="sect__label">지역 안내</p>
+            <p class="sect__text" id="regionGuideText">사는 곳을 고르면 그 지역 대표 창구를 알려 드려요.</p>
           </div>
 
           <div class="sect">
@@ -208,7 +213,7 @@
           </div>
 
           <div class="field">
-            <label class="field__label" for="regionSelect">사는 곳 (시·군·구)</label>
+            <label class="field__label" for="regionSelect">사는 곳 (시·도)</label>
             <select id="regionSelect" class="select"></select>
           </div>
         </div>

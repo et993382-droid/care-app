@@ -1383,6 +1383,15 @@
       if (!findPolicy(id)) delete state.saved[id];
     });
 
+    // 이전 버전에서 저장한 지역 id가 선택지에 없으면 기본 지역으로 되돌립니다.
+    if (CFG.regionKey) {
+      var regionList = (CFG.regionOptions ? CFG.regionOptions() : META.regions) || [];
+      var knownRegion = regionList.some(function (r) {
+        return r.id === state.profile[CFG.regionKey];
+      });
+      if (!knownRegion) state.profile[CFG.regionKey] = defaultProfile()[CFG.regionKey];
+    }
+
     renderProfileFields();
     syncProfileForm();
     bind();
