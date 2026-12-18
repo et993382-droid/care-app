@@ -1215,11 +1215,21 @@
   }
 
   /* ── 시트 열고 닫기 ───────────────────── */
+  // 안드로이드 뒤로가기(popstate)로 페이지를 떠나지 않고 시트만 닫히도록
+  // 시트를 열 때 히스토리 엔트리를 1개 쌓고, UI로 닫을 때 그 엔트리를 되돌립니다.
+  var openedSheets = {};
+  var sheetHistoryBack = false; // UI에서 닫으며 부른 history.back()의 popstate를 구분합니다.
+
+  function sheetHistoryKind() {
+    return window.history.state && window.history.state.neulpumSheet;
+  }
+
   function openSheet(name) {
     var sheet = name === 'detail' ? $('#detailSheet') : $('#profileSheet');
     if (!sheet) return;
     lastFocus = document.activeElement;
     sheet.hidden = false;
+    openedSheets[name] = true;
     // 넓은 화면에서는 상세를 오른쪽 패널로 붙입니다(QA-007).
     if (name === 'detail') document.body.classList.add('has-detail');
     document.body.style.overflow = 'hidden';
@@ -1231,11 +1241,17 @@
       panel.setAttribute('tabindex', '-1');
       panel.focus({ preventScroll: true });
     }
+    // 시트가 닫혀 있을 때만 엔트리를 새로 쌓고, 시트 전환 때는 중복으로 쌓지 않습니다.
+    try {
+      if (sheetHistoryKind()) window.history.replaceState({ neulpumSheet: name }, '', location.href);
+      else window.history.pushState({ neulpumSheet: name }, '', location.href);
+    } catch (e) {}
   }
 
-  function closeSheet(name) {
+  function closeSheet(name, fromHistory) {
     var sheet = name === 'detail' ? $('#detailSheet') : $('#profileSheet');
     if (!sheet) return;
+    delete openedSheets[name];
     sheet.classList.remove('is-open');
     if (name === 'detail') document.body.classList.remove('has-detail');
     document.body.style.overflow = '';
@@ -1244,7 +1260,31 @@
     }, 280);
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
     lastFocus = null;
+    // UI(X·배경·Esc)로 닫았을 때만 우리가 쌓은 엔트리를 되돌립니다.
+    // popstate로 닫힐 때는 엔트리가 이미 빠졌으므로 history.back()을 다시 부르지 않습니다.
+    if (!fromHistory && !sheetHistoryBack && sheetHistoryKind()) {
+      sheetHistoryBack = true;
+      window.history.back();
+    }
   }
+
+  // 뒤로가기(popstate): 페이지는 그대로 두고 열린 시트만 닫습니다.
+  window.addEventListener('popstate', function () {
+    if (sheetHistoryBack) {
+      sheetHistoryBack = false;
+      // history.back()이 끝나기 전에 다시 시트를 열었다면 엔트리를 다시 챙깁니다.
+      var again = Object.keys(openedSheets);
+      if (again.length && !sheetHistoryKind()) {
+        try {
+          window.history.pushState({ neulpumSheet: again[again.length - 1] }, '', location.href);
+        } catch (e) {}
+      }
+      return;
+    }
+    Object.keys(openedSheets).forEach(function (name) {
+      closeSheet(name, true);
+    });
+  });
 
   /* ── 조건 설정 ────────────────────────── */
   function fillSelects() {
