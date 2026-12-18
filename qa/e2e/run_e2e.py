@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""늘품 13개 웹앱 1차 QA 자동 점검 (11개 E2E 시나리오).
+"""늘품 13개 웹앱 1차 QA 자동 점검 (12개 E2E 시나리오).
 
 준비
     pip install playwright
@@ -644,9 +644,72 @@ def scenario_ga(s, target):
     record('11. GA 개인정보', 'GA 코드는 analytics.js 한 곳에만 존재', not stray, str(stray[:4]))
 
 
+# ── 시나리오 12: 뒤로가기로 시트만 닫힘(히스토리 연동) ──────────────────────
+def scenario_sheet_back(s, target):
+    state_kind = "() => (history.state && history.state.neulpumSheet) || null"
+    for app in target:
+        page = s.open(app)
+        try:
+            url = page.url
+            card = page.locator('#policyList .prow__main').first
+
+            # 1) 카드 → 상세 열림 → 브라우저 뒤로가기 → 페이지는 남고 시트만 닫힘
+            card.click()
+            page.wait_for_timeout(300)
+            record('12. 뒤로가기', f'{app}: 카드 클릭으로 상세 시트 열림',
+                   page.locator('#detailSheet.is-open').count() == 1)
+            record('12. 뒤로가기', f'{app}: 시트를 열면 history.state.neulpumSheet 기록',
+                   page.evaluate(state_kind) == 'detail', str(page.evaluate(state_kind)))
+            page.go_back()
+            page.wait_for_timeout(350)
+            record('12. 뒤로가기', f'{app}: 뒤로가기로 상세 시트만 닫힘',
+                   page.locator('#detailSheet.is-open').count() == 0)
+            record('12. 뒤로가기', f'{app}: 뒤로가기 후에도 페이지·URL 유지',
+                   page.url == url and page.locator('#policyList .prow').count() > 0 and '늘품' in page.title(),
+                   f'url={page.url}')
+            record('12. 뒤로가기', f'{app}: 뒤로가기 후 history.state 정리됨',
+                   page.evaluate(state_kind) is None, str(page.evaluate(state_kind)))
+
+            # 2) 다시 카드 → 상세 → X 버튼 → 시트 닫힘 + 쌓은 히스토리 엔트리 정리
+            card.click()
+            page.wait_for_timeout(300)
+            page.locator('#detailSheet .close').click()
+            page.wait_for_timeout(400)
+            record('12. 뒤로가기', f'{app}: X 버튼으로 상세 시트 닫힘',
+                   page.locator('#detailSheet.is-open').count() == 0)
+            record('12. 뒤로가기', f'{app}: X 버튼 닫기 후 history.state 정리(유령 엔트리 없음)',
+                   page.evaluate(state_kind) is None and page.url == url,
+                   f'state={page.evaluate(state_kind)}, url={page.url}')
+
+            # 3) 조건(프로필) 시트도 뒤로가기로만 닫힘
+            page.click('#regionBtn')
+            page.wait_for_timeout(300)
+            opened = page.locator('#profileSheet.is-open').count() == 1 and page.evaluate(state_kind) == 'profile'
+            page.go_back()
+            page.wait_for_timeout(350)
+            record('12. 뒤로가기', f'{app}: 조건 시트 열림 → 뒤로가기로만 닫힘',
+                   opened and page.locator('#profileSheet.is-open').count() == 0 and page.url == url)
+
+            # 4) 공유 링크(#p=정책id)로 바로 들어온 경우에도 뒤로가기는 시트만 닫음
+            pid = policies(page)[0]['id']
+            share = f'{url}?share=1#p={pid}'
+            page.goto(share, wait_until='load')
+            page.wait_for_timeout(250)
+            auto_open = page.locator('#detailSheet.is-open').count() == 1
+            page.go_back()
+            page.wait_for_timeout(350)
+            record('12. 뒤로가기', f'{app}: #p= 공유 링크 진입 후 뒤로가기는 시트만 닫고 목록 유지',
+                   auto_open and page.locator('#detailSheet.is-open').count() == 0
+                   and page.url == share and page.locator('#policyList .prow').count() > 0,
+                   f'auto_open={auto_open}, url={page.url}')
+        except PlaywrightError as exc:
+            record('12. 뒤로가기', f'{app}: 뒤로가기 시트 닫힘', False, fail_text(exc))
+        s.close(page)
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--only', default='', help='쉼표로 시나리오 선택: explore,search,filters,validation,state,links,layout,keyboard,ga')
+    parser.add_argument('--only', default='', help='쉼표로 시나리오 선택: explore,search,filters,validation,state,links,layout,keyboard,ga,sheetback')
     parser.add_argument('--apps', default='', help='쉼표로 앱 선택(기본: 13개 전부)')
     parser.add_argument('--live-links', action='store_true', help='공식 주소에 실제로 접속해 확인')
     parser.add_argument('--screenshots', action='store_true', help='스크린샷 저장')
@@ -686,6 +749,8 @@ def main():
             scenario_keyboard(session, target)
         if want('ga'):
             scenario_ga(session, target)
+        if want('sheetback'):
+            scenario_sheet_back(session, target)
         browser.close()
 
     httpd.shutdown()

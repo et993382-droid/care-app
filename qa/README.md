@@ -13,7 +13,7 @@ python3 -m playwright install chromium
 ## 실행
 
 ```bash
-python3 qa/e2e/run_e2e.py                    # 11개 시나리오 전체 (외부 링크 실시간 확인 제외)
+python3 qa/e2e/run_e2e.py                    # 12개 시나리오 전체 (외부 링크 실시간 확인 제외)
 python3 qa/e2e/run_e2e.py --live-links       # 공식 신청 주소 254개에 실제로 접속해 확인
 python3 qa/e2e/run_e2e.py --screenshots      # 모바일/PC 스크린샷을 qa-screenshots/ 에 저장
 python3 qa/e2e/run_e2e.py --apps baeum,aga   # 앱 지정
@@ -38,6 +38,7 @@ python3 qa/e2e/run_e2e.py --only layout,ga   # 시나리오 지정
 | 9 | 390×844 / 768×1024 / 1440×900 가로 넘침 0, PC 2단 상세 | QA-004·007 |
 | 10 | 키보드 Tab/Enter/Escape, 포커스 표시, 200% 확대 | QA-005 |
 | 11 | GA4로 나이·소득·지역·검색어·메모가 나가지 않는지(네트워크 가로채기) | QA-008 |
+| 12 | 상세·조건 시트에서 브라우저 뒤로가기 → 시트만 닫히고 페이지 유지, X·Esc 닫기 시 히스토리 정리 | 뒤로가기 시트 이탈 |
 
 ## 데이터 점검 도구
 
