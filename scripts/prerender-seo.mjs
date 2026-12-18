@@ -402,7 +402,7 @@ const markers = {
   cssEnd: '/* ── SEO 정적 프리렌더 끝 ─'
 };
 
-function stripBlock(text, beginNeedle, endNeedle, includeLine = true) {
+function stripBlock(text, beginNeedle, endNeedle, includeLine = true, toLineEnd = false) {
   const b = text.indexOf(beginNeedle);
   if (b < 0) return text;
   const e = text.indexOf(endNeedle, b);
@@ -413,8 +413,14 @@ function stripBlock(text, beginNeedle, endNeedle, includeLine = true) {
     // 줄 앞 공백까지 지운다
     const lineStart = text.lastIndexOf('\n', b) + 1;
     if (text.slice(lineStart, b).trim() === '') start = lineStart;
-    while (text[end] === ' ' || text[end] === '\t') end += 1;
-    if (text[end] === '\n') end += 1;
+    if (toLineEnd) {
+      // 끝 마커가 줄 중간까지만 일치하는 경우(CSS 주석 줄) 그 줄의 나머지(──…*/)까지 지운다.
+      const nl = text.indexOf('\n', end);
+      end = nl < 0 ? text.length : nl + 1;
+    } else {
+      while (text[end] === ' ' || text[end] === '\t') end += 1;
+      if (text[end] === '\n') end += 1;
+    }
   }
   return text.slice(0, start) + text.slice(end);
 }
@@ -457,7 +463,9 @@ function applyPrerender(html, app, policies) {
 }
 
 function applyCss(css) {
-  let out = stripBlock(css, markers.cssBegin, markers.cssEnd);
+  let out = stripBlock(css, markers.cssBegin, markers.cssEnd, true, true);
+  // 이전 버전 생성기가 남긴 잔여 줄(──────… */ 만 있는 줄)을 한 번 정리한다. 짝 없는 */ 는 다음 규칙을 망가뜨릴 수 있다.
+  out = out.replace(/^─{5,}[ ─]*\*\/[ \t]*\n/gm, '');
   out = out.replace(/\s*$/, '\n');
   return out + '\n' + CSS_BLOCK + '\n';
 }
@@ -532,9 +540,10 @@ for (const app of APPS) {
   if (!Array.isArray(policies) || !policies.length) throw new Error(`${app.key}: POLICIES 를 읽지 못했습니다`);
   totalPolicies += policies.length;
 
-  const before = readFileSync(htmlPath, 'utf8');
+  // 윈도우(core.autocrlf=true)의 작업 폴더는 CRLF 라서, 아래 마커·앵커 정규식(\n 기준)이 맞도록 LF 로 맞춰 읽는다.
+  const before = readFileSync(htmlPath, 'utf8').replace(/\r\n/g, '\n');
   const after = applyPrerender(applyHead(before, app), app, policies);
-  const css = applyCss(readFileSync(cssPath, 'utf8'));
+  const css = applyCss(readFileSync(cssPath, 'utf8').replace(/\r\n/g, '\n'));
 
   const { problems, itemCount } = checkApp(app, policies, after);
   if (!CHECK_ONLY) {
@@ -547,7 +556,7 @@ for (const app of APPS) {
 // 루트 포털: canonical·robots 만 보강 (기존 OG 태그·og-image.jpg 는 그대로 둔다)
 {
   const rootPath = join(ROOT, 'index.html');
-  let html = readFileSync(rootPath, 'utf8');
+  let html = readFileSync(rootPath, 'utf8').replace(/\r\n/g, '\n');
   if (!html.includes(`<link rel="canonical" href="${BASE}/" />`)) {
     html = html.replace(
       /([ \t]*<meta name="theme-color"[^\n]*\/>\n)/,
