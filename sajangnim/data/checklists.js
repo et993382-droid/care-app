@@ -43,7 +43,7 @@
       },
       {
         id: 'm1_startup',
-        text: '혁신 소상공인 창업지원 공고 확인(1월 공고·1~2월 접수)',
+        text: '혁신 소상공인 창업지원 다음 회차 공고 일정 확인(2026년 2차는 9월 17일 마감)',
         type: '신청',
         stages: ['pre'],
         policyIds: ['startup_support']
@@ -80,7 +80,7 @@
       },
       {
         id: 'm2_startup_apply',
-        text: '혁신 소상공인 창업지원 접수 마감 전 사업계획서·증명원 제출',
+        text: '혁신 소상공인 창업지원 다음 회차 공고가 나오면 사업계획서·증명원 제출',
         type: '신청',
         stages: ['pre'],
         policyIds: ['startup_support']
@@ -387,7 +387,7 @@
   CHECKLISTS[11] = [
     {
       id: 'm11_pre',
-      text: '다음 창업지원 공고(1월) 대비 사업계획서 초안 작성',
+      text: '혁신 소상공인 창업지원 다음 회차 공고 일정 확인 후 사업계획서 초안 작성',
       type: '서류',
       stages: ['pre'],
       policyIds: ['startup_support']

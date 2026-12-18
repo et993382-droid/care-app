@@ -206,6 +206,12 @@
           "policyIds": [
             "newstart"
           ]
+        },
+        {
+          "text": "혁신 소상공인 창업지원 다음 회차 공고 일정 확인(2026년 2차는 9월 17일 마감).",
+          "policyIds": [
+            "startup_support"
+          ]
         }
       ],
       "pushes": [

@@ -64,6 +64,12 @@
 | 13 | policies.js · policy_loan_general · channel | `소진공 지역센터(전국 80곳)` | 2025.12.30 원 공고는 78곳, 2026.11.24 변경 공고 요약에서는 약 80곳으로 확인되어 시점에 따라 다름 |
 | 14 | policies.js · newstart (신청기한), checklists m6_newstart | `2026년 12월 31일까지 신청`은 금융위 `’26년말까지 신청 가능`과 일치하나 2027년 연장 여부는 미확인 | 6월 체크리스트(m6_newstart)는 2027년 6월에도 신청 가능한 것처럼 읽힘. 연장·종료 공고가 나오면 반영 |
 
+## 2026-12-18 후속 수정 — startup_support 모집 종료 반영
+
+- `policies.js · startup_support`: `status` open → closed, `timing`·`caution`·`table`에서 2026년 1~2월 접수·2027년 1월경 단정을 지우고 2차 모집(2026-08-20~09-17) 마감과 다음 회차 공고 일정 확인 필요로 정리. `officialUrl`·`urlLabel`·`links`를 중기부 「모두의 창업 프로젝트 2차 모집 공고」(제2026-511호, 신청 2026-08-20~09-17) '지난 공고 보기'로 변경.
+- `meta.js` deadlines의 `02-01` startup_support 항목 삭제, `checklists.js`의 m1/m2/m11 문구를 다음 회차 공고 일정 확인 기준으로 수정, `quarterly.js` 2027 Q1 확인 항목에 추가.
+- 근거: https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1070586&cbIdx=310&parentSeq=1070586
+
 ## 구조 메모(이번에 바꾸지 않음)
 
 - 희망리턴패키지 누리집에 `2027년도 희망리턴패키지 재기사업화(재창업) 홈플러스 피해 소상공인 지원`(신청 2026.12.9 10:00~12.23 17:00, 선착순, 소상공인24)이 모집 중. hope_rebiz에는 일반 연초 공고만 적혀 있어 대상이 좁은 별도 공고를 어떻게 안내할지 결정 필요.

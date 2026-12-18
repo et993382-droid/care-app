@@ -88,7 +88,6 @@
       { monthDay: '12-31', label: '경영안정 바우처 신청 마감 (18시)', policyId: 'voucher' },
       { monthDay: '02-26', label: '경영안정 바우처 사용 기한', policyId: 'voucher' },
       { monthDay: '01-05', label: '소상공인 정책자금 접수 개시 (2026년 대리대출 기준, 2027년 일정 공고 확인)', policyId: 'policy_loan_general' },
-      { monthDay: '02-01', label: '혁신 소상공인 창업지원 접수 (1~2월)', policyId: 'startup_support' },
       { monthDay: '03-13', label: '스마트상점 1차 모집 (3월 중순)', policyId: 'digital_store' }
     ],
     rules: [],

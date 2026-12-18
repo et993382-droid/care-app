@@ -716,7 +716,7 @@
   "sajangnim": {
     "startup_support": {
       "supportType": "cash",
-      "status": "open"
+      "status": "closed"
     },
     "policy_loan_general": {
       "supportType": "loan",

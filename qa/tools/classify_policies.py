@@ -104,6 +104,7 @@ STATUS_OVERRIDES = {
     ('cheongchun', 'youth_tomorrow_account'): 'closed',
     ('cheongchun', 'seoul_allowance'): 'closed',
     ('baeum', 'digital_baeumteo'): 'closed',
+    ('sajangnim', 'startup_support'): 'closed',
     ('saegil', 'youth_future_savings'): 'closed',
     ('saegil', 'self_reliance_allowance'): 'always',
     # 다음 해 공고를 기다리는 사업

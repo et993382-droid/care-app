@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T03:03:12.177Z",
+  "generatedAt": "2026-12-18T02:13:46.746Z",
   "apps": {
     "bomul": {
       "app": "bomul",
@@ -115,7 +115,7 @@
       "file": "sajangnim.json",
       "name": "늘품 · 사장님",
       "version": "2026.4.0",
-      "hash": "fnv1a32x2:73598e5f13cfc8ad:43158",
+      "hash": "fnv1a32x2:f316fa1a555d0178:43520",
       "quarter": "2026 Q4",
       "reviewedAt": "2026-12-15",
       "nextReviewAt": "2027-03-15",
