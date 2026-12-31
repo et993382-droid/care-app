@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Linking, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { AppData, Policy, PolicyTable } from '../types';
 import type { NeulpumStore } from '../data/store';
 import { localTextFor, regionLabelFor } from '../engine/profile';
@@ -34,6 +35,9 @@ export function DetailSheet({
 }) {
   const { data, profile, savedMap, docChecks, actions } = store;
   const scrollRef = useRef<React.ComponentRef<typeof ScrollView> | null>(null);
+  // 안드로이드 edge-to-edge 에서는 Modal 창이 시스템 내비게이션 바(3버튼) 뒤까지 내려옵니다.
+  // 하단 액션 바가 바에 가리지 않도록 내비게이션 바 높이만큼 아래 여백을 더합니다.
+  const insets = useSafeAreaInsets();
 
   useEffect(() => {
     if (visible && policy) {
@@ -264,7 +268,7 @@ export function DetailSheet({
               gap: 8,
               paddingHorizontal: layout.screenPadding,
               paddingTop: 10,
-              paddingBottom: 22,
+              paddingBottom: Math.max(22, insets.bottom + 12),
               borderTopWidth: 1,
               borderTopColor: colors.hairline,
               backgroundColor: colors.bg

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { AppData, Profile, ProfileField } from '../types';
 import { defaultProfile, stageLabel, stageOfAge } from '../engine/profile';
 import { AppText } from './AppText';
@@ -24,6 +25,9 @@ export function ProfileSheet({
   onClose: () => void;
 }) {
   const [draft, setDraft] = useState<Profile>(profile);
+  // 안드로이드 edge-to-edge 에서는 Modal 창이 시스템 내비게이션 바(3버튼) 뒤까지 내려옵니다.
+  // 하단 액션 바가 바에 가리지 않도록 내비게이션 바 높이만큼 아래 여백을 더합니다.
+  const insets = useSafeAreaInsets();
 
   useEffect(() => {
     if (visible) setDraft(profile);
@@ -187,7 +191,7 @@ export function ProfileSheet({
               gap: 8,
               paddingHorizontal: layout.screenPadding,
               paddingTop: 10,
-              paddingBottom: 22,
+              paddingBottom: Math.max(22, insets.bottom + 12),
               borderTopWidth: 1,
               borderTopColor: colors.hairline
             }}
